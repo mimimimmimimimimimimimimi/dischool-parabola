@@ -31,6 +31,14 @@
 .ds-review-task-state h2{margin:0}
 .ds-flow-card :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.ds-flow-card .ds-billing-day,.ds-flow-card .ds-agenda-day{transition:none}}
+.ds-home-shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ds-home-shortcuts a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid var(--line,#e1daeb);border-radius:13px;background:var(--sheet,#fff);color:var(--ink,#191827);font-weight:650;text-decoration:none;transition:background-color .19s,border-color .19s,transform .15s}
+.ds-home-shortcuts a:focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
+.ds-home-shortcuts a:hover{background:var(--blue-soft,#eee9ff);border-color:var(--blue,#5b40e9)}
+.ds-home-shortcuts a:active{transform:translateY(1px)}
+.ds-home-shortcuts svg{width:17px;height:17px;color:var(--blue,#5b40e9);flex:none}
+@media (max-width:480px){.ds-home-shortcuts a{flex:1 1 auto;padding-inline:9px;justify-content:center;font-size:14px}.ds-home-session-copy{width:100%}.ds-home-session .btn.primary{max-width:100%;white-space:normal;text-align:center}.ds-home-record{top:auto;bottom:-125px;right:-95px;opacity:.34}}
+@media(prefers-reduced-motion:reduce){.ds-home-shortcuts a{transition:none}}
 
 .parabola{--parabola-line:#c8f76b;--parabola-dark:#242038;--parabola-border:var(--line,#ddd8eb);--parabola-surface:var(--sheet,#fff);display:grid;gap:14px;color:var(--ink,#191827);font-family:var(--f-ui,system-ui,sans-serif)}
 .parabola *{box-sizing:border-box}
@@ -91,7 +99,8 @@ form label{display:grid;gap:5px;margin:10px 0}input:not([type=range],[type=check
 <body><main>
 <header><b>дискул<span>.</span></b><h1>Учебный кабинет</h1><p>Открытое демо. Выбери сценарий и попробуй его на вымышленных учебных данных.</p></header>
 <nav aria-label="Сценарии">
-<button class="btn" type="button" data-page="calendar" aria-pressed="true">Календарь</button>
+<button class="btn" type="button" data-page="home" aria-pressed="true">Главная</button>
+<button class="btn" type="button" data-page="calendar" aria-pressed="false">Календарь</button>
 <button class="btn" type="button" data-page="billing" aria-pressed="false">Оплата</button>
 <button class="btn" type="button" data-page="work" aria-pressed="false">Домашка</button>
 <button class="btn" type="button" data-page="review" aria-pressed="false">Проверка</button>
@@ -314,7 +323,17 @@ const tasks = [
   ['Найди абсциссу вершины параболы y = x² − 2x − 3.', '1']
 ];
 const demo = {day:1, week:0, paid:false, workOpen:false, task:0, answers:['',''], solved:[false,false], checked:[false,false], submitted:false, score:null, comment:'', reviewState:''};
-let page = 'calendar';
+let page = 'home';
+
+function home(){
+  const done=demo.solved.filter(Boolean).length;
+  return '<section class="ds-flow-card"><p class="muted">Домашняя работа</p><h2>Квадратичные функции</h2>'+
+    '<div class="ds-flow-summary"><div><b>'+done+' / '+tasks.length+'</b><small>Решено</small></div>'+
+    '<div><b>15 декабря</b><small>Ближайшее занятие</small></div></div>'+
+    '<progress aria-label="Выполнение работы" value="'+done+'" max="'+tasks.length+'"></progress>'+
+    '<div class="actions"><button class="btn primary" data-home-work>'+(demo.submitted?'Посмотреть работу':done?'Продолжить домашку':'Начать домашку')+'</button></div>'+
+    '<div class="actions"><button class="btn" data-shortcut="calendar">Расписание</button><button class="btn" data-shortcut="billing">Оплата занятий</button></div></section>';
+}
 
 function calendar(){
   const first = new Date(Date.UTC(2026,11,14+demo.week*7));
@@ -357,7 +376,7 @@ function render(direction=0){
     pane.innerHTML='<div id="lab"></div>';
     DischoolParabola.mount(pane.querySelector('#lab'));
   }else{
-    pane.innerHTML=({calendar,billing,work,review})[page]();
+    pane.innerHTML=({home,calendar,billing,work,review})[page]();
     if(page==='work'&&demo.workOpen)pane.querySelector('input').value=demo.answers[demo.task];
     if(page==='review')pane.querySelector('textarea').value=demo.comment;
   }
@@ -371,7 +390,12 @@ pane.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button)return;
   const {day,week,task,score}=button.dataset;
-  if(day!==undefined){const sign=Number(day)-demo.day;demo.day=Number(day);render(sign);pane.querySelector('[data-day="'+day+'"]').focus({preventScroll:true});}
+  if(button.hasAttribute('data-home-work')){
+    page='work';demo.workOpen=true;render();pane.querySelector('input').focus({preventScroll:true});
+  }else if(button.dataset.shortcut){
+    page=button.dataset.shortcut;render();
+    const heading=pane.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});
+  }else if(day!==undefined){const sign=Number(day)-demo.day;demo.day=Number(day);render(sign);pane.querySelector('[data-day="'+day+'"]').focus({preventScroll:true});}
   else if(week!==undefined){demo.week+=Number(week);render(Number(week));pane.querySelector('[data-week="'+week+'"]').focus({preventScroll:true});}
   else if(button.hasAttribute('data-pay')){demo.paid=!demo.paid;render();pane.querySelector('[data-pay]').focus({preventScroll:true});}
   else if(button.hasAttribute('data-open')){demo.workOpen=true;render();pane.querySelector('input').focus({preventScroll:true});}
