@@ -82,6 +82,86 @@
 .parabola-check .parabola-actions{gap:8px}
 @media(prefers-reduced-motion:reduce){.parabola button{transition:none}}
 
+.mechanics{display:grid;gap:12px;color:var(--ink,#191827);font-family:var(--f-ui,system-ui,sans-serif)}
+.mechanics *{box-sizing:border-box}
+.mechanics [hidden]{display:none!important}
+.mech-intro,.mech-status{margin:0;color:var(--ink-2,#5d5b71);font-size:14px}
+.mech-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.mech-display,.mech-panel,.mech-compare{border-radius:18px;border:1px solid var(--line,#ded8eb);min-width:0}
+.mech-display{background:#242038;color:#f8f2ff;overflow:hidden}
+.mech-scene{position:relative;min-height:180px;background:radial-gradient(ellipse at 34% 72%,#50376b,transparent 70%),repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#f6e8ff19 calc(12.5% - 1px) 12.5%)}
+.mech-track{position:absolute;inset:auto 6% 35px;height:7px;border-top:1px solid #d6bef0;background:linear-gradient(#5f4b7c,#352948);border-radius:2px}
+.mech-system{--mech-shift:0%;position:absolute;bottom:42px;left:8%;width:45%;display:grid;grid-template-columns:1fr .46fr 1fr;align-items:end;transform:translateX(var(--mech-shift))}
+.mech-block{position:relative;display:grid;place-content:center;min-height:57px;text-align:center;border-radius:10px 10px 3px 3px;background:linear-gradient(145deg,#ceb9ff,#9a79dc);color:#201531;box-shadow:inset 0 1px #fff8,0 5px 14px #15092266}
+.mech-right{background:linear-gradient(145deg,#dcfb9f,#a6d55e)}
+.mech-block span{font-size:12px;white-space:nowrap}
+.mech-thread{align-self:center;border-top:2px solid #f4e6ff}
+.mech-arrow{position:absolute;top:-23px;left:50%;width:var(--mech-vector,18px);height:2px;background:#d9b8ff;color:#e3c9ff;opacity:0;transform:scaleX(.88);transform-origin:left;transition:opacity .2s,transform .2s;font:700 12px/1 system-ui;text-indent:2px}
+.mech-arrow:not([hidden])::after{content:'';position:absolute;right:0;top:-3px;border-block:4px solid transparent;border-left:6px solid currentColor}
+.mech-left-arrow{left:auto;right:50%;transform-origin:right}
+.mech-left-arrow:not([hidden])::after{right:auto;left:0;border-left:0;border-right:6px solid currentColor}
+.mech-pull{top:-43px;background:#cefa84;color:#cefa84}
+.mech-forces .mech-arrow{opacity:1;transform:scaleX(1)}
+.mech-zero,.mech-end{position:absolute;bottom:9px;font-size:12px;color:#e0d1ee}
+.mech-zero{left:8%}.mech-end{left:51%}
+.mech-toggle{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;color:#f0e2ff;font-size:14px}
+.mech-toggle input{accent-color:#c8f76b}
+.mech-panel,.mech-compare{background:var(--sheet,#fff);padding:12px}
+.mech-panel fieldset{margin:0;padding:0;border:0;min-width:0}
+.mech-panel legend,.mech-compare h3{margin:0 0 6px;font-size:17px;font-weight:750}
+.mech-control{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.mech-control label{min-width:0}.mech-control input{width:100%;min-height:44px;margin:0;accent-color:var(--blue,#5b40e9)}
+.mech-control input[type=number]{border:1px solid var(--line,#ded8eb);border-radius:10px;background:var(--sheet,#fff);color:inherit;padding:5px;font:inherit}
+.mech-actions{display:flex;flex-wrap:wrap;gap:6px}
+.mechanics button{min-height:44px;border:1px solid var(--line,#ded8eb);border-radius:10px;background:var(--sheet,#fff);color:inherit;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
+.mechanics .mech-start{background:#251d38;color:#dbffa5}
+.mechanics :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
+.mech-toggle :focus-visible{outline-color:#c8f76b}
+.mech-readouts{margin:0;display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.mech-readouts div{padding:7px;border-radius:10px;background:var(--blue-soft,#eee9ff);min-width:0}
+.mech-readouts dt{font-size:12px;overflow-wrap:anywhere}
+.mech-readouts dd{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;margin:0}
+.mech-compare p{margin:4px 0 9px}.mech-compare details{margin-top:8px}.mech-compare summary{cursor:pointer;min-height:44px;padding-block:10px}
+.mech-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){.mech-layout{grid-template-columns:1fr}.mech-readouts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.mech-system{transform:none}.mech-arrow{transition:none}}
+.mech-force-note{display:none;margin:0;padding:0 12px 9px;color:#e0d1ee;font-size:12px}
+.mech-forces .mech-force-note{display:block}
+.ds-lab-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block:12px}
+.ds-lab-entry h2,.ds-lab-entry p{margin:0}
+
+.circle-lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;color:var(--ink,#191827);font:500 15px/1.45 var(--f-ui,system-ui,sans-serif);overflow-wrap:anywhere}
+.circle-lab *{box-sizing:border-box}
+.circle-lab .cl-plot,.circle-lab .cl-panel{min-width:0;border-radius:20px;padding:clamp(12px,2vw,20px)}
+.circle-lab .cl-plot{display:grid;align-content:center;background:radial-gradient(circle,#ffffff12 .9px,transparent 1px) center/18px 18px,#242038;color:#f6f1ff}
+.circle-lab .cl-values{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#ded9ed;font-size:13px;text-align:center}
+.circle-lab .cl-values strong{display:block;color:#cbb7ff;font-size:16px;font-variant-numeric:tabular-nums}
+.circle-lab .cl-values span{font-size:clamp(20px,3vw,26px)}
+.circle-lab .cl-values div+div strong{color:#c8f76b}
+.circle-lab svg{display:block;width:100%;height:auto;max-width:420px;margin:auto;user-select:none;-webkit-user-select:none}
+.circle-lab svg text{font:bold 18px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#242038;stroke-width:4px}
+.circle-lab svg text:not([fill]){fill:#fff}
+.circle-lab .cl-grip{touch-action:none;cursor:grab}
+.circle-lab .cl-grip:active{cursor:grabbing}
+.circle-lab .cl-panel{background:var(--sheet,#fff);border:1px solid var(--line,#ddd8eb);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.circle-lab fieldset{margin:0;padding:0;min-width:0;border:none}
+.circle-lab legend,.circle-lab label{display:block;padding:0;font:750 17px/1.35 var(--f-ui,system-ui,sans-serif)}
+.circle-lab legend{margin-bottom:10px}
+.circle-lab .cl-row{display:flex;flex-wrap:wrap;gap:6px}
+.circle-lab button{flex:1 0 auto;min-height:44px;max-width:100%;padding:6px 8px;white-space:normal;cursor:pointer;background:var(--paper,#f7f6f2);color:inherit;border:1px solid var(--line,#ddd8eb);border-radius:12px;font:inherit;font-weight:650;font-size:14px}
+.circle-lab button:hover{border-color:var(--blue,#5b40e9)}
+.circle-lab button[aria-pressed=true]{background:var(--blue,#5b40e9);color:var(--on-blue,#fff);border-color:transparent}
+.circle-lab :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:2px}
+.circle-lab input[type=range]{display:block;width:100%;margin:0;padding:0;min-height:44px;accent-color:var(--blue,#5b40e9);cursor:pointer}
+.circle-lab .cl-panel p{margin:-12px 0 0;color:var(--ink-2,#5d5b71);font-size:14px}
+.circle-lab .cl-check{border-top:1px solid var(--line,#ddd8eb);padding-top:16px}
+.circle-lab .cl-check legend{float:left;width:100%}
+.circle-lab .cl-check .cl-row{clear:both}
+.circle-lab [role=status]:empty{margin-top:-14px}
+.circle-lab [role=status]:not(:empty){border-radius:12px;background:var(--amber-soft,#fcf0dd);color:var(--amber,#8f5600);padding:12px}
+.circle-lab [role=status][data-correct=true]{background:var(--green-soft,#e7f4ec);color:var(--green,#146f4d)}
+@media(prefers-reduced-motion:no-preference){.circle-lab button{transition:background-color .15s,color .15s}}
+
 :root{--ink:#191827;--ink-2:#5d5b71;--line:#ded8ea;--sheet:#fff;--blue:#5b40e9;--blue-soft:#eee9ff;--amber:#754700;--amber-soft:#fcf0dd;--green:#146f4d;--green-soft:#e7f4ec;background:#f7f6f2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 body{margin:0}main{max-width:970px;margin:auto;padding:20px clamp(13px,4.2vw,40px) 48px}
 header{background:radial-gradient(ellipse at 93% 96%,#3b2e5a 0%,transparent 65%),#211c33;color:#fff;padding:clamp(20px,5vw,47px);border-radius:24px}
@@ -94,17 +174,232 @@ nav{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}.btn{display:inline-grid;p
 .split{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 form label{display:grid;gap:5px;margin:10px 0}input:not([type=range],[type=checkbox]),textarea{box-sizing:border-box;width:min(100%,360px);padding:10px;font:inherit;border:1px solid var(--line);border-radius:11px}textarea{width:100%;min-height:77px}
 #note{min-height:1.5em;margin-block:8px} .ds-status{border-radius:999px;background:var(--blue-soft);padding:4px 10px}.ds-status.good{color:var(--green);background:var(--green-soft)}.ds-status.warn{color:var(--amber);background:var(--amber-soft)}
+/* Public sandbox only. The vinyl is also a polar dial, with a bright
+   radius and a projected point. It never intercepts input. */
+html:root {
+  --studio-night:#1c192b;
+  --studio-lime:#ccff72;
+  --studio-paper:#f6f5f0;
+  background:var(--studio-paper);
+  font-family:Manrope,Inter,"Segoe UI",Arial,sans-serif;
+}
+body>main {max-width:1100px;padding-top:clamp(12px,2vw,26px)}
+main>header {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(24px,4vw,48px);
+  border-radius:clamp(22px,3vw,34px);
+  background:linear-gradient(112deg,#1b182c 32%,#362767 59%,#7356f5 88%,#b4a1ff);
+}
+main>header::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:linear-gradient(#fff2 1px,transparent 1px),
+                   linear-gradient(90deg,#fff2 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:linear-gradient(90deg,transparent 29%,black 79%);
+  pointer-events:none;
+}
+main>header>b {
+  display:flex;
+  align-items:center;
+  font-size:clamp(24px,2.4vw,31px);
+  line-height:1;
+  letter-spacing:-.07em;
+}
+main>header>b::before {
+  content:"";
+  width:.83em;
+  height:.83em;
+  margin-right:.26em;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--studio-lime) 12%,transparent 14% 34%,
+    var(--studio-lime) 36% 42%,transparent 44% 56%,var(--studio-lime) 58%);
+}
+main>header h1 {
+  max-width:9ch;
+  margin:clamp(25px,3.8vw,48px) 0 18px;
+  font-size:clamp(48px,7.65vw,92px);
+  font-weight:750;
+  letter-spacing:-.073em;
+  line-height:.94;
+  text-wrap:balance;
+}
+main>header p {
+  max-width:min(44%,39ch);
+  color:#e7e1fb;
+  font-size:clamp(15px,1.52vw,18px);
+  line-height:1.42;
+  text-wrap:pretty;
+}
+.studio-disc {
+  position:absolute;
+  width:46%;
+  aspect-ratio:1;
+  right:1%;
+  top:50%;
+  margin-top:-23%;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,#fff1 0 .65px,#110b2c33 1.1px 2px,transparent 2.4px 3.6px),
+    conic-gradient(from 7deg,#100f20,#473b72 9%,#b4a2ed 13%,#382e56 17%,#0d0d1b 27%,
+      #181729 42%,#443962 54%,#9783ca 63%,#423160 68%,#131220 76%,#100f20);
+  box-shadow:inset 0 0 0 2px #c7bfff80,inset 0 0 0 7px #141127,
+    -12px 21px 28px #0e072766,0 0 0 14px #b6a1ff17,0 0 0 15px #e4d7ff70;
+}
+.studio-disc::before,.studio-disc::after,
+.studio-disc i,.studio-disc i::before,.studio-disc i::after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+}
+.studio-disc::before {
+  inset:4%;
+  background:repeating-conic-gradient(#fff 0 .45deg,transparent .5deg 15deg),
+    repeating-conic-gradient(#ece4ffbf 0 .25deg,transparent .3deg 3deg);
+  -webkit-mask:radial-gradient(circle,transparent 65%,black 65.2%);
+  mask:radial-gradient(circle,transparent 65%,black 65.2%);
+}
+.studio-disc::after {
+  inset:48%;
+  background:#211c34;
+  box-shadow:0 0 0 3px var(--studio-lime),inset 1px 2px 3px #000b;
+}
+.studio-disc i:first-child {
+  inset:12%;
+  border:1px solid #e6deffa1;
+  background:linear-gradient(transparent 49.8%,#ddd7ff8c 50%,transparent 50.2%),
+    linear-gradient(90deg,transparent 49.8%,#ddd7ff8c 50%,transparent 50.2%);
+}
+.studio-disc i:first-child::before {
+  inset:10%;
+  border:1px dashed #fff6;
+}
+.studio-disc i:nth-child(2) {
+  inset:31%;
+  background:linear-gradient(135deg,#d9ceff,transparent 44%),
+    linear-gradient(155deg,#ae94ff 51%,#9473ff 51% 64%,#f6adda 64%);
+  box-shadow:0 0 0 5px #171331,0 0 0 6px #bbaeff9c;
+}
+.studio-disc i:nth-child(2)::before {inset:10%;border:1px solid #1b182c70}
+.studio-disc i:last-child {
+  inset:12%;
+  transform:rotate(-30deg);
+  background:linear-gradient(var(--studio-lime),var(--studio-lime)) right center/50% 3px no-repeat;
+}
+.studio-disc i:last-child::before {
+  width:5%;
+  aspect-ratio:1;
+  right:-2.5%;
+  top:47.5%;
+  background:var(--studio-lime);
+  box-shadow:0 0 0 6px #c8f76b38;
+}
+.studio-disc i:last-child::after {
+  inset:-1%;
+  border:3px solid transparent;
+  border-right-color:var(--studio-lime);
+  clip-path:polygon(50% 50%,100% 20%,100% 79%);
+}
+main>nav {
+  display:flex;
+  flex-wrap:wrap;
+  margin:clamp(12px,2vw,22px) 0;
+  gap:4px;
+  background:#e9e7ef;
+  padding:5px;
+  border-radius:18px;
+}
+main>nav .btn {
+  flex:1 1 98px;
+  min-width:0;
+  padding:6px 3px;
+  background:transparent;
+  border-color:transparent;
+  border-radius:13px;
+  font-size:clamp(14px,1.45vw,16px);
+  font-weight:600;
+  letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+}
+main>nav .btn[aria-pressed=true] {
+  background:var(--studio-night);
+  color:var(--studio-lime);
+}
+#pane>.ds-flow-card {
+  padding:clamp(16px,3vw,34px);
+  border-color:#dedce7;
+  box-shadow:0 6px 20px #21193906;
+  overflow-wrap:anywhere;
+}
+#pane>.ds-flow-card>p:first-child {margin:0 0 8px}
+#pane>.ds-flow-card h2 {
+  margin-block:0 12px;
+  font-size:clamp(25px,3.6vw,42px);
+  line-height:1.1;
+  letter-spacing:-.05em;
+}
+#pane>.ds-flow-card .btn.primary {
+  background:var(--studio-lime);
+  color:var(--studio-night);
+  font-weight:650;
+  padding-inline:20px;
+}
+#pane>.ds-flow-card .btn:disabled {opacity:.55;cursor:default}
+#pane>.ds-flow-card .actions .btn {max-width:100%;overflow-wrap:anywhere}
+#pane .ds-flow-summary>div {padding:14px;background:#f2effc}
+#pane .ds-flow-summary b {font-size:clamp(19px,2.5vw,28px);letter-spacing:-.035em}
+@media (hover:hover) {
+  main>nav .btn[aria-pressed=false]:hover {background:#fff}
+  #pane>.ds-flow-card .btn:enabled:hover {border-color:var(--blue)}
+}
+@media (max-width:930px) {main>nav .btn {flex-basis:22%}}
+@media (max-width:760px) {
+  main>header h1 {font-size:clamp(38px,8.5vw,60px)}
+  .studio-disc {width:53%;margin-top:-26.5%;right:-6%}
+}
+@media (max-width:560px) {
+  main>header {padding:21px 19px;background:linear-gradient(48deg,#1b182c 29%,#372663 65%,#957bff)}
+  main>header p {max-width:38ch;font-size:14px}
+  main>header h1 {margin:29px 0 23px;font-size:clamp(34px,10.1vw,52px)}
+  .studio-disc {width:min(51%,220px);margin-top:0;top:-9%;right:-14%}
+  main>nav .btn {font-size:14px}
+}
+@media (max-width:440px) {main>nav .btn {flex-basis:29%}}
+@media (max-width:370px) {
+  main>nav .btn {flex-basis:40%}
+  .studio-disc {right:-17%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .studio-disc {animation:studio-settle 640ms cubic-bezier(.18,.76,.25,1)}
+  .studio-disc i:last-child {animation:studio-measure 740ms cubic-bezier(.18,.76,.25,1)}
+  main>nav .btn {transition:background-color .16s,color .16s}
+}
+@keyframes studio-settle {
+  from {transform:translateX(9%) rotate(-18deg);opacity:.45}
+}
+@keyframes studio-measure {
+  from {transform:rotate(-72deg)}
+}
+
 </style>
 </head>
 <body><main>
-<header><b>дискул<span>.</span></b><h1>Учебный кабинет</h1><p>Открытое демо. Выбери сценарий и попробуй его на вымышленных учебных данных.</p></header>
+<header><b>дискул<span>.</span></b><h1>Учебный кабинет</h1><p>Открытое демо. Выбери сценарий и попробуй его на вымышленных учебных данных.</p><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div></header>
 <nav aria-label="Сценарии">
 <button class="btn" type="button" data-page="home" aria-pressed="true">Главная</button>
 <button class="btn" type="button" data-page="calendar" aria-pressed="false">Календарь</button>
 <button class="btn" type="button" data-page="billing" aria-pressed="false">Оплата</button>
 <button class="btn" type="button" data-page="work" aria-pressed="false">Домашка</button>
 <button class="btn" type="button" data-page="review" aria-pressed="false">Проверка</button>
-<button class="btn" type="button" data-page="graph" aria-pressed="false">Лаборатория</button>
+<button class="btn" type="button" data-page="graph" aria-pressed="false">Парабола</button>
+<button class="btn" type="button" data-page="mechanics" aria-pressed="false">Механика</button>
+<button class="btn" type="button" data-page="circle" aria-pressed="false">Геометрия</button>
 </nav>
 <section id="pane" aria-label="Текущий сценарий"></section>
 <noscript>Включи JavaScript для работы с демо.</noscript>
@@ -315,6 +610,364 @@ const DischoolParabola = (() => {
   return {mount, solve, formula};
 })();
 
+const DischoolMechanics = (() => {
+  const limits = {m1:[1, 10], m2:[1, 10], force:[0, 30]};
+  const initial = {m1:2, m2:3, force:10};
+  const travel = 3;
+  const format = new Intl.NumberFormat('ru', {maximumFractionDigits:2});
+
+  function sample({m1, m2, force}, time) {
+    const acceleration = force / (m1 + m2);
+    return {
+      acceleration, tension:m1 * acceleration,
+      distance:acceleration * time * time / 2, velocity:acceleration * time
+    };
+  }
+
+  function endTime(parameters) {
+    const {acceleration} = sample(parameters, 0);
+    return acceleration ? Math.min(4, Math.sqrt(2 * travel / acceleration)) : 4;
+  }
+
+  function createClock(limit) {
+    let elapsed = 0;
+    let startedAt = null;
+    const time = now => startedAt === null ? elapsed : Math.min(limit, elapsed + (now - startedAt) / 1000);
+    return {
+      time,
+      start(now) { if (startedAt === null && elapsed < limit) startedAt = now; },
+      pause(now) { elapsed = time(now); startedAt = null; },
+      get running() { return startedAt !== null; }
+    };
+  }
+
+  function mount(root) {
+    root.classList.add('mechanics');
+    const control = (key, title, unit) => {
+      const [min,max] = limits[key];
+      return '<div class="mech-control"><label>'+title+', '+unit+
+        '<input type="range" min="'+min+'" max="'+max+'" step="1" data-range="'+key+'"></label>'+
+        '<label><span class="mech-sr">'+title+', '+unit+' — значение</span><input type="number" inputmode="numeric" min="'+min+
+        '" max="'+max+'" step="1" data-value="'+key+'"></label></div>';
+    };
+    root.innerHTML = `
+      <p class="mech-intro">Два бруска соединены невесомой нерастяжимой нитью. Поверхность гладкая. Сила F приложена к правому бруску, в начале опыта оба покоятся.</p>
+      <div class="mech-layout">
+        <div class="mech-display">
+          <div class="mech-scene" aria-hidden="true">
+            <div class="mech-track"></div>
+            <div class="mech-system">
+              <div class="mech-block mech-left"><b>m₁</b><span data-body="m1"></span><i class="mech-arrow mech-right-arrow" data-arrow="t1">T</i></div>
+              <div class="mech-thread"></div>
+              <div class="mech-block mech-right"><b>m₂</b><span data-body="m2"></span><i class="mech-arrow mech-left-arrow" data-arrow="t2">T</i><i class="mech-arrow mech-pull" data-arrow="f">F</i></div>
+            </div>
+            <span class="mech-zero">0 м</span><span class="mech-end">3 м</span>
+          </div>
+          <label class="mech-toggle"><input data-forces type="checkbox"> Показать горизонтальные силы</label><p class="mech-force-note">Длины стрелок условные. Числа смотри в измерениях.</p>
+        </div>
+        <div class="mech-panel">
+          <fieldset><legend>Параметры опыта</legend>
+            ${control('m1','Масса левого бруска','кг')}
+            ${control('m2','Масса правого бруска','кг')}
+            ${control('force','Внешняя сила','Н')}
+          </fieldset>
+          <div class="mech-actions"><button type="button" class="mech-start" data-run>Запустить</button><button type="button" data-reset>Сбросить</button></div>
+        </div>
+      </div>
+      <dl class="mech-readouts" aria-label="Измерения">
+        <div><dt>Время</dt><dd data-measure="time"></dd></div><div><dt>Ускорение</dt><dd data-measure="acceleration"></dd></div>
+        <div><dt>Натяжение</dt><dd data-measure="tension"></dd></div><div><dt>Скорость</dt><dd data-measure="velocity"></dd></div>
+        <div><dt>Перемещение</dt><dd data-measure="distance"></dd></div>
+      </dl>
+      <p class="mech-status" role="status" data-status>Измени параметры или запусти опыт.</p>
+      <section class="mech-compare">
+        <h3>Сравни два опыта</h3>
+        <p>Что произойдёт с ускорением, если увеличить массу правого бруска и оставить силу прежней?</p>
+        <button type="button" data-compare>Запомнить условия опыта</button>
+        <div data-baseline hidden><p data-baseline-text></p><p data-difference></p><button type="button" data-clear>Очистить сравнение</button></div>
+        <details><summary>Как посчитать</summary><p>Для системы из двух брусков a = F / (m₁ + m₂). Для левого бруска по горизонтали действует только натяжение нити, поэтому T = m₁a.</p></details>
+        <details><summary>Задача для самостоятельного решения</summary><p>Массы брусков 3 и 7 кг. К правому приложена сила 20 Н. Найди ускорение, натяжение нити и перемещение за 1 с. Затем проверь себя на стенде.</p></details>
+      </section>`;
+    let parameters = {...initial};
+    let clock = createClock(endTime(parameters));
+    let frame = 0;
+    let baseline = null;
+    let previousTick = '';
+    const find = selector => root.querySelector(selector);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const system = find('.mech-system');
+    const run = find('[data-run]');
+    const forces = find('[data-forces]');
+    const status = find('[data-status]');
+    const measures = root.querySelectorAll('[data-measure]');
+    const units = {time:'с', acceleration:'м/с²', tension:'Н', velocity:'м/с', distance:'м'};
+    const show = value => format.format(value);
+
+    function paint(time) {
+      const state = {time, ...sample(parameters, time)};
+      system.style.setProperty('--mech-shift', (reduced.matches ? 0 : Math.min(95, state.distance / travel * 95))+'%');
+      const tick = show(time);
+      if (tick !== previousTick) {
+        previousTick = tick;
+        for (const value of measures) {
+          const key = value.dataset.measure;
+          value.textContent = show(state[key])+' '+units[key];
+        }
+      }
+    }
+
+    function syncParameters() {
+      for (const key of Object.keys(parameters)) {
+        find('[data-range="'+key+'"]').value = parameters[key];
+        find('[data-value="'+key+'"]').value = parameters[key];
+      }
+      for (const key of ['m1','m2']) find('[data-body="'+key+'"]').textContent = parameters[key]+' кг';
+      const {tension} = sample(parameters, 0);
+      for (const key of ['t1','t2','f']) {
+        const value = key === 'f' ? parameters.force : tension;
+        const arrow = find('[data-arrow="'+key+'"]');
+        arrow.style.setProperty('--mech-vector', Math.max(12, value / 30 * 58)+'px');
+        arrow.hidden = value === 0;
+      }
+    }
+
+    function syncComparison() {
+      find('[data-baseline]').hidden = !baseline;
+      find('[data-compare]').hidden = !!baseline;
+      if (!baseline) return;
+      const {acceleration:before} = sample(baseline, 0);
+      const {acceleration:after} = sample(parameters, 0);
+      find('[data-baseline-text]').textContent = 'Первый опыт: '+baseline.m1+' кг и '+baseline.m2+' кг, сила '+baseline.force+' Н.';
+      find('[data-difference]').textContent = 'Ускорение: '+show(before)+' → '+show(after)+' м/с².';
+    }
+
+    function reset(message) {
+      cancelAnimationFrame(frame);
+      clock = createClock(endTime(parameters));
+      previousTick = '';
+      paint(0);
+      run.textContent = 'Запустить';
+      status.textContent = message;
+    }
+
+    function tick(now) {
+      if (!root.isConnected) return;
+      const time = clock.time(now);
+      paint(time);
+      if (time >= endTime(parameters)) {
+        clock.pause(now);
+        run.textContent = 'Повторить';
+        status.textContent = sample(parameters,time).distance >= travel-1e-8 ?
+          'Остановлено у границы шкалы. В модели препятствий нет.' :
+          parameters.force ? 'Измерение завершено.' : 'Сила равна нулю. Бруски остались на месте.';
+      } else frame = requestAnimationFrame(tick);
+    }
+
+    function change(key, field) {
+      if (field.value === '') {
+        field.value = parameters[key];
+        return;
+      }
+      const [min,max] = limits[key];
+      const value = Math.max(min, Math.min(max, Math.round(field.valueAsNumber)));
+      if (!Number.isFinite(value)) {
+        field.value = parameters[key];
+        return;
+      }
+      const changed = value !== parameters[key];
+      parameters[key] = value;
+      syncParameters();
+      if (changed) {
+        reset('Параметры изменены. Новый опыт начнётся из состояния покоя.');
+        syncComparison();
+      }
+    }
+
+    root.querySelectorAll('[data-range]').forEach(field => field.addEventListener('input', () => change(field.dataset.range,field)));
+    root.querySelectorAll('[data-value]').forEach(field => field.addEventListener('change', () => change(field.dataset.value,field)));
+    forces.addEventListener('change', () => root.classList.toggle('mech-forces',forces.checked));
+    run.addEventListener('click', () => {
+      const now = performance.now();
+      if (clock.running) {
+        clock.pause(now);
+        cancelAnimationFrame(frame);
+        paint(clock.time(now));
+        run.textContent = 'Продолжить';
+        status.textContent = 'Пауза.';
+        return;
+      }
+      if (clock.time(now) >= endTime(parameters)) reset('');
+      clock.start(now);
+      run.textContent = 'Пауза';
+      status.textContent = reduced.matches ? 'Опыт идёт. Движение скрыто, показания обновляются.' : 'Опыт идёт.';
+      frame = requestAnimationFrame(tick);
+    });
+    find('[data-reset]').addEventListener('click', () => reset('Опыт сброшен. Бруски снова покоятся.'));
+    find('[data-compare]').addEventListener('click', () => {
+      baseline = {...parameters};
+      syncComparison();
+      find('[data-clear]').focus({preventScroll:true});
+    });
+    find('[data-clear]').addEventListener('click', () => {
+      baseline = null;
+      syncComparison();
+      find('[data-compare]').focus({preventScroll:true});
+    });
+    syncParameters();
+    paint(0);
+  }
+
+  return {mount, sample, endTime, createClock};
+})();
+
+const DischoolCircle = (() => {
+  const rad = Math.PI / 180;
+  const radius = 122;
+  const O = {x: 160, y: 160};
+  const clamp = (x, bound) => Math.max(-bound, Math.min(bound, x));
+  const point = (angle, distance = radius, origin = O) => ({
+    x: origin.x + distance * Math.cos(angle * rad),
+    y: origin.y + distance * Math.sin(angle * rad)
+  });
+  const direction = (from, to) => Math.atan2(to.y - from.y, to.x - from.x) / rad;
+  const xy = p => p.x + ' ' + p.y;
+
+  // Position runs left to right along the complementary arc. Keep C clear of A and B.
+  function geometry(arc, position) {
+    if (!Number.isFinite(arc) || arc < 60 || arc > 180 || !Number.isFinite(position))
+      throw new RangeError('Проверь величину дуги и положение точки');
+    const start = -90 - arc / 2;
+    const limit = 180 - arc / 2 - 22;
+    const rotation = 90 - limit * clamp(position, 100) / 100;
+    return {
+      A: point(start), B: point(start + arc), C: point(rotation),
+      start, rotation, limit, central: arc, inscribed: arc / 2
+    };
+  }
+
+  function sector(origin, start, angle, r) {
+    return `M${xy(origin)} L${xy(point(start, r, origin))} A${r} ${r} 0 0 1 ${xy(point(start + angle, r, origin))} Z`;
+  }
+
+  function mount(root) {
+    root.innerHTML = `
+      <section class="circle-lab" aria-label="Вписанный угол">
+        <div class="cl-plot">
+          <div class="cl-values">
+            <div>Центральный<strong>∠AOB <span data-central></span></strong></div>
+            <div>Вписанный<strong>∠ACB <span data-inscribed></span></strong></div>
+          </div>
+          <svg viewBox="0 0 320 320" role="img" aria-label="Окружность с центром O">
+            <circle cx="160" cy="160" r="122" stroke="#958daa" stroke-width="1.5" fill="none"/>
+            <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <path data-radii stroke="#cbb7ff" stroke-width="2" stroke-dasharray="5 5"/>
+              <path data-central-sector stroke="#cbb7ff" fill="#cbb7ff" fill-opacity=".29" stroke-width="2"/>
+              <path data-chords stroke="#f6f1ff" stroke-width="2.3"/>
+              <path data-sector stroke="#c8f76b" fill="#c8f76b" fill-opacity=".32" stroke-width="2"/>
+              <path data-arc stroke="#cbb7ff" stroke-width="7"/>
+            </g>
+            <circle cx="160" cy="160" r="4" fill="#cbb7ff"/>
+            <text x="160" y="177">O</text>
+            ${['A','B'].map(name => `<g data-point="${name}"><circle r="5" fill="#fff"/><text>${name}</text></g>`).join('')}
+            <g data-point="C">
+              <circle r="15" fill="#c8f76b" fill-opacity=".19"/>
+              <circle r="8" fill="#c8f76b" stroke="#242038" stroke-width="2"/>
+              <text fill="#c8f76b">C</text>
+              <circle class="cl-grip" r="32" fill="transparent"/>
+            </g>
+          </svg>
+        </div>
+        <div class="cl-panel">
+          <fieldset>
+            <legend>Дуга AB</legend>
+            <div class="cl-row">${[60,90,120,180].map(n => `<button type="button" data-size="${n}">${n}°</button>`).join('')}</div>
+          </fieldset>
+          <label>Положение C
+            <input type="range" min="-100" max="100" value="-30" step="1" aria-label="Положение точки C на окружности">
+          </label>
+          <p>Передвигай C за зелёную точку или ползунком. Оба угла опираются на фиолетовую дугу AB.</p>
+          <fieldset class="cl-check">
+            <legend>Что происходит с ∠ACB, когда движется только C?</legend>
+            <div class="cl-row">
+              <button type="button" data-choice="changes">Меняется</button>
+              <button type="button" data-choice="same">Остаётся тем же</button>
+            </div>
+          </fieldset>
+          <div role="status" aria-atomic="true"></div>
+        </div>
+      </section>`;
+    const find = selector => root.querySelector(selector);
+    const svg = find('svg');
+    const slider = find('input');
+    const grip = find('.cl-grip');
+    const feedback = find('[role=status]');
+    const sizes = root.querySelectorAll('[data-size]');
+    const choices = root.querySelectorAll('[data-choice]');
+    let arc = 120, drag = null;
+
+    function draw() {
+      const {A,B,C,start,rotation,central,inscribed} = geometry(arc, +slider.value);
+      const path = (key, d) => find('[data-' + key + ']').setAttribute('d', d);
+      path('arc', `M${xy(A)} A${radius} ${radius} 0 0 1 ${xy(B)}`);
+      path('radii', `M${xy(A)} L${xy(O)} L${xy(B)}`);
+      path('chords', `M${xy(A)} L${xy(C)} L${xy(B)}`);
+      path('sector', sector(C, direction(C,A), inscribed, 32));
+      path('central-sector', sector(O, start, central, 26));
+      for (const [name,p,angle] of [['A',A,start],['B',B,start+arc],['C',C,rotation]]) {
+        const group = find('[data-point="' + name + '"]');
+        group.setAttribute('transform', `translate(${xy(p)})`);
+        group.querySelector('text').setAttribute('transform', `translate(${xy(point(angle,22,{x:0,y:0}))})`);
+      }
+      find('[data-central]').textContent = central + '°';
+      find('[data-inscribed]').textContent = inscribed + '°';
+      sizes.forEach(b => b.setAttribute('aria-pressed', +b.dataset.size === arc));
+      const position = +slider.value;
+      const place = position ? Math.abs(position) + '% пути от середины ' + (position < 0 ? 'влево' : 'вправо') : 'Середина дуги';
+      slider.setAttribute('aria-valuetext', place + ', угол ACB ' + inscribed + '°');
+      svg.setAttribute('aria-label', `Центр O. Дуга AB и угол AOB равны ${central}°. Угол ACB равен ${inscribed}°. Точка C на другой дуге.`);
+    }
+
+    slider.addEventListener('input', draw);
+    sizes.forEach(b => b.addEventListener('click', () => {
+      arc = +b.dataset.size;
+      draw();
+    }));
+    choices.forEach(button => button.addEventListener('click', () => {
+      choices.forEach(b => b.setAttribute('aria-pressed', b === button));
+      const correct = button.dataset.choice === 'same';
+      feedback.dataset.correct = correct;
+      feedback.textContent = correct
+        ? 'Верно! Вписанный угол равен половине центрального угла, опирающегося на ту же дугу. Выбери дугу 180° и проверь, получится ли прямой угол.'
+        : 'Сравни ∠ACB в двух крайних положениях ползунка. Оставь дугу AB прежней и попробуй ещё раз.';
+    }));
+
+    grip.addEventListener('pointerdown', e => {
+      if (drag || e.button !== 0) return;
+      grip.setPointerCapture(e.pointerId);
+      drag = {id:e.pointerId};
+    });
+    grip.addEventListener('lostpointercapture', e => {
+      if (drag && drag.id === e.pointerId) drag = null;
+    });
+    grip.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+      if (Math.hypot(p.x-O.x,p.y-O.y) < 16) return;
+      const {limit} = geometry(arc,0);
+      const offset = Math.atan2(p.x-O.x,p.y-O.y) / rad;
+      // Crossing the excluded arc must not teleport C to the opposite endpoint.
+      if (Math.abs(offset) <= limit) drag.side = 0;
+      else if (!drag.side) drag.side = Math.sign(offset);
+      slider.value = Math.round(100 * (drag.side || offset / limit));
+      draw();
+    });
+    draw();
+  }
+  return {mount, geometry};
+})();
+
 const pane = document.querySelector('#pane');
 const weekdays = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const lessons = {1:['17:00','Квадратичная функция'],3:['18:30','Уравнения и системы'],5:['12:00','Механика']};
@@ -375,6 +1028,12 @@ function render(direction=0){
   if(page==='graph'){
     pane.innerHTML='<div id="lab"></div>';
     DischoolParabola.mount(pane.querySelector('#lab'));
+  }else if(page==='mechanics'){
+    pane.innerHTML='<section aria-labelledby="mech-title"><h2 id="mech-title">Два бруска на нити</h2><div id="lab"></div></section>';
+    DischoolMechanics.mount(pane.querySelector('#lab'));
+  }else if(page==='circle'){
+    pane.innerHTML='<section aria-labelledby="circle-title"><h2 id="circle-title">Вписанный угол</h2><div id="lab"></div></section>';
+    DischoolCircle.mount(pane.querySelector('#lab'));
   }else{
     pane.innerHTML=({home,calendar,billing,work,review})[page]();
     if(page==='work'&&demo.workOpen)pane.querySelector('input').value=demo.answers[demo.task];
