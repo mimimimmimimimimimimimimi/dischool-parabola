@@ -131,6 +131,9 @@
 .mech-forces .mech-force-note{display:block}
 .ds-lab-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block:12px}
 .ds-lab-entry h2,.ds-lab-entry p{margin:0}
+.ds-material-labs{margin-block:16px}
+.ds-material-labs>h2{font-size:clamp(20px,4vw,27px);letter-spacing:-.03em}
+.ds-lab-entry h3{margin:0 0 4px;font-size:18px}
 
 .circle-lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;color:var(--ink,#191827);font:500 15px/1.45 var(--f-ui,system-ui,sans-serif);overflow-wrap:anywhere}
 .circle-lab *{box-sizing:border-box}
@@ -163,6 +166,134 @@
 .circle-lab [role=status]:not(:empty){border-radius:12px;background:var(--amber-soft,#fcf0dd);color:var(--amber,#8f5600);padding:12px}
 .circle-lab [role=status][data-correct=true]{background:var(--green-soft,#e7f4ec);color:var(--green,#146f4d)}
 @media(prefers-reduced-motion:no-preference){.circle-lab button{transition:background-color .15s,color .15s}}
+
+.ds-story {
+  --story-night:#1e1932;
+  --story-lime:#ccff72;
+  container-type:inline-size;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));
+  border:1px solid var(--line,#ded8ea);
+  border-radius:24px;
+  overflow:hidden;
+  color:var(--ink,#191827);
+  background:var(--sheet,#fff);
+  font-family:var(--f-ui,inherit);
+}
+.ds-story * {box-sizing:border-box}
+.ds-story-frame {
+  position:relative;
+  display:grid;
+  align-content:center;
+  min-height:205px;
+  background:radial-gradient(ellipse at 34% 72%,#533d85,transparent 70%),
+    linear-gradient(#ffffff0c 1px,transparent 1px) center/30px 30px,
+    linear-gradient(90deg,#ffffff0c 1px,transparent 1px) center/30px 30px,
+    var(--story-night);
+}
+.ds-story-board {position:relative;height:clamp(155px,28cqi,248px);margin-bottom:36px}
+.ds-story-rail {
+  position:absolute;
+  inset:76% 4% auto;
+  height:13px;
+  border-top:2px solid #f1e8ff;
+  background:repeating-linear-gradient(90deg,#ede7ff66 0 1px,transparent 1px 5%) top left/100% 7px no-repeat;
+}
+.ds-story-pair,.ds-story-before {
+  position:absolute;
+  left:6%;
+  bottom:24%;
+  width:65%;
+  height:32%;
+  display:grid;
+  grid-template-columns:27% 46% 27%;
+}
+.ds-story-before {opacity:0}
+.ds-story-before i,.ds-story-body {border-radius:9px 9px 3px 3px}
+.ds-story-before i {border:2px dashed #ded4ff99;background:#e6dcff0c}
+.ds-story-before i:last-child {grid-column:3}
+.ds-story-body {
+  display:grid;
+  place-items:center;
+  background:linear-gradient(140deg,#e1d5ff,#ac8cff);
+  box-shadow:inset 0 2px #ffffff80,inset 0 -5px #22113826,0 6px 12px #10092c4d;
+  color:var(--story-night);
+  font:italic 600 clamp(21px,3cqi,29px)/1 Georgia,serif;
+}
+.ds-story-body:nth-child(3) {background:linear-gradient(140deg,#e5ffad,#b9ee5d)}
+.ds-story-string {align-self:center;border-top:2px solid #fff}
+.ds-story-vector {
+  position:absolute;
+  bottom:calc(100% + 17px);
+  width:18%;
+  padding-bottom:6px;
+  border-bottom:3px solid currentColor;
+  text-align:center;
+  color:#ffc7ec;
+  font:italic 600 19px/1 Georgia,serif;
+  opacity:0;
+}
+.ds-story-vector::after {
+  content:"";
+  position:absolute;
+  right:-1px;
+  bottom:-7px;
+  border-block:5.5px solid transparent;
+  border-left:8px solid currentColor;
+}
+.ds-story-t1 {left:27%}
+.ds-story-t2 {right:27%}
+.ds-story-t2::after {right:auto;left:-1px;transform:rotate(180deg)}
+.ds-story-f {left:86.5%;width:31%;color:var(--story-lime)}
+.ds-story[data-stage="forces"] .ds-story-vector,
+.ds-story[data-stage="evidence"] .ds-story-before {opacity:1}
+.ds-story[data-stage="evidence"] .ds-story-pair {transform:translateX(34%)}
+.ds-story-caption {
+  position:absolute;
+  bottom:13px;
+  inset-inline:12px;
+  color:#e4dcfb;
+  font-size:13px;
+  line-height:1.28;
+  text-align:center;
+}
+.ds-story-info {display:flex;flex-direction:column;gap:18px;padding:clamp(14px,3cqi,32px)}
+.ds-story-steps {display:flex;gap:3px;padding:3px;border-radius:14px;background:var(--blue-soft,#eee9ff)}
+.ds-story button {
+  appearance:none;
+  min-height:44px;
+  padding:6px 3px;
+  border:0;
+  border-radius:11px;
+  font:inherit;
+  font-weight:650;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.ds-story-steps button {flex:1 1 0;min-width:0;background:transparent;color:inherit;font-size:clamp(13px,1.65cqi,15px)}
+.ds-story-steps button[aria-pressed=true] {background:var(--story-night);color:var(--story-lime)}
+.ds-story button:focus-visible {outline:3px solid var(--blue,#5b40e9);outline-offset:3px}
+.ds-story-copy h2 {margin:0 0 10px;font-size:clamp(23px,3.3cqi,36px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+.ds-story-copy p {margin:0;font-size:16px;line-height:1.5;color:var(--ink-2,#5d5b71)}
+.ds-story [data-story-next] {
+  margin-top:auto;
+  align-self:flex-start;
+  padding-inline:20px;
+  background:var(--story-lime);
+  color:var(--story-night);
+}
+.ds-story [data-story-next]::after {content:"→";margin-left:18px}
+@container (max-width:380px) {
+  .ds-story [data-story-next] {align-self:stretch}
+  .ds-story-info {gap:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ds-story-pair {transition:transform .32s ease-out}
+  .ds-story[data-stage="evidence"] .ds-story-pair {transition:transform .65s cubic-bezier(.45,0,.8,.55)}
+  .ds-story-before,.ds-story-vector {transition:opacity .16s ease}
+  .ds-story[data-stage="forces"] .ds-story-vector {transition-delay:.28s}
+  .ds-story button:active {transform:translateY(1px)}
+}
 
 :root{--ink:#191827;--ink-2:#5d5b71;--line:#ded8ea;--sheet:#fff;--blue:#5b40e9;--blue-soft:#eee9ff;--amber:#754700;--amber-soft:#fcf0dd;--green:#146f4d;--green-soft:#e7f4ec;background:#f7f6f2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 body{margin:0}main{max-width:970px;margin:auto;padding:20px clamp(13px,4.2vw,40px) 48px}
@@ -403,11 +534,25 @@ main>header .studio-disc {z-index:-3}
   .studio-cover img {animation:studio-cover-reveal 700ms cubic-bezier(.18,.76,.25,1) both}
 }
 @keyframes studio-cover-reveal {from{opacity:.68;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+.studio-theme,.studio-feature{min-height:44px;font:inherit;cursor:pointer;font-weight:650;border-radius:12px}
+.studio-theme{position:absolute;top:clamp(18px,3vw,34px);right:clamp(16px,3vw,34px);color:#fff;background:#1a1229e0;border:1px solid #a491c1;padding:6px 12px;font-size:13px}
+.studio-feature{display:inline-flex;margin-top:18px;padding:8px 14px;background:#d3fc83;color:#201827;border:1px solid #d3fc83;text-align:left}
+.studio-theme:focus-visible,.studio-feature:focus-visible{outline:2px solid #d3fc83;outline-offset:3px}
+#pane{scroll-margin-top:12px}
+:root[data-demo-theme=dark]{--ink:#f2ecff;--ink-2:#c6bbd7;--line:#534363;--sheet:#261e34;--blue:#cab3ff;--blue-soft:#38284c;--amber:#f7d18f;--amber-soft:#52361e;--green:#a4ecb7;--green-soft:#223e30;--studio-paper:#171021;--studio-night:#150d20;color:var(--ink);color-scheme:dark}
+[data-demo-theme=dark] main>nav{background:#281f36}
+[data-demo-theme=dark] main>nav .btn:hover{background:#423352}
+[data-demo-theme=dark] .btn{background:var(--sheet);color:var(--ink)}
+[data-demo-theme=dark] #pane>.ds-flow-card{border-color:var(--line)}
+[data-demo-theme=dark] #pane .ds-flow-summary>div{background:var(--blue-soft)}
+[data-demo-theme=dark] #pane>.ds-flow-card .btn.primary{color:#201827}
+[data-demo-theme=dark] :is(input:not([type=range],[type=checkbox]),textarea){background:#21182c;color:var(--ink)}
+@media(max-width:560px){.studio-theme{top:12px;right:11px;font-size:12px}.studio-feature{font-size:14px;max-width:100%}}
 
 </style>
 </head>
 <body><main>
-<header><b>дискул<span>.</span></b><h1>Учебный кабинет</h1><p>Открытое демо. Выбери сценарий и попробуй его на вымышленных учебных данных.</p><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture></header>
+<header><b>дискул<span>.</span></b><button type="button" class="studio-theme" id="studio-theme" aria-pressed="false">Тёмная тема</button><h1>Учебный кабинет</h1><p>Решай задачи и проверяй законы физики на учебных примерах.</p><button class="studio-feature" type="button">Открыть опыт с двумя брусками</button><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture></header>
 <nav aria-label="Сценарии">
 <button class="btn" type="button" data-page="home" aria-pressed="true">Главная</button>
 <button class="btn" type="button" data-page="calendar" aria-pressed="false">Календарь</button>
@@ -415,6 +560,7 @@ main>header .studio-disc {z-index:-3}
 <button class="btn" type="button" data-page="work" aria-pressed="false">Домашка</button>
 <button class="btn" type="button" data-page="review" aria-pressed="false">Проверка</button>
 <button class="btn" type="button" data-page="graph" aria-pressed="false">Парабола</button>
+<button class="btn" type="button" data-page="story" aria-pressed="false">Опыт с брусками</button>
 <button class="btn" type="button" data-page="mechanics" aria-pressed="false">Механика</button>
 <button class="btn" type="button" data-page="circle" aria-pressed="false">Геометрия</button>
 </nav>
@@ -985,6 +1131,82 @@ const DischoolCircle = (() => {
   return {mount, geometry};
 })();
 
+/* A qualitative preview of the same ideal system as DischoolMechanics. */
+window.DischoolStudioStory = (() => {
+  const steps = [
+    {
+      key:'setup', label:'Установка', title:'Что связывает бруски?',
+      text:'На гладком столе лежат два бруска. Между ними натянута невесомая нить. Она не растягивается. Что произойдёт, если потянуть правый брусок вправо?',
+      diagram:'Два бруска в покое на горизонтальной поверхности. Нить соединяет их боковые грани.'
+    },
+    {
+      key:'forces', label:'Силы', title:'Куда тянет нить?',
+      text:'Сила F тянет правый брусок вправо. Нить тянет его влево, а левый брусок вправо. Силы натяжения T равны по модулю и действуют на разные бруски.',
+      diagram:'Показаны только горизонтальные силы. Стрелки T направлены навстречу друг другу. Стрелка F направлена вправо. Длины условные.'
+    },
+    {
+      key:'evidence', label:'Движение', title:'Почему они едут вместе?',
+      text:'За одно и то же время оба бруска сместились вправо на одинаковое расстояние. Пока нить натянута, расстояние между ними постоянно. Их ускорения равны.',
+      diagram:'Пунктир отмечает начальные положения. Оба бруска сдвинуты вправо на одинаковое расстояние. Длина нити не изменилась.'
+    }
+  ];
+
+  function mount(root, {openLab}) {
+    root.classList.add('ds-story');
+    root.innerHTML = `
+      <div class="ds-story-frame" role="img">
+        <div class="ds-story-board" aria-hidden="true">
+          <div class="ds-story-rail"></div>
+          <div class="ds-story-before"><i></i><i></i></div>
+          <div class="ds-story-pair">
+            <div class="ds-story-body">m₁</div>
+            <div class="ds-story-string"></div>
+            <div class="ds-story-body">m₂</div>
+            <span class="ds-story-vector ds-story-t1">T</span>
+            <span class="ds-story-vector ds-story-t2">T</span>
+            <span class="ds-story-vector ds-story-f">F</span>
+          </div>
+        </div>
+        <span class="ds-story-caption" aria-hidden="true"></span>
+      </div>
+      <div class="ds-story-info">
+        <div class="ds-story-steps" role="group" aria-label="Этапы опыта">
+          ${steps.map((step,i)=>`<button type="button" data-story-step="${i}">${step.label}</button>`).join('')}
+        </div>
+        <div class="ds-story-copy" aria-live="polite" aria-atomic="true">
+          <h2></h2><p></p>
+        </div>
+        <button type="button" data-story-next></button>
+      </div>`;
+    const buttons = root.querySelectorAll('[data-story-step]');
+    const next = root.querySelector('[data-story-next]');
+    const frame = root.querySelector('.ds-story-frame');
+    let index = 0;
+    function show(i) {
+      const step = steps[i];
+      index = i;
+      root.dataset.stage = step.key;
+      buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+      frame.setAttribute('aria-label',step.diagram);
+      frame.querySelector('.ds-story-caption').textContent = [
+        'В начале опыта оба бруска покоятся',
+        'Горизонтальные силы · длины стрелок условные',
+        'Пунктиром показано начальное положение'
+      ][i];
+      root.querySelector('.ds-story-copy h2').textContent = step.title;
+      root.querySelector('.ds-story-copy p').textContent = step.text;
+      next.textContent = i===steps.length-1 ? 'Открыть опыт' : 'Дальше';
+    }
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
+    next.addEventListener('click',()=>{
+      if (index===steps.length-1) openLab();
+      else show(index+1);
+    });
+    show(0);
+  }
+  return {mount};
+})();
+
 const pane = document.querySelector('#pane');
 const weekdays = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const lessons = {1:['17:00','Квадратичная функция'],3:['18:30','Уравнения и системы'],5:['12:00','Механика']};
@@ -993,7 +1215,51 @@ const tasks = [
   ['Найди абсциссу вершины параболы y = x² − 2x − 3.', '1']
 ];
 const demo = {day:1, week:0, paid:false, workOpen:false, task:0, answers:['',''], solved:[false,false], checked:[false,false], submitted:false, score:null, comment:'', reviewState:''};
-let page = 'home';
+const tabs = Array.from(document.querySelectorAll('[data-page]'));
+const pages = new Set(tabs.map(tab=>tab.dataset.page));
+const readPage = () => {
+  const name = location.hash.slice(1);
+  return pages.has(name) ? name : 'home';
+};
+let page = readPage();
+const theme = document.querySelector('#studio-theme');
+const colorPreference = matchMedia('(prefers-color-scheme: dark)');
+function setTheme(dark) {
+  document.documentElement.dataset.demoTheme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed',String(dark));
+}
+function storedTheme() {
+  try {return localStorage.getItem('dischool-demo-theme');} catch {return null;}
+}
+setTheme((storedTheme() || (colorPreference.matches ? 'dark' : 'light')) === 'dark');
+colorPreference.addEventListener?.('change',event=>{
+  if(!storedTheme())setTheme(event.matches);
+});
+theme.addEventListener('click',()=>{
+  const dark=theme.getAttribute('aria-pressed')!=='true';
+  setTheme(dark);
+  try {localStorage.setItem('dischool-demo-theme',dark?'dark':'light');} catch {}
+});
+
+function navigate(name, target='') {
+  if(!pages.has(name))return;
+  if(page!==name){
+    page=name;
+    history.pushState(null,'','#'+name);
+  }
+  render();
+  if(!target)return;
+  const focus=pane.querySelector(target);
+  if(!focus)return;
+  if(focus.matches('h2'))focus.tabIndex=-1;
+  focus.focus({preventScroll:true});
+  pane.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+window.addEventListener('popstate',()=>{
+  const next=readPage();
+  if(page!==next){page=next;render();}
+});
+document.querySelector('.studio-feature').addEventListener('click',()=>navigate('story','h2'));
 
 function home(){
   const done=demo.solved.filter(Boolean).length;
@@ -1041,10 +1307,13 @@ function review(){
     '<p id="note" role="status">'+(demo.reviewState==='published'?'Учебная проверка опубликована.':demo.reviewState==='draft'?'Черновик сохранён.':'')+'</p></section>';
 }
 function render(direction=0){
-  document.querySelectorAll('[data-page]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===page)));
+  tabs.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===page)));
   if(page==='graph'){
     pane.innerHTML='<div id="lab"></div>';
     DischoolParabola.mount(pane.querySelector('#lab'));
+  }else if(page==='story'){
+    pane.innerHTML='<section id="story"></section>';
+    DischoolStudioStory.mount(pane.querySelector('#story'),{openLab:()=>navigate('mechanics','h2')});
   }else if(page==='mechanics'){
     pane.innerHTML='<section aria-labelledby="mech-title"><h2 id="mech-title">Два бруска на нити</h2><div id="lab"></div></section>';
     DischoolMechanics.mount(pane.querySelector('#lab'));
@@ -1060,17 +1329,16 @@ function render(direction=0){
 }
 document.querySelector('nav').addEventListener('click',event=>{
   const button=event.target.closest('[data-page]');
-  if(button&&page!==button.dataset.page){page=button.dataset.page;render();}
+  if(button&&page!==button.dataset.page)navigate(button.dataset.page);
 });
 pane.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button)return;
   const {day,week,task,score}=button.dataset;
   if(button.hasAttribute('data-home-work')){
-    page='work';demo.workOpen=true;render();pane.querySelector('input').focus({preventScroll:true});
+    demo.workOpen=true;navigate('work','input');
   }else if(button.dataset.shortcut){
-    page=button.dataset.shortcut;render();
-    const heading=pane.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});
+    navigate(button.dataset.shortcut,'h2');
   }else if(day!==undefined){const sign=Number(day)-demo.day;demo.day=Number(day);render(sign);pane.querySelector('[data-day="'+day+'"]').focus({preventScroll:true});}
   else if(week!==undefined){demo.week+=Number(week);render(Number(week));pane.querySelector('[data-week="'+week+'"]').focus({preventScroll:true});}
   else if(button.hasAttribute('data-pay')){demo.paid=!demo.paid;render();pane.querySelector('[data-pay]').focus({preventScroll:true});}
