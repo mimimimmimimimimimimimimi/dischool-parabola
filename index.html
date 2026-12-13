@@ -39,6 +39,8 @@
 .ds-home-shortcuts svg{width:17px;height:17px;color:var(--blue,#5b40e9);flex:none}
 @media (max-width:480px){.ds-home-shortcuts a{flex:1 1 auto;padding-inline:9px;justify-content:center;font-size:14px}.ds-home-session-copy{width:100%}.ds-home-session .btn.primary{max-width:100%;white-space:normal;text-align:center}.ds-home-record{top:auto;bottom:-125px;right:-95px;opacity:.34}}
 @media(prefers-reduced-motion:reduce){.ds-home-shortcuts a{transition:none}}
+.ds-homework-group{min-width:0}
+.ds-homework-group>h2{font-size:clamp(20px,4vw,27px);line-height:1.2;letter-spacing:-.03em;margin:12px 0 8px}
 
 .parabola{--parabola-line:#c8f76b;--parabola-dark:#242038;--parabola-border:var(--line,#ddd8eb);--parabola-surface:var(--sheet,#fff);display:grid;gap:14px;color:var(--ink,#191827);font-family:var(--f-ui,system-ui,sans-serif)}
 .parabola *{box-sizing:border-box}
@@ -386,11 +388,26 @@ main>nav .btn[aria-pressed=true] {
 @keyframes studio-measure {
   from {transform:rotate(-72deg)}
 }
+main>header {background:#140e23}
+main>header .studio-disc {z-index:-3}
+.studio-cover {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.studio-cover img {display:block;width:100%;height:100%;object-fit:cover;object-position:70% 54%}
+.studio-cover::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140d22cf 3%,#160d2475 38%,transparent 66%)}
+@media (max-width:560px) {
+  .studio-cover {left:34%}
+  .studio-cover img {object-position:64% 46%}
+  .studio-cover::after {background:linear-gradient(90deg,#140e23,transparent 58%),linear-gradient(0deg,#140e23b0,transparent 60%)}
+  main>header p {max-width:29ch}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .studio-cover img {animation:studio-cover-reveal 700ms cubic-bezier(.18,.76,.25,1) both}
+}
+@keyframes studio-cover-reveal {from{opacity:.68;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 
 </style>
 </head>
 <body><main>
-<header><b>дискул<span>.</span></b><h1>Учебный кабинет</h1><p>Открытое демо. Выбери сценарий и попробуй его на вымышленных учебных данных.</p><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div></header>
+<header><b>дискул<span>.</span></b><h1>Учебный кабинет</h1><p>Открытое демо. Выбери сценарий и попробуй его на вымышленных учебных данных.</p><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture></header>
 <nav aria-label="Сценарии">
 <button class="btn" type="button" data-page="home" aria-pressed="true">Главная</button>
 <button class="btn" type="button" data-page="calendar" aria-pressed="false">Календарь</button>
