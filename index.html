@@ -1346,6 +1346,14 @@ const DischoolMechanics = (() => {
     const measures = root.querySelectorAll('[data-measure]');
     const units = {time:'с', acceleration:'м/с²', tension:'Н', velocity:'м/с', distance:'м'};
     const show = value => format.format(value);
+    const viewportObserver = typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver(entries => {
+        const latest = entries[entries.length-1];
+        if (latest && !latest.isIntersecting && clock.running) {
+          pause('Пауза. Продолжи, когда вернёшься к опыту.');
+        }
+      })
+      : null;
 
     function paint(time) {
       const state = {time, ...sample(parameters, time)};
@@ -1411,6 +1419,10 @@ const DischoolMechanics = (() => {
     function stopFrame() {
       cancelAnimationFrame(frame);
       frame = 0;
+      if (viewportObserver) {
+        viewportObserver.disconnect();
+        viewportObserver.takeRecords();
+      }
       if (listening) document.removeEventListener('visibilitychange',onVisibility);
       listening = false;
     }
@@ -1461,6 +1473,7 @@ const DischoolMechanics = (() => {
       run.textContent = 'Пауза';
       status.textContent = reduced.matches ? 'Опыт идёт. Движение скрыто, показания обновляются.' : 'Опыт идёт.';
       frame = requestAnimationFrame(tick);
+      if (viewportObserver) viewportObserver.observe(root);
       document.addEventListener('visibilitychange',onVisibility);
       listening = true;
     });
