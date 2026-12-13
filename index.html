@@ -41,6 +41,8 @@
 @media(prefers-reduced-motion:reduce){.ds-home-shortcuts a{transition:none}}
 .ds-homework-group{min-width:0}
 .ds-homework-group>h2{font-size:clamp(20px,4vw,27px);line-height:1.2;letter-spacing:-.03em;margin:12px 0 8px}
+.ds-submit-status:empty{margin:0}
+.ds-submit-status:not(:empty){margin-block:8px 0}
 
 .parabola{--parabola-line:#c8f76b;--parabola-dark:#242038;--parabola-border:var(--line,#ddd8eb);--parabola-surface:var(--sheet,#fff);display:grid;gap:14px;color:var(--ink,#191827);font-family:var(--f-ui,system-ui,sans-serif)}
 .parabola *{box-sizing:border-box}
@@ -548,10 +550,100 @@ main>header .studio-disc {z-index:-3}
 [data-demo-theme=dark] :is(input:not([type=range],[type=checkbox]),textarea){background:#21182c;color:var(--ink)}
 @media(max-width:560px){.studio-theme{top:12px;right:11px;font-size:12px}.studio-feature{font-size:14px;max-width:100%}}
 
+.studio-labs{margin-block:clamp(22px,5vw,52px)}
+.studio-labs h2{font-size:clamp(26px,4vw,47px);line-height:1.04;letter-spacing:-.055em;margin:0 0 15px}
+.studio-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.studio-lab{padding:clamp(14px,2.4vw,25px);min-width:0;border:1px solid var(--line);border-radius:19px;background:var(--sheet);display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:7px}
+.studio-lab h3,.studio-lab p{margin:0}.studio-lab p{color:var(--ink-2)}
+.studio-lab-mark{display:grid;place-items:center;min-height:44px;min-width:64px;border-radius:11px;padding-inline:8px;color:#22192f;background:#d9eeab;font:italic 600 21px/1 Georgia,serif}
+.studio-lab:nth-child(2) .studio-lab-mark{background:#e5dcff}.studio-lab:nth-child(3) .studio-lab-mark{background:#f9dbe9}
+.studio-lab button{margin-top:5px}
+
+/* The photograph, moving reflection and existing contrast veil occupy
+   separate planes. Neither the text nor its hit targets ever move. */
+.studio-cover[data-optics] {container-type:size}
+.studio-cover[data-optics] img {animation:none}
+.studio-cover[data-optics]::after {z-index:2}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (width:1cqw) and (background:conic-gradient(white,transparent)) {
+    .studio-cover[data-optics="sweep"]::before {
+      /* Mirror object-fit:cover and the image's 70% 54% focal point.
+         The spindle in the wide photograph sits at (1011,337). */
+      --photo-width:max(100cqw,177.72cqh);
+      --shine-axis:rotate(-40deg) scaleY(.48);
+      content:"";
+      position:absolute;
+      z-index:1;
+      left:calc(70% + var(--photo-width)*.012);
+      top:calc(54% - var(--photo-width)*.067);
+      width:calc(var(--photo-width)*.672);
+      aspect-ratio:1;
+      border-radius:50%;
+      pointer-events:none;
+      opacity:0;
+      background:repeating-conic-gradient(transparent 0deg 48deg,#ab9aef30 68deg,
+        #ffedff9c 78deg,#e1cbff42 81deg,transparent 105deg 180deg);
+      -webkit-mask:radial-gradient(circle,transparent 13%,black 24% 56%,transparent 69%);
+      mask:radial-gradient(circle,transparent 13%,black 24% 56%,transparent 69%);
+      animation:studio-optical-pass 1050ms cubic-bezier(.27,.57,.38,1);
+    }
+    @media (max-width:560px) {
+      .studio-cover[data-optics="sweep"]::before {
+        /* Mobile crop, spindle at (352,257), object-position 64% 46%. */
+        --photo-width:max(100cqw,110.21cqh);
+        --shine-axis:rotate(-40deg) scaleY(.46);
+        left:calc(64% - var(--photo-width)*.122);
+        top:calc(46% - var(--photo-width)*.04);
+        width:calc(var(--photo-width)*1.15);
+      }
+    }
+  }
+}
+@keyframes studio-optical-pass {
+  0% {transform:translate(-50%,-50%) var(--shine-axis) rotate(-72deg);opacity:0}
+  34% {opacity:.55}
+  100% {transform:translate(-50%,-50%) var(--shine-axis) rotate(46deg);opacity:0}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .studio-cover[data-optics="ready"] img {
+    transition:transform 300ms cubic-bezier(.2,.72,.32,1);
+    transform:var(--cover-angle,none);
+  }
+}
+
+.studio-mask,.studio-foreground{position:absolute;pointer-events:none}
+.studio-foreground{display:none}
+@supports(width:1cqw) and (clip-path:url(#studio-disc-silhouette)) {
+  @media(min-width:761px) {
+    main>header :is(h1,p,b){position:relative;z-index:1}
+    main>header :is(.studio-theme,.studio-feature){z-index:3}
+    main>header .studio-feature{position:relative}
+    .studio-foreground,.studio-cover{container-type:size}
+    .studio-foreground{display:block;inset:0;z-index:2;overflow:hidden;mask-image:linear-gradient(90deg,#000 44%,transparent 64%)}
+    .studio-foreground img{clip-path:url(#studio-disc-silhouette)}
+    .studio-cover img,.studio-foreground img{
+      position:absolute;
+      width:max(100cqw,177.72cqh);
+      height:auto;
+      max-width:none;
+      left:70%;
+      top:54%;
+      transform:translate(-70%,-54%) var(--cover-angle,translateZ(0));
+      animation:none;
+    }
+  }
+  @media(min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .studio-cover[data-optics="ready"] img,.studio-cover[data-optics="ready"]~.studio-foreground img{
+      transform:translate(-70%,-54%) var(--cover-angle,translateZ(0));
+      transition:transform 300ms cubic-bezier(.2,.72,.32,1);
+    }
+  }
+}
+
 </style>
 </head>
 <body><main>
-<header><b>дискул<span>.</span></b><button type="button" class="studio-theme" id="studio-theme" aria-pressed="false">Тёмная тема</button><h1>Учебный кабинет</h1><p>Решай задачи и проверяй законы физики на учебных примерах.</p><button class="studio-feature" type="button">Открыть опыт с двумя брусками</button><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture></header>
+<header><b>дискул<span>.</span></b><button type="button" class="studio-theme" id="studio-theme" aria-pressed="false">Тёмная тема</button><h1>Учебный кабинет</h1><p>Решай задачи и проверяй законы физики на учебных примерах.</p><button class="studio-feature" type="button">Открыть опыт с двумя брусками</button><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture><svg class="studio-mask" width="0" height="0" aria-hidden="true"><defs><clipPath id="studio-disc-silhouette" clipPathUnits="objectBoundingBox"><path d="M .466 .817 C .425 .710 .478 .565 .566 .421 C .668 .255 .805 .116 .908 .068 C .979 .037 1 .079 .998 .202 C .994 .402 .879 .690 .768 .823 C .657 .950 .516 .966 .466 .817 Z"/></clipPath></defs></svg><picture class="studio-foreground" aria-hidden="true"><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" decoding="async"></picture></header>
 <nav aria-label="Сценарии">
 <button class="btn" type="button" data-page="home" aria-pressed="true">Главная</button>
 <button class="btn" type="button" data-page="calendar" aria-pressed="false">Календарь</button>
@@ -1206,7 +1298,93 @@ window.DischoolStudioStory = (() => {
   return {mount};
 })();
 
+window.DischoolCoverMotion = (() => {
+  function mount(cover) {
+    const photo = cover?.querySelector('img');
+    if (!photo || !window.matchMedia || cover.hasAttribute('data-optics')) return () => {};
+    const header = cover.parentElement;
+    const motion = matchMedia('(prefers-reduced-motion:no-preference)');
+    const pointer = matchMedia('(hover:hover) and (pointer:fine)');
+    if (!motion.addEventListener || !window.AbortController || !window.CSS?.supports) return () => {};
+    const events = new AbortController();
+    const options = {signal:events.signal};
+    let frame = null;
+    let latest;
+    let played = false;
+    let visible = !('IntersectionObserver' in window);
+    let listening = false;
+    const observer = visible ? null : new IntersectionObserver(([entry])=>{
+      visible = entry.isIntersecting;
+      sync();
+    });
+
+    function reset() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      latest = null;
+      header.style.removeProperty('--cover-angle');
+    }
+    function move(event) {
+      if (event.pointerType === 'touch') return;
+      latest = event;
+      if (frame !== null) return;
+      frame = requestAnimationFrame(()=>{
+        frame = null;
+        const bounds = header.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const clamp = n => Math.max(-1,Math.min(1,n));
+        const x = clamp((latest.clientX-bounds.left)/bounds.width*2-1);
+        const y = clamp((latest.clientY-bounds.top)/bounds.height*2-1);
+        header.style.setProperty('--cover-angle',
+          `perspective(1400px) scale(1.014) rotateX(${(-y*.8).toFixed(2)}deg) rotateY(${(x*1.1).toFixed(2)}deg)`);
+      });
+    }
+    function sync() {
+      const active = motion.matches && visible && !document.hidden && photo.complete && photo.naturalWidth;
+      if (!active) cover.dataset.optics = 'still';
+      else if (!played) {
+        played = true;
+        cover.dataset.optics = CSS.supports('width','1cqw') &&
+          CSS.supports('background','conic-gradient(white,transparent)') ? 'sweep' : 'ready';
+      } else if (cover.dataset.optics !== 'sweep') cover.dataset.optics = 'ready';
+
+      const enabled = cover.dataset.optics === 'ready' && pointer.matches;
+      if (enabled === listening) return;
+      listening = enabled;
+      if (enabled) header.addEventListener('pointermove',move,options);
+      else {
+        header.removeEventListener('pointermove',move);
+        reset();
+      }
+    }
+    function finish(event) {
+      if (event.animationName !== 'studio-optical-pass' || cover.dataset.optics !== 'sweep') return;
+      cover.dataset.optics = 'ready';
+      sync();
+    }
+    cover.addEventListener('animationend',finish,options);
+    cover.addEventListener('animationcancel',finish,options);
+    photo.addEventListener('load',sync,options);
+    header.addEventListener('pointerleave',reset,options);
+    header.addEventListener('pointercancel',reset,options);
+    window.addEventListener('blur',reset,options);
+    document.addEventListener('visibilitychange',sync,options);
+    motion.addEventListener('change',sync,options);
+    pointer.addEventListener('change',sync,options);
+    observer?.observe(cover);
+    sync();
+    return () => {
+      events.abort();
+      observer?.disconnect();
+      reset();
+      delete cover.dataset.optics;
+    };
+  }
+  return {mount};
+})();
+
 const pane = document.querySelector('#pane');
+DischoolCoverMotion.mount(document.querySelector('.studio-cover'));
 const weekdays = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const lessons = {1:['17:00','Квадратичная функция'],3:['18:30','Уравнения и системы'],5:['12:00','Механика']};
 const tasks = [
@@ -1267,7 +1445,12 @@ function home(){
     '<div><b>15 декабря</b><small>Ближайшее занятие</small></div></div>'+
     '<progress aria-label="Выполнение работы" value="'+done+'" max="'+tasks.length+'"></progress>'+
     '<div class="actions"><button class="btn primary" data-home-work>'+(demo.submitted?'Посмотреть работу':done?'Продолжить домашку':'Начать домашку')+'</button></div>'+
-    '<div class="actions"><button class="btn" data-shortcut="calendar">Расписание</button><button class="btn" data-shortcut="billing">Оплата занятий</button></div></section>';
+    '<div class="actions"><button class="btn" data-shortcut="calendar">Расписание</button><button class="btn" data-shortcut="billing">Оплата занятий</button></div></section>'+
+    '<section class="studio-labs" aria-labelledby="studio-labs-title"><h2 id="studio-labs-title">Лаборатории</h2><div class="studio-lab-grid">'+
+      '<article class="studio-lab"><span class="studio-lab-mark" aria-hidden="true">F = ma</span><h3>Два бруска на нити</h3><p>Проверь, как масса влияет на ускорение.</p><button class="btn" data-shortcut="story">Пройти разбор</button></article>'+
+      '<article class="studio-lab"><span class="studio-lab-mark" aria-hidden="true">y = x²</span><h3>Лаборатория параболы</h3><p>Меняй коэффициенты и следи за корнями.</p><button class="btn" data-shortcut="graph">Открыть график</button></article>'+
+      '<article class="studio-lab"><span class="studio-lab-mark" aria-hidden="true">∠ACB</span><h3>Вписанный угол</h3><p>Двигай точку и найди, что остаётся постоянным.</p><button class="btn" data-shortcut="circle">Открыть построение</button></article>'+
+      '</div></section>';
 }
 
 function calendar(){
@@ -1308,7 +1491,7 @@ function review(){
 function render(direction=0){
   tabs.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===page)));
   if(page==='graph'){
-    pane.innerHTML='<div id="lab"></div>';
+    pane.innerHTML='<section aria-labelledby="parabola-title"><h2 id="parabola-title">Лаборатория параболы</h2><div id="lab"></div></section>';
     DischoolParabola.mount(pane.querySelector('#lab'));
   }else if(page==='story'){
     pane.innerHTML='<section id="story"></section>';
