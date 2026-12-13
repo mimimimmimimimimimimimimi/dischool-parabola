@@ -69,7 +69,7 @@
 .parabola button{min-height:44px;padding:6px 11px;border:1px solid var(--parabola-border);border-radius:11px;background:var(--parabola-surface);color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .parabola button:hover{border-color:var(--blue,#5b40e9)}
 .parabola :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
-.parabola-compare :focus-visible{outline-color:var(--parabola-line)}
+.parabola-plot :focus-visible{outline-color:var(--parabola-line)}
 .parabola button[data-reset]{margin-top:8px}
 .parabola-readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0}
 .parabola-readout>div{padding:10px;border:1px solid var(--parabola-border);border-radius:12px;min-width:0}
@@ -634,6 +634,7 @@ main>header h1[tabindex="-1"]:focus-visible {outline:2px solid var(--studio-lime
 .studio-theme:focus-visible,.studio-feature:focus-visible{outline:2px solid #d3fc83;outline-offset:3px}
 #pane{scroll-margin-top:12px}
 :root[data-demo-theme=dark]{--ink:#f2ecff;--ink-2:#c6bbd7;--line:#534363;--sheet:#261e34;--blue:#cab3ff;--blue-soft:#38284c;--amber:#f7d18f;--amber-soft:#52361e;--green:#a4ecb7;--green-soft:#223e30;--studio-paper:#171021;--studio-night:#150d20;color:var(--ink);color-scheme:dark}
+:root[data-demo-theme=dark]{--paper:var(--studio-paper);--on-blue:#21182c}
 [data-demo-theme=dark] main>nav{background:#281f36}
 [data-demo-theme=dark] main>nav .btn:not([aria-current]):hover{background:#423352}
 [data-demo-theme=dark] .btn{background:var(--sheet);color:var(--ink)}
@@ -1010,7 +1011,7 @@ const DischoolParabola = (() => {
       <div class="parabola-layout">
         <div class="parabola-plot">
           <div data-kind></div>
-          <div class="parabola-equation" aria-label="Уравнение функции">y = <span data-equation></span></div>
+          <div class="parabola-equation" role="group" aria-label="Уравнение функции">y = <span data-equation></span></div>
           <canvas width="640" height="416" aria-hidden="true"></canvas>
           <label class="parabola-zoom">Область графика
             <select data-zoom><option value="1">Обычная</option><option value="2">В 2 раза шире</option><option value="5">В 5 раз шире</option><option value="20">В 20 раз шире</option><option value="100">В 100 раз шире</option><option value="1000">В 1000 раз шире</option></select>
