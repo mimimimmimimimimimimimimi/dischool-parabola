@@ -30,6 +30,11 @@
 .ds-review-task-state{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
 .ds-review-task-state h2{margin:0}
 .ds-flow-card :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
+.ds-calendar-next-title{margin-block:18px 8px}
+#dsStudentSchedule .ds-agenda-head{flex-wrap:wrap}
+#dsStudentSchedule .ds-agenda-dayhead{margin-block:10px 4px}
+#dsStudentSchedule [data-calendar-next-day]{white-space:normal;text-align:left}
+#dsHomeBilling p{margin-block:4px 0}
 @media(prefers-reduced-motion:reduce){.ds-flow-card .ds-billing-day,.ds-flow-card .ds-agenda-day{transition:none}}
 .ds-home-shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ds-home-shortcuts a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid var(--line,#e1daeb);border-radius:13px;background:var(--sheet,#fff);color:var(--ink,#191827);font-weight:650;text-decoration:none;transition:background-color .19s,border-color .19s,transform .15s}
@@ -92,18 +97,28 @@
 .parabola [data-kind]{min-height:2.6em;color:#d4c6ff;font-size:14px;line-height:1.3}
 .parabola-equation{font-size:clamp(18px,5.6cqi,34px);min-height:2.4em}
 .parabola-field{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:center;gap:0 6px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}
-.parabola input[type=number]{background:var(--paper,#f7f6f2);color:var(--ink,#191827);width:100%;min-width:0;padding:6px;border:1px solid var(--ds-input-line,#a99bb9);border-radius:11px;font:650 16px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:44px;text-align:center}
+.parabola input[type=text]{background:var(--paper,#f7f6f2);color:var(--ink,#191827);width:100%;min-width:0;padding:6px;border:1px solid var(--ds-input-line,#a99bb9);border-radius:11px;font:650 16px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:44px;text-align:center}
 .parabola input[type=range]{padding:0;min-width:0;cursor:pointer;touch-action:pan-y}
 .parabola-readout{font-variant-numeric:tabular-nums}
 @media(max-width:760px){.parabola-layout{grid-template-columns:minmax(0,1fr)}.parabola-readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .parabola-window{display:block;color:#d4c6ff;font-size:13px;line-height:1.4}
 .parabola-level:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#f6adda}
 .parabola-level label{display:flex;gap:8px;align-items:center}
-.parabola-level input[type=number]{width:100px}
+.parabola-level input[type=text]{width:100px}
 .parabola-level output{flex:1 1 130px;font-size:14px}
 .parabola-field{grid-template-columns:minmax(0,1fr) 100px}
 .parabola-zoom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;color:#e1d8ef;font-size:14px}
 .parabola-zoom select{max-width:100%;min-height:44px;background:#302542;color:#f6f1ff;border:1px solid #857396;border-radius:10px;padding:4px 8px;font:inherit}
+.parabola-input-error{font-size:13px;font-weight:600;color:var(--red,#b12a43)}
+.parabola-input-error:empty{display:none}
+.parabola-field .parabola-input-error{grid-column:1/-1}
+.parabola-plot .parabola-input-error{color:#ffbfd0}
+.parabola-level .parabola-input-error{flex-basis:100%}
+.parabola-domain-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.parabola-domain-fields>div{min-width:0}
+.parabola-domain-fields label:not(.parabola-compare){display:grid;gap:4px}
+.parabola-domain legend{color:#e1d8ef;font-size:14px}
+.parabola-domain p{margin:0 0 7px}
 
 .ds-lab-hub{display:grid;gap:clamp(20px,4vw,36px);margin-block:14px}
 .ds-lab-subject>h2,.ds-lab-banner h2{margin:0 0 10px;font-size:clamp(24px,4vw,37px);line-height:1.12;letter-spacing:-.043em}
@@ -125,6 +140,7 @@
 .ds-lab-guide ol{padding-inline-start:24px}
 .ds-lab-guide li+li{margin-block-start:5px}
 .ds-lab-guide p{margin-block-end:0;color:var(--ink-2,#5d5b71)}
+.bnav.ds-bottom-labs{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(64px,1.14fr)}
 
 .mechanics{display:grid;gap:12px;color:var(--ink,#191827);font-family:var(--f-ui,system-ui,sans-serif)}
 .mechanics *{box-sizing:border-box}
@@ -204,7 +220,9 @@
 .circle-lab button[aria-pressed=true]{background:var(--blue,#5b40e9);color:var(--on-blue,#fff);border-color:transparent}
 .circle-lab :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:2px}
 .circle-lab input[type=range]{display:block;width:100%;margin:0;padding:0;min-height:44px;accent-color:var(--blue,#5b40e9);cursor:pointer}
-.circle-lab .cl-panel p{margin:-12px 0 0;color:var(--ink-2,#5d5b71);font-size:14px}
+.circle-lab .cl-toggle{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer}
+.circle-lab .cl-toggle input{accent-color:var(--blue,#5b40e9)}
+.circle-lab .cl-panel p{margin:0;color:var(--ink-2,#5d5b71);font-size:14px}
 .circle-lab .cl-check{border-top:1px solid var(--line,#ddd8eb);padding-top:16px}
 .circle-lab .cl-check legend{float:left;width:100%}
 .circle-lab .cl-check .cl-row{clear:both}
@@ -319,9 +337,12 @@
 .ds-story-steps button {flex:1 1 0;min-width:0;background:transparent;color:inherit;font-size:clamp(13px,1.65cqi,15px)}
 .ds-story-steps button[aria-pressed=true] {background:var(--story-night);color:var(--story-lime)}
 .ds-story button:focus-visible {outline:3px solid var(--blue,#5b40e9);outline-offset:3px}
+.ds-story-copy {display:grid}
+.ds-story-copy>div {grid-area:1/1;min-width:0}
+.ds-story-measure {visibility:hidden}
 .ds-story-copy h2 {margin:0 0 10px;font-size:clamp(23px,3.3cqi,36px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
 .ds-story-copy p {margin:0;font-size:16px;line-height:1.5;color:var(--ink-2,#5d5b71)}
-.ds-story [data-story-next] {
+.ds-story [data-story-open] {
   margin-top:auto;
   align-self:flex-start;
   padding-inline:20px;
@@ -329,7 +350,7 @@
   color:var(--story-night);
 }
 @container (max-width:380px) {
-  .ds-story [data-story-next] {align-self:stretch}
+  .ds-story [data-story-open] {align-self:stretch}
   .ds-story-info {gap:14px}
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -366,9 +387,9 @@ main>header {
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  padding:clamp(24px,4vw,48px);
+  padding:clamp(24px,4vw,46px);
   border-radius:clamp(22px,3vw,34px);
-  background:linear-gradient(112deg,#1b182c 32%,#362767 59%,#7356f5 88%,#b4a1ff);
+  background:#140e23;
 }
 main>header::before {
   content:"";
@@ -399,10 +420,10 @@ main>header>b::before {
 }
 main>header h1 {
   max-width:9ch;
-  margin:clamp(25px,3.8vw,48px) 0 18px;
-  font-size:clamp(48px,7.65vw,92px);
+  margin:clamp(25px,3.1vw,43px) 0 17px;
+  font-size:clamp(48px,7.65vw,98px);
   font-weight:750;
-  letter-spacing:-.073em;
+  letter-spacing:-.057em;
   line-height:.94;
   text-wrap:balance;
 }
@@ -420,7 +441,7 @@ main>header p {
   right:1%;
   top:50%;
   margin-top:-23%;
-  z-index:-1;
+  z-index:-3;
   pointer-events:none;
   border-radius:50%;
   background:
@@ -484,9 +505,36 @@ main>header p {
   border-right-color:var(--studio-lime);
   clip-path:polygon(50% 50%,100% 20%,100% 79%);
 }
-main>nav {
+main>header:is([data-cover-image="loading"],[data-cover-image="ready"]) .studio-disc,
+main>header[data-cover-image="missing"] :is(.studio-cover,.studio-foreground) {visibility:hidden}
+main>header[data-compact] {
   display:flex;
+  align-items:center;
+  justify-content:space-between;
   flex-wrap:wrap;
+  min-height:44px;
+  gap:8px;
+  padding:9px clamp(13px,3vw,22px);
+  border-radius:18px;
+  background:linear-gradient(105deg,#140e23,#231833);
+}
+main>header[data-compact] h1 {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+main>header[data-compact] :is(p,.studio-feature,.studio-cover,.studio-foreground,.studio-disc) {
+  display:none;
+}
+main>header[data-compact] .studio-theme {position:static}
+main>nav {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
   margin:clamp(12px,2vw,22px) 0;
   gap:4px;
   background:#e9e7ef;
@@ -494,7 +542,7 @@ main>nav {
   border-radius:18px;
 }
 main>nav .btn {
-  flex:1 1 98px;
+  box-sizing:border-box;
   min-width:0;
   padding:6px 3px;
   background:transparent;
@@ -503,9 +551,11 @@ main>nav .btn {
   font-size:clamp(14px,1.45vw,16px);
   font-weight:600;
   letter-spacing:-.02em;
+  text-align:center;
+  text-decoration:none;
   overflow-wrap:anywhere;
 }
-main>nav .btn[aria-pressed=true] {
+main>nav .btn[aria-current="page"] {
   background:var(--studio-night);
   color:var(--studio-lime);
 }
@@ -532,40 +582,43 @@ main>nav .btn[aria-pressed=true] {
 #pane>.ds-flow-card .actions .btn {max-width:100%;overflow-wrap:anywhere}
 #pane .ds-flow-summary>div {padding:14px;background:#f2effc}
 #pane .ds-flow-summary b {font-size:clamp(19px,2.5vw,28px);letter-spacing:-.035em}
+#pane progress {
+  display:block;
+  width:100%;
+  height:6px;
+  margin-block:13px;
+  accent-color:var(--blue);
+}
+#pane h2[tabindex="-1"]:focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:3px;
+  border-radius:4px;
+}
+main>header h1[tabindex="-1"]:focus-visible {outline:2px solid var(--studio-lime);outline-offset:3px}
+#pane a.btn {text-decoration:none}
 @media (hover:hover) {
-  main>nav .btn[aria-pressed=false]:hover {background:#fff}
+  main>nav .btn:not([aria-current]):hover {background:#fff}
   #pane>.ds-flow-card .btn:enabled:hover {border-color:var(--blue)}
 }
-@media (max-width:930px) {main>nav .btn {flex-basis:22%}}
+@media (max-width:830px) {main>nav {grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px) {
   main>header h1 {font-size:clamp(38px,8.5vw,60px)}
   .studio-disc {width:53%;margin-top:-26.5%;right:-6%}
 }
 @media (max-width:560px) {
-  main>header {padding:21px 19px;background:linear-gradient(48deg,#1b182c 29%,#372663 65%,#957bff)}
+  main>header {padding:21px 19px}
   main>header p {max-width:38ch;font-size:14px}
-  main>header h1 {margin:29px 0 23px;font-size:clamp(34px,10.1vw,52px)}
+  main>header h1 {margin:26px 0 15px;font-size:clamp(36px,10.1vw,52px)}
   .studio-disc {width:min(51%,220px);margin-top:0;top:-9%;right:-14%}
   main>nav .btn {font-size:14px}
 }
-@media (max-width:440px) {main>nav .btn {flex-basis:29%}}
 @media (max-width:370px) {
-  main>nav .btn {flex-basis:40%}
+  main>nav .btn {padding-inline:1px;font-size:13px}
   .studio-disc {right:-17%}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .studio-disc {animation:studio-settle 640ms cubic-bezier(.18,.76,.25,1)}
-  .studio-disc i:last-child {animation:studio-measure 740ms cubic-bezier(.18,.76,.25,1)}
   main>nav .btn {transition:background-color .16s,color .16s}
 }
-@keyframes studio-settle {
-  from {transform:translateX(9%) rotate(-18deg);opacity:.45}
-}
-@keyframes studio-measure {
-  from {transform:rotate(-72deg)}
-}
-main>header {background:#140e23}
-main>header .studio-disc {z-index:-3}
 .studio-cover {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .studio-cover img {display:block;width:100%;height:100%;object-fit:cover;object-position:70% 54%}
 .studio-cover::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140d22cf 3%,#160d2475 38%,transparent 66%)}
@@ -575,19 +628,16 @@ main>header .studio-disc {z-index:-3}
   .studio-cover::after {background:linear-gradient(90deg,#140e23,transparent 58%),linear-gradient(0deg,#140e23b0,transparent 60%)}
   main>header p {max-width:29ch}
 }
-@media (prefers-reduced-motion:no-preference) {
-  .studio-cover img {animation:studio-cover-reveal 700ms cubic-bezier(.18,.76,.25,1) both}
-}
-@keyframes studio-cover-reveal {from{opacity:.68;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 .studio-theme,.studio-feature{min-height:44px;font:inherit;cursor:pointer;font-weight:650;border-radius:12px}
 .studio-theme{position:absolute;top:clamp(18px,3vw,34px);right:clamp(16px,3vw,34px);color:#fff;background:#1a1229e0;border:1px solid #a491c1;padding:6px 12px;font-size:13px}
-.studio-feature{display:inline-flex;margin-top:18px;padding:8px 14px;background:#d3fc83;color:#201827;border:1px solid #d3fc83;text-align:left}
+.studio-feature{display:inline-flex;align-items:center;margin-top:18px;padding:8px 14px;background:#d3fc83;color:#201827;border:1px solid #d3fc83;text-align:left}
 .studio-theme:focus-visible,.studio-feature:focus-visible{outline:2px solid #d3fc83;outline-offset:3px}
 #pane{scroll-margin-top:12px}
 :root[data-demo-theme=dark]{--ink:#f2ecff;--ink-2:#c6bbd7;--line:#534363;--sheet:#261e34;--blue:#cab3ff;--blue-soft:#38284c;--amber:#f7d18f;--amber-soft:#52361e;--green:#a4ecb7;--green-soft:#223e30;--studio-paper:#171021;--studio-night:#150d20;color:var(--ink);color-scheme:dark}
 [data-demo-theme=dark] main>nav{background:#281f36}
-[data-demo-theme=dark] main>nav .btn:hover{background:#423352}
+[data-demo-theme=dark] main>nav .btn:not([aria-current]):hover{background:#423352}
 [data-demo-theme=dark] .btn{background:var(--sheet);color:var(--ink)}
+[data-demo-theme=dark] main>nav .btn[aria-current="page"]{background:var(--studio-night);color:var(--studio-lime)}
 [data-demo-theme=dark] #pane>.ds-flow-card{border-color:var(--line)}
 [data-demo-theme=dark] #pane .ds-flow-summary>div{background:var(--blue-soft)}
 [data-demo-theme=dark] #pane>.ds-flow-card .btn.primary{color:#201827}
@@ -600,7 +650,6 @@ main>header .studio-disc {z-index:-3}
 /* The photograph, moving reflection and existing contrast veil occupy
    separate planes. Neither the text nor its hit targets ever move. */
 .studio-cover[data-optics] {container-type:size}
-.studio-cover[data-optics] img {animation:none}
 .studio-cover[data-optics]::after {z-index:2}
 @media (prefers-reduced-motion:no-preference) {
   @supports (width:1cqw) and (background:conic-gradient(white,transparent)) {
@@ -667,7 +716,6 @@ main>header .studio-disc {z-index:-3}
       left:70%;
       top:54%;
       transform:translate(-70%,-54%) var(--cover-angle,translateZ(0));
-      animation:none;
     }
   }
   @media(min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
@@ -681,14 +729,30 @@ main>header .studio-disc {z-index:-3}
 </style>
 </head>
 <body><main>
-<header><b>дискул<span>.</span></b><button type="button" class="studio-theme" id="studio-theme" aria-pressed="false">Тёмная тема</button><h1>Учебный кабинет</h1><p>Решай задачи и проверяй законы физики на учебных примерах.</p><button class="studio-feature" type="button">Открыть лабораторию</button><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture><svg class="studio-mask" width="0" height="0" aria-hidden="true"><defs><clipPath id="studio-disc-silhouette" clipPathUnits="objectBoundingBox"><path d="M .466 .817 C .425 .710 .478 .565 .566 .421 C .668 .255 .805 .116 .908 .068 C .979 .037 1 .079 .998 .202 C .994 .402 .879 .690 .768 .823 C .657 .950 .516 .966 .466 .817 Z"/></clipPath></defs></svg><picture class="studio-foreground" aria-hidden="true"><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" decoding="async"></picture></header>
+<header>
+  <b>дискул<span>.</span></b>
+  <h1>Учебный кабинет</h1>
+  <p>Попробуй решить две задачи по квадратичным функциям.</p>
+  <button class="studio-feature" type="button" data-home-work>Начать домашку</button>
+  <button type="button" class="studio-theme" id="studio-theme" aria-pressed="false">Тёмная тема</button>
+  <div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div>
+  <picture class="studio-cover" aria-hidden="true">
+    <source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg" width="680" height="617">
+    <img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <svg class="studio-mask" width="0" height="0" aria-hidden="true"><defs><clipPath id="studio-disc-silhouette" clipPathUnits="objectBoundingBox"><path d="M .466 .817 C .425 .710 .478 .565 .566 .421 C .668 .255 .805 .116 .908 .068 C .979 .037 1 .079 .998 .202 C .994 .402 .879 .690 .768 .823 C .657 .950 .516 .966 .466 .817 Z"/></clipPath></defs></svg>
+  <picture class="studio-foreground" aria-hidden="true">
+    <source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" decoding="async">
+  </picture>
+</header>
 <nav aria-label="Сценарии">
-<button class="btn" type="button" data-page="home" aria-pressed="true">Главная</button>
-<button class="btn" type="button" data-page="calendar" aria-pressed="false">Календарь</button>
-<button class="btn" type="button" data-page="billing" aria-pressed="false">Оплата</button>
-<button class="btn" type="button" data-page="work" aria-pressed="false">Домашка</button>
-<button class="btn" type="button" data-page="review" aria-pressed="false">Проверка</button>
-<button class="btn" type="button" data-page="labs" aria-pressed="false">Лаборатория</button>
+<a href="#home" class="btn" data-page="home" aria-current="page">Главная</a>
+<a href="#calendar" class="btn" data-page="calendar">Календарь</a>
+<a href="#billing" class="btn" data-page="billing">Оплата</a>
+<a href="#work" class="btn" data-page="work">Домашка</a>
+<a href="#review" class="btn" data-page="review">Проверка</a>
+<a href="#labs" class="btn" data-page="labs">Лаборатория</a>
 </nav>
 <section id="pane" aria-label="Текущий сценарий"></section>
 <noscript>Включи JavaScript для работы с демо.</noscript>
@@ -735,14 +799,33 @@ const DischoolParabola = (() => {
   const number = n => format.format(Math.abs(n) < 1e-12 ? 0 : n);
   const approx = n => (Math.abs(n*10000-Math.round(n*10000)) > 1e-7 ? '≈ ' : '') + number(n);
   const pair = (x,y) => '(' + approx(x) + '; ' + approx(y) + ')';
+  const normalDecimal = raw => String(raw).trim().replace('−','-').replace(',','.');
+  const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  let inputNumber = 0;
 
   // Round decimal input symmetrically at the third digit. A draft can be empty or just a sign.
   function parseCoefficient(raw) {
-    const text = String(raw).trim().replace('−','-').replace(',','.');
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
+    const text = normalDecimal(raw);
+    if (!decimal.test(text) || Math.abs(Number(text)) > 100) return null;
     const [integer, fraction=''] = text.replace(/^[+-]/,'').split('.');
     const cents = Number(integer)*100 + Number(fraction.padEnd(2,'0').slice(0,2)) + (fraction[2] >= '5' ? 1 : 0);
-    return cents ? Math.sign(Number(text))*Math.min(10000,cents)/100 : 0;
+    return cents ? Math.sign(Number(text))*cents/100 : 0;
+  }
+
+  function readDecimal(box, error, onValue) {
+    const text = normalDecimal(box.value);
+    const value = parseCoefficient(text);
+    const incomplete = /^[+-]?\.?$/.test(text);
+    error.textContent = value !== null || incomplete ? '' :
+      decimal.test(text) ? 'Введите число от −100 до 100.' : 'Введите число через запятую или точку.';
+    box.setAttribute('aria-invalid', String(Boolean(error.textContent)));
+    if (value !== null) onValue(value);
+  }
+
+  function commitDecimal(box, error, value) {
+    box.value = number(value);
+    error.textContent = '';
+    box.setAttribute('aria-invalid','false');
   }
 
   function polynomial(values, variables) {
@@ -787,7 +870,7 @@ const DischoolParabola = (() => {
   }
 
   // Clip each hyperbola branch analytically before sampling. Never join across x=h.
-  function segments(values,family='parabola',zoom=1) {
+  function segments(values,family='parabola',zoom=1,domain=null) {
     const [k,h,v] = values;
     const xMax=9*zoom, yMax=6*zoom;
     let intervals = [[-xMax,xMax]];
@@ -803,6 +886,8 @@ const DischoolParabola = (() => {
         return [Math.max(-xMax,lo),Math.min(xMax,hi)];
       }).filter(segment => segment && segment[0] < segment[1]);
     }
+    if (domain) intervals = intervals.map(([lo,hi]) => [Math.max(lo,domain.min),Math.min(hi,domain.max)])
+      .filter(([lo,hi]) => lo < hi);
     return intervals.map(([lo,hi]) => {
       const count = Math.ceil((hi-lo)*64/zoom);
       return Array.from({length:count+1},(_,i) => {
@@ -815,15 +900,23 @@ const DischoolParabola = (() => {
     });
   }
 
-  function intersections(values,family,m) {
+  function inDomain(x, domain) {
+    if (!domain) return true;
+    const lo = x-domain.min, hi = domain.max-x;
+    const epsilon = 1e-8;
+    return (lo > epsilon || Math.abs(lo) <= epsilon && domain.includeMin) &&
+      (hi > epsilon || Math.abs(hi) <= epsilon && domain.includeMax);
+  }
+
+  function intersections(values,family,m,domain=null) {
     const shifted = values.slice();
     const last = shifted.length-1;
     shifted[last] = Math.round((shifted[last]-m)*100)/100;
     const {roots,infinite} = solve(shifted,family);
-    return {roots,infinite,m};
+    return {roots:roots.filter(x => inDomain(x,domain)),infinite,m};
   }
 
-  function paint(canvas,values,family,compare,result,level,zoom) {
+  function paint(canvas,values,family,compare,result,level,zoom,domain) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const ink = '#f6f1ff', lime = '#c8f76b';
@@ -839,11 +932,11 @@ const DischoolParabola = (() => {
     }
     ctx.clearRect(0,0,640,416);
     ctx.save();
-    ctx.font = '21px system-ui';
+    ctx.font = '28px system-ui';
     ctx.fillStyle = ink;
     for (let x=-9;x<=9;x++) {
       stroke([[x*zoom,-yMax],[x*zoom,yMax]],x ? '#ffffff22':'#ffffffaa',x ? 1:2);
-      if (x && x%4 === 0) ctx.fillText(String(x*zoom),X(x*zoom)-10,234);
+      if (x && x%4 === 0) ctx.fillText(String(x*zoom),X(x*zoom)-20,239);
     }
     for (let y=-6;y<=6;y++) {
       stroke([[-xMax,y*zoom],[xMax,y*zoom]],y ? '#ffffff22':'#ffffffaa',y ? 1:2);
@@ -851,7 +944,7 @@ const DischoolParabola = (() => {
     }
     ctx.fillText('x',615,202);
     ctx.fillText('y',330,32);
-    ctx.fillText('0',298,233);
+    ctx.fillText('0',293,239);
     ctx.beginPath();
     ctx.rect(25,8,590,400);
     ctx.clip();
@@ -862,13 +955,19 @@ const DischoolParabola = (() => {
       stroke([[-xMax,v],[xMax,v]],'#cbb7ff',2,[3,5]);
     }
     if (level) stroke([[-xMax,level.m],[xMax,level.m]],'#f6adda',3);
-    segments(values,family,zoom).forEach(path => stroke(path,lime,5));
-    const markers = result.roots.map(x => [x,0]);
-    if (result.kind === 'parabola') markers.push([result.x,result.y]);
-    if (result.kind === 'hole') markers.push([result.h,result.v]);
-    for (const [x,y] of markers) {
+    segments(values,family,zoom,domain).forEach(path => stroke(path,lime,5));
+    const markers = result.roots.filter(x => inDomain(x,domain)).map(x => [x,0,false]);
+    if (result.kind === 'parabola' && inDomain(result.x,domain)) markers.push([result.x,result.y,false]);
+    if (domain) {
+      for (const [x,included] of [[domain.min,domain.includeMin],[domain.max,domain.includeMax]]) {
+        const y = evaluate(values,x,family);
+        if (y !== null) markers.push([x,y,!included]);
+      }
+    }
+    if (result.kind === 'hole' && (!domain || result.h>=domain.min && result.h<=domain.max)) markers.push([result.h,result.v,true]);
+    for (const [x,y,open] of markers) {
       if (Math.abs(x)>xMax || Math.abs(y)>yMax) continue;
-      ctx.fillStyle = result.kind === 'hole' ? '#242038' : lime;
+      ctx.fillStyle = open ? '#242038' : lime;
       ctx.strokeStyle = lime;
       ctx.setLineDash([]);
       ctx.lineWidth = 3;
@@ -914,15 +1013,29 @@ const DischoolParabola = (() => {
           <div class="parabola-equation" aria-label="Уравнение функции">y = <span data-equation></span></div>
           <canvas width="640" height="416" aria-hidden="true"></canvas>
           <label class="parabola-zoom">Область графика
-            <select data-zoom><option value="1">Обычная</option><option value="2">В 2 раза шире</option><option value="5">В 5 раз шире</option><option value="20">В 20 раз шире</option></select>
+            <select data-zoom><option value="1">Обычная</option><option value="2">В 2 раза шире</option><option value="5">В 5 раз шире</option><option value="20">В 20 раз шире</option><option value="100">В 100 раз шире</option><option value="1000">В 1000 раз шире</option></select>
           </label>
           <small class="parabola-window"></small>
           <label class="parabola-compare"><input type="checkbox" data-compare><span></span></label>
           <label class="parabola-compare"><input type="checkbox" data-level> Добавить прямую y = m</label>
           <div class="parabola-level" hidden>
-            <label>m <input type="number" step="0.01" min="-100" max="100" inputmode="decimal" value="1" data-m></label>
+            <label>m <input type="text" inputmode="decimal" value="1" data-m></label>
+            <span class="parabola-input-error" data-m-error aria-live="polite"></span>
             <output aria-live="polite"></output>
           </div>
+          <label class="parabola-compare"><input type="checkbox" data-limit> Ограничить область по x</label>
+          <fieldset class="parabola-domain" hidden>
+            <legend>Границы промежутка</legend>
+            <div class="parabola-domain-fields">
+              <div><label>От <input type="text" inputmode="decimal" value="-2" data-bound="min"></label>
+                <span class="parabola-input-error" data-bound-error="min" aria-live="polite"></span>
+                <label class="parabola-compare"><input type="checkbox" data-include="min" aria-label="Включить левую границу" checked> Включить</label></div>
+              <div><label>До <input type="text" inputmode="decimal" value="2" data-bound="max"></label>
+                <span class="parabola-input-error" data-bound-error="max" aria-live="polite"></span>
+                <label class="parabola-compare"><input type="checkbox" data-include="max" aria-label="Включить правую границу" checked> Включить</label></div>
+            </div>
+            <p class="parabola-input-error" data-domain-error aria-live="polite"></p>
+          </fieldset>
         </div>
         <div class="parabola-controls"></div>
       </div>
@@ -936,16 +1049,34 @@ const DischoolParabola = (() => {
     const compare = find('[data-compare]'), feedback = find('[data-feedback]'), canvas = find('canvas');
     const controls = find('.parabola-controls');
     const level = find('[data-level]'), mBox = find('[data-m]'), scale = find('[data-zoom]');
+    const limit = find('[data-limit]'), bounds = [...root.querySelectorAll('[data-bound]')];
+    const defaultDomain = {min:-2,max:2,includeMin:true,includeMax:true};
+    let domain = {...defaultDomain};
     let m = 1;
     let family,values,result;
+    function linkError(box,error,label) {
+      error.id = `parabola-${++inputNumber}-${label}`;
+      box.setAttribute('aria-describedby',error.id);
+    }
+
+    function domainText() {
+      return (domain.includeMin ? '[' : '(') + number(domain.min) + '; ' +
+        number(domain.max) + (domain.includeMax ? ']' : ')');
+    }
+
     function draw() {
-      const points = level.checked ? intersections(values,family,m) : null;
+      const restriction = limit.checked ? domain : null;
+      const points = level.checked ? intersections(values,family,m,restriction) : null;
       find('.parabola-level').hidden = !points;
-      if (points) find('output').textContent = 'Общих точек на всём графике — '+
-        (points.infinite ? 'бесконечно много' : points.roots.length);
+      find('.parabola-domain').hidden = !restriction;
+      if (points) {
+        const label = restriction ? 'Общих точек при x ∈ '+domainText()+' — ' : 'Общих точек на всём графике — ';
+        find('output').textContent = label + (points.infinite ? 'бесконечно много' : points.roots.length);
+      }
       const zoom=Number(scale.value);
-      find('.parabola-window').textContent='В окне x от −'+9*zoom+' до '+9*zoom+', y от −'+6*zoom+' до '+6*zoom+'. Свойства указаны для всего графика.';
-      paint(canvas,values,family,compare.checked,result,points,zoom);
+      const window = 'В окне x от −'+9*zoom+' до '+9*zoom+', y от −'+6*zoom+' до '+6*zoom+'.';
+      find('.parabola-window').textContent = window + (restriction ? ' Выбранный промежуток: '+domainText()+'.' : '');
+      paint(canvas,values,family,compare.checked,result,points,zoom,restriction);
     }
     function render() {
       result = solve(values,family);
@@ -953,7 +1084,9 @@ const DischoolParabola = (() => {
       const kinds = {parabola:'Парабола',line:'Прямая',constant:'Постоянная функция',hyperbola:'Гипербола',hole:'Прямая без точки'};
       const prefix = family === 'parabola' && !values[0] ? 'a = 0 · ' : !values[0] ? 'k = 0 · ' : '';
       find('[data-kind]').textContent = prefix+kinds[result.kind];
-      find('dl').innerHTML = details({...result,a:values[0]}).map(([name,value,key]) =>
+      const shown = limit.checked ? {...result,roots:result.roots.filter(x => inDomain(x,domain))} : result;
+      find('dl').innerHTML = details({...shown,a:values[0]}).map(([name,value,key]) =>
+        key === 'roots' && limit.checked ? `<div><dt>Корни на ${domainText()}</dt><dd data-roots>${result.infinite ? (result.kind === 'hole' && inDomain(result.h,domain) ? 'Все x, кроме '+number(result.h) : 'Все x на промежутке') : value}</dd></div>` :
         `<div><dt>${name}</dt><dd${key ? ' data-'+key : ''}>${value}</dd></div>`).join('');
       feedback.textContent = '';
       draw();
@@ -970,7 +1103,8 @@ const DischoolParabola = (() => {
         <small>Ввод от −100 до 100, округление до сотых</small>
         ${spec.fields.map(([name,meaning]) => `<div class="parabola-field">
           <span>${name} <small>${meaning}</small></span>
-          <input type="number" step="0.01" min="-100" max="100" inputmode="decimal" aria-label="Значение ${name}">
+          <input type="text" inputmode="decimal" aria-label="Значение ${name}">
+          <span class="parabola-input-error" aria-live="polite"></span>
           <input type="range" min="-6" max="6" step="0.01" aria-label="${name} — ${meaning}">
         </div>`).join('')}</fieldset>
         <div class="parabola-actions" role="group" aria-label="Примеры">
@@ -986,36 +1120,42 @@ const DischoolParabola = (() => {
       function sync() {
         fields.forEach((field,i) => {
           const [box,range] = field.querySelectorAll('input');
-          box.value = values[i];
+          commitDecimal(box,field.querySelector('.parabola-input-error'),values[i]);
           setRange(range,values[i]);
         });
         render();
       }
       fields.forEach((field,i) => {
         const [box,range] = field.querySelectorAll('input');
+        const error = field.querySelector('.parabola-input-error');
+        linkError(box,error,'coefficient');
         range.addEventListener('input',() => {
           values[i] = Number(range.value);
-          box.value = range.value;
+          commitDecimal(box,error,values[i]);
           render();
         });
-        box.addEventListener('input',() => {
-          const value = parseCoefficient(box.value);
-          if (value === null) return;
+        box.addEventListener('input',() => readDecimal(box,error,value => {
           values[i] = value;
           setRange(range,value);
           render();
-        });
-        box.addEventListener('blur',() => { box.value = values[i]; });
-        box.addEventListener('keydown',e => {
-          if (e.key === 'Enter') { e.preventDefault(); box.blur(); }
-        });
+        }));
+        box.addEventListener('blur',() => commitDecimal(box,error,values[i]));
       });
       controls.onclick = e => {
         const b = e.target.closest('button');
         if (!b) return;
         if (b.hasAttribute('data-reset')) {
-          compare.checked = level.checked = false;
-          mBox.value = m = 1;
+          compare.checked = level.checked = limit.checked = false;
+          scale.value = '1';
+          m = 1;
+          commitDecimal(mBox,find('[data-m-error]'),m);
+          domain = {...defaultDomain};
+          bounds.forEach(box => {
+            const key = box.dataset.bound;
+            commitDecimal(box,find('[data-bound-error="'+key+'"]'),domain[key]);
+          });
+          root.querySelectorAll('[data-include]').forEach(box => { box.checked = true; });
+          find('[data-domain-error]').textContent = '';
         }
         values = spec.presets[Number(b.dataset.preset || 0)][1].slice();
         sync();
@@ -1025,17 +1165,43 @@ const DischoolParabola = (() => {
     scale.addEventListener('change',draw);
     compare.addEventListener('change',draw);
     level.addEventListener('change',draw);
-    mBox.addEventListener('input',() => {
-      const next = parseCoefficient(mBox.value);
-      if (next !== null) { m = next; draw(); }
+    const mError = find('[data-m-error]');
+    linkError(mBox,mError,'level');
+    mBox.addEventListener('input',() => readDecimal(mBox,mError,next => { m = next; draw(); }));
+    mBox.addEventListener('blur',() => commitDecimal(mBox,mError,m));
+    const includeMin = find('[data-include="min"]'), includeMax = find('[data-include="max"]');
+    const domainError = find('[data-domain-error]');
+    function updateDomain() {
+      const [min,max] = bounds.map(box => parseCoefficient(box.value));
+      if (min === null || max === null) return;
+      domainError.textContent = min < max ? '' : 'Левая граница должна быть меньше правой.';
+      if (min >= max) return;
+      domain = {min,max,includeMin:includeMin.checked,includeMax:includeMax.checked};
+      render();
+    }
+    bounds.forEach(box => {
+      const key = box.dataset.bound;
+      const error = find('[data-bound-error="'+key+'"]');
+      linkError(box,error,'bound');
+      box.addEventListener('input', () => readDecimal(box,error,updateDomain));
+      box.addEventListener('blur', () => {
+        commitDecimal(box,error,domain[key]);
+        updateDomain();
+      });
     });
-    mBox.addEventListener('blur',() => { mBox.value = m; });
+    [includeMin,includeMax].forEach(box => box.addEventListener('change',updateDomain));
+    limit.addEventListener('change',render);
+    root.addEventListener('keydown',e => {
+      if (e.key === 'Enter' && e.target.matches('input[type=text]')) { e.preventDefault(); e.target.blur(); }
+    });
     root.querySelectorAll('[data-family]').forEach(b => b.onclick = () => {
       if (family !== b.dataset.family) select(b.dataset.family);
     });
     root.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => {
-      const correct = Number(b.dataset.answer) === (result.infinite ? 3 : result.roots.length);
-      const reason = result.kind === 'parabola' ? 'D '+(result.d > 0 ? '>' : result.d < 0 ? '<' : '=')+' 0.' :
+      const roots = limit.checked ? result.roots.filter(x => inDomain(x,domain)) : result.roots;
+      const correct = Number(b.dataset.answer) === (result.infinite ? 3 : roots.length);
+      const reason = limit.checked ? 'Учитывай только пересечения с осью x при x ∈ '+domainText()+'.' :
+        result.kind === 'parabola' ? 'D '+(result.d > 0 ? '>' : result.d < 0 ? '<' : '=')+' 0.' :
         result.infinite ? 'На всей области определения y = 0.' :
         result.roots.length ? 'График пересекает ось x один раз.' : 'График не пересекает ось x.';
       feedback.textContent = (correct ? 'Верно. ' : 'Попробуй ещё. ')+reason;
@@ -1056,13 +1222,24 @@ const DischoolLabHub = (() => {
       {id:'story', mark:'F = ma', name:'Два бруска на нити', summary:'Разбери схему сил и проверь на стенде, как масса влияет на движение.', action:'Пройти разбор', extra:'Открыть стенд'}
     ]}
   ];
+  const titles = {labs:'Лаборатория',graph:'Конструктор графиков',circle:'Вписанный угол',
+    story:'Два бруска на нити',mechanics:'Два бруска на нити'};
+
+  function route(hash) {
+    const name=hash.replace(/^#/,'');
+    const tool=name.startsWith('labs/') ? name.slice(5) : name;
+    if (Object.prototype.hasOwnProperty.call(titles,tool)) return tool;
+    return name.startsWith('labs/') ? 'labs' : null;
+  }
+
+  const href = name => name === 'labs' ? '#labs' : '#labs/'+name;
   function html() {
     return '<div class="ds-lab-hub">'+subjects.map(subject=>
       '<section class="ds-lab-subject" aria-labelledby="ds-lab-'+subject.id+'"><h2 id="ds-lab-'+subject.id+'">'+subject.name+'</h2><div class="ds-lab-grid">'+
       subject.items.map(item=>
         '<article class="ds-flow-card ds-lab-card" data-lab-accent="'+item.id+'"><span class="ds-lab-mark" aria-hidden="true">'+item.mark+'</span><h3>'+item.name+'</h3><p>'+item.summary+'</p>'+
-        '<div class="ds-lab-actions"><button class="btn primary" type="button" data-lab-target="'+item.id+'">'+item.action+'</button>'+
-        (item.extra?'<button class="btn" type="button" data-lab-target="mechanics">'+item.extra+'</button>':'')+'</div></article>'
+        '<div class="ds-lab-actions"><a class="btn primary" href="'+href(item.id)+'" data-lab-target="'+item.id+'">'+item.action+'</a>'+
+        (item.extra?'<a class="btn" href="'+href('mechanics')+'" data-lab-target="mechanics">'+item.extra+'</a>':'')+'</div></article>'
       ).join('')+'</div></section>'
     ).join('')+'</div>';
   }
@@ -1073,7 +1250,7 @@ const DischoolLabHub = (() => {
       '<li>Если ищешь число решений при разных значениях m, сравни график с горизонталью y = m.</li></ol>'+
       '<p>Если функция задана по частям, рассматривай каждую формулу на своём промежутке.</p></details>';
   }
-  return {html,graphGuide};
+  return {html,graphGuide,route,href,titles};
 })();
 
 const DischoolMechanics = (() => {
@@ -1129,7 +1306,7 @@ const DischoolMechanics = (() => {
             </div>
             <span class="mech-zero">0 м</span><span class="mech-end">3 м</span>
           </div>
-          <label class="mech-toggle"><input data-forces type="checkbox"> Показать горизонтальные силы</label><p class="mech-force-note"></p>
+          <label class="mech-toggle"><input data-forces type="checkbox"> Показать силы</label><p class="mech-force-note"></p>
         </div>
         <div class="mech-panel">
           <fieldset><legend>Параметры опыта</legend>
@@ -1157,8 +1334,8 @@ const DischoolMechanics = (() => {
     let parameters = {...initial};
     let clock = createClock(endTime(parameters));
     let frame = 0;
+    let listening = false;
     let baseline = null;
-    let previousTick = '';
     const find = selector => root.querySelector(selector);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const system = find('.mech-system');
@@ -1172,13 +1349,10 @@ const DischoolMechanics = (() => {
     function paint(time) {
       const state = {time, ...sample(parameters, time)};
       system.style.setProperty('--mech-shift', (reduced.matches ? 0 : Math.min(95, state.distance / travel * 95))+'%');
-      const tick = show(time);
-      if (tick !== previousTick) {
-        previousTick = tick;
-        for (const value of measures) {
-          const key = value.dataset.measure;
-          value.textContent = show(state[key])+' '+units[key];
-        }
+      for (const value of measures) {
+        const key = value.dataset.measure;
+        const text = show(state[key])+' '+units[key];
+        if (value.textContent !== text) value.textContent = text;
       }
     }
 
@@ -1212,25 +1386,44 @@ const DischoolMechanics = (() => {
     }
 
     function reset(message) {
-      cancelAnimationFrame(frame);
+      stopFrame();
       clock = createClock(endTime(parameters));
-      previousTick = '';
       paint(0);
       run.textContent = 'Запустить';
       status.textContent = message;
     }
 
     function tick(now) {
-      if (!root.isConnected) return;
+      if (!root.isConnected) { stopFrame(); return; }
       const time = clock.time(now);
       paint(time);
       if (time >= endTime(parameters)) {
+        stopFrame();
         clock.pause(now);
         run.textContent = 'Повторить';
         status.textContent = sample(parameters,time).distance >= travel-1e-8 ?
           'Остановлено у границы шкалы. В модели препятствий нет.' :
           parameters.force ? 'Измерение завершено.' : 'Сила равна нулю. Бруски остались на месте.';
       } else frame = requestAnimationFrame(tick);
+    }
+
+    function stopFrame() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (listening) document.removeEventListener('visibilitychange',onVisibility);
+      listening = false;
+    }
+
+    function pause(message) {
+      clock.pause(performance.now());
+      stopFrame();
+      paint(clock.time(performance.now()));
+      run.textContent = 'Продолжить';
+      status.textContent = message;
+    }
+
+    function onVisibility() {
+      if (document.hidden && clock.running) pause('Пауза. Продолжи, когда вернёшься к опыту.');
     }
 
     function change(key, field) {
@@ -1259,11 +1452,7 @@ const DischoolMechanics = (() => {
     run.addEventListener('click', () => {
       const now = performance.now();
       if (clock.running) {
-        clock.pause(now);
-        cancelAnimationFrame(frame);
-        paint(clock.time(now));
-        run.textContent = 'Продолжить';
-        status.textContent = 'Пауза.';
+        pause('Пауза.');
         return;
       }
       if (clock.time(now) >= endTime(parameters)) reset('');
@@ -1271,6 +1460,8 @@ const DischoolMechanics = (() => {
       run.textContent = 'Пауза';
       status.textContent = reduced.matches ? 'Опыт идёт. Движение скрыто, показания обновляются.' : 'Опыт идёт.';
       frame = requestAnimationFrame(tick);
+      document.addEventListener('visibilitychange',onVisibility);
+      listening = true;
     });
     find('[data-reset]').addEventListener('click', () => reset('Опыт сброшен. Бруски снова покоятся.'));
     find('[data-compare]').addEventListener('click', () => {
@@ -1285,6 +1476,7 @@ const DischoolMechanics = (() => {
     });
     syncParameters();
     paint(0);
+    return stopFrame;
   }
 
   return {mount, sample, endTime, createClock};
@@ -1302,21 +1494,21 @@ const DischoolCircle = (() => {
   const direction = (from, to) => Math.atan2(to.y - from.y, to.x - from.x) / rad;
   const xy = p => p.x + ' ' + p.y;
 
-  // Position runs left to right along the complementary arc. Keep C clear of A and B.
-  function geometry(arc, position) {
+  function geometry(arc, position, onMinor = false) {
     if (!Number.isFinite(arc) || arc < 60 || arc > 180 || !Number.isFinite(position))
       throw new RangeError('Проверь величину дуги и положение точки');
     const start = -90 - arc / 2;
-    const limit = 180 - arc / 2 - 22;
-    const rotation = 90 - limit * clamp(position, 100) / 100;
+    const limit = (onMinor ? arc / 2 : 180 - arc / 2) - 22;
+    const rotation = (onMinor ? -1 : 1) * (90 - limit * clamp(position, 100) / 100);
+    const central = onMinor ? 360 - arc : arc;
     return {
       A: point(start), B: point(start + arc), C: point(rotation),
-      start, rotation, limit, central: arc, inscribed: arc / 2
+      start, rotation, limit, central, inscribed: central / 2
     };
   }
 
   function sector(origin, start, angle, r) {
-    return `M${xy(origin)} L${xy(point(start, r, origin))} A${r} ${r} 0 0 1 ${xy(point(start + angle, r, origin))} Z`;
+    return `M${xy(origin)} L${xy(point(start, r, origin))} A${r} ${r} 0 ${Number(angle > 180)} 1 ${xy(point(start + angle, r, origin))} Z`;
   }
 
   function mount(root) {
@@ -1330,8 +1522,11 @@ const DischoolCircle = (() => {
           <svg viewBox="0 0 320 320" role="img" aria-label="Окружность с центром O">
             <circle cx="160" cy="160" r="122" stroke="#958daa" stroke-width="1.5" fill="none"/>
             <g stroke-linejoin="round" stroke-linecap="round" fill="none">
-              <path data-radii stroke="#cbb7ff" stroke-width="2" stroke-dasharray="5 5"/>
-              <path data-central-sector stroke="#cbb7ff" fill="#cbb7ff" fill-opacity=".29" stroke-width="2"/>
+              <g data-construction>
+                <path data-radii stroke="#cbb7ff" stroke-width="2" stroke-dasharray="5 5"/>
+                <path data-central-sector stroke="#cbb7ff" fill="#cbb7ff" fill-opacity=".29" stroke-width="2"/>
+              </g>
+              <path data-base stroke="#f6f1ff" stroke-opacity=".66" stroke-width="2"/>
               <path data-chords stroke="#f6f1ff" stroke-width="2.3"/>
               <path data-sector stroke="#c8f76b" fill="#c8f76b" fill-opacity=".32" stroke-width="2"/>
               <path data-arc stroke="#cbb7ff" stroke-width="7"/>
@@ -1349,15 +1544,20 @@ const DischoolCircle = (() => {
         </div>
         <div class="cl-panel">
           <fieldset>
-            <legend>Дуга AB</legend>
-            <div class="cl-row">${[60,90,120,180].map(n => `<button type="button" data-size="${n}">${n}°</button>`).join('')}</div>
+            <legend>Положение хорды AB</legend>
+            <div class="cl-row">${[60,90,120,180].map(n => `<button type="button" data-size="${n}">${n === 180 ? 'Диаметр' : n+'°'}</button>`).join('')}</div>
           </fieldset>
           <label>Положение C
-            <input type="range" min="-100" max="100" value="-30" step="1" aria-label="Положение точки C на окружности">
+            <input type="range" min="-100" max="100" value="-30" step="1" data-position aria-label="Положение точки C на окружности">
           </label>
-          <p>Передвигай C за зелёную точку или ползунком. Оба угла опираются на фиолетовую дугу AB.</p>
+          <div class="cl-row">
+            <button type="button" data-other-arc>Перенести C на другую дугу</button>
+            <button type="button" data-reset>Сбросить</button>
+          </div>
+          <label class="cl-toggle"><input data-show type="checkbox" checked> Показать построение</label>
+          <p>Передвигай C за зелёную точку или ползунком. Вписанный угол ACB равен половине градусной меры выделенной дуги AB, которая не содержит C.</p>
           <fieldset class="cl-check">
-            <legend>Что происходит с ∠ACB, когда движется только C?</legend>
+            <legend>Что происходит с ∠ACB, пока C движется по одной дуге?</legend>
             <div class="cl-row">
               <button type="button" data-choice="changes">Меняется</button>
               <button type="button" data-choice="same">Остаётся тем же</button>
@@ -1368,21 +1568,24 @@ const DischoolCircle = (() => {
       </section>`;
     const find = selector => root.querySelector(selector);
     const svg = find('svg');
-    const slider = find('input');
+    const slider = find('[data-position]');
+    const construction = find('[data-show]');
     const grip = find('.cl-grip');
     const feedback = find('[role=status]');
     const sizes = root.querySelectorAll('[data-size]');
     const choices = root.querySelectorAll('[data-choice]');
-    let arc = 120, drag = null;
+    let arc = 120, onMinor = false, drag = null;
 
     function draw() {
-      const {A,B,C,start,rotation,central,inscribed} = geometry(arc, +slider.value);
+      const {A,B,C,start,rotation,central,inscribed} = geometry(arc, +slider.value,onMinor);
+      const first = onMinor ? B : A, last = onMinor ? A : B;
       const path = (key, d) => find('[data-' + key + ']').setAttribute('d', d);
-      path('arc', `M${xy(A)} A${radius} ${radius} 0 0 1 ${xy(B)}`);
+      path('arc', `M${xy(first)} A${radius} ${radius} 0 ${Number(central > 180)} 1 ${xy(last)}`);
+      path('base', `M${xy(A)} L${xy(B)}`);
       path('radii', `M${xy(A)} L${xy(O)} L${xy(B)}`);
       path('chords', `M${xy(A)} L${xy(C)} L${xy(B)}`);
-      path('sector', sector(C, direction(C,A), inscribed, 32));
-      path('central-sector', sector(O, start, central, 26));
+      path('sector', sector(C, direction(C,first), inscribed, 30));
+      path('central-sector', sector(O, start + (onMinor ? arc : 0), central, 26));
       for (const [name,p,angle] of [['A',A,start],['B',B,start+arc],['C',C,rotation]]) {
         const group = find('[data-point="' + name + '"]');
         group.setAttribute('transform', `translate(${xy(p)})`);
@@ -1394,10 +1597,28 @@ const DischoolCircle = (() => {
       const position = +slider.value;
       const place = position ? Math.abs(position) + '% пути от середины ' + (position < 0 ? 'влево' : 'вправо') : 'Середина дуги';
       slider.setAttribute('aria-valuetext', place + ', угол ACB ' + inscribed + '°');
-      svg.setAttribute('aria-label', `Центр O. Дуга AB и угол AOB равны ${central}°. Угол ACB равен ${inscribed}°. Точка C на другой дуге.`);
+      svg.setAttribute('aria-label', `Центр O. Выделенная дуга AB и соответствующий центральный угол AOB равны ${central}°. Угол ACB равен ${inscribed}°.`);
     }
 
     slider.addEventListener('input', draw);
+    function showConstruction() {
+      find('[data-construction]').setAttribute('visibility',construction.checked ? 'visible' : 'hidden');
+    }
+    construction.addEventListener('change',showConstruction);
+    find('[data-other-arc]').addEventListener('click', () => {
+      onMinor = !onMinor;
+      draw();
+    });
+    find('[data-reset]').addEventListener('click', () => {
+      arc = 120;
+      onMinor = false;
+      slider.value = '-30';
+      construction.checked = true;
+      choices.forEach(button => button.removeAttribute('aria-pressed'));
+      feedback.textContent = '';
+      showConstruction();
+      draw();
+    });
     sizes.forEach(b => b.addEventListener('click', () => {
       arc = +b.dataset.size;
       draw();
@@ -1425,12 +1646,15 @@ const DischoolCircle = (() => {
       if (!matrix) return;
       const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
       if (Math.hypot(p.x-O.x,p.y-O.y) < 16) return;
-      const {limit} = geometry(arc,0);
-      const offset = Math.atan2(p.x-O.x,p.y-O.y) / rad;
-      // Crossing the excluded arc must not teleport C to the opposite endpoint.
-      if (Math.abs(offset) <= limit) drag.side = 0;
-      else if (!drag.side) drag.side = Math.sign(offset);
-      slider.value = Math.round(100 * (drag.side || offset / limit));
+      const minorOffset = Math.atan2(p.x-O.x,O.y-p.y) / rad;
+      const majorOffset = Math.atan2(p.x-O.x,p.y-O.y) / rad;
+      const minorLimit = geometry(arc,0,true).limit;
+      const majorLimit = geometry(arc,0).limit;
+      if (Math.abs(minorOffset) <= minorLimit) onMinor = true;
+      else if (Math.abs(majorOffset) <= majorLimit) onMinor = false;
+      else return;
+      const offset = onMinor ? minorOffset / minorLimit : majorOffset / majorLimit;
+      slider.value = Math.round(100 * offset);
       draw();
     });
     draw();
@@ -1444,16 +1668,19 @@ window.DischoolStudioStory = (() => {
     {
       key:'setup', label:'Установка', title:'Что связывает бруски?',
       text:'На гладком столе лежат два бруска. Между ними натянута невесомая нить. Она не растягивается. Что произойдёт, если потянуть правый брусок вправо?',
+      caption:'В начале опыта оба бруска покоятся',
       diagram:'Два бруска в покое на горизонтальной поверхности. Нить соединяет их боковые грани.'
     },
     {
       key:'forces', label:'Силы', title:'Куда тянет нить?',
       text:'Сила F тянет правый брусок вправо. Нить тянет его влево, а левый брусок вправо. Силы натяжения T равны по модулю и действуют на разные бруски.',
+      caption:'Горизонтальные силы · длины стрелок условные',
       diagram:'Показаны только горизонтальные силы. Стрелки T направлены навстречу друг другу. Стрелка F направлена вправо. Длины условные.'
     },
     {
       key:'evidence', label:'Движение', title:'Почему они едут вместе?',
       text:'За одно и то же время оба бруска сместились вправо на одинаковое расстояние. Пока нить натянута, расстояние между ними постоянно. Их ускорения равны.',
+      caption:'Пунктиром показано начальное положение',
       diagram:'Пунктир отмечает начальные положения. Оба бруска сдвинуты вправо на одинаковое расстояние. Длина нити не изменилась.'
     }
   ];
@@ -1480,35 +1707,29 @@ window.DischoolStudioStory = (() => {
         <div class="ds-story-steps" role="group" aria-label="Этапы опыта">
           ${steps.map((step,i)=>`<button type="button" data-story-step="${i}">${step.label}</button>`).join('')}
         </div>
-        <div class="ds-story-copy" aria-live="polite" aria-atomic="true">
-          <h2></h2><p></p>
+        <div class="ds-story-copy">
+          <div class="ds-story-current" aria-live="polite" aria-atomic="true"><h2></h2><p></p></div>
+          ${steps.map(step=>`<div class="ds-story-measure" aria-hidden="true"><h2>${step.title}</h2><p>${step.text}</p></div>`).join('')}
         </div>
-        <button type="button" data-story-next></button>
+        <button type="button" data-story-open>Открыть стенд</button>
       </div>`;
     const buttons = root.querySelectorAll('[data-story-step]');
-    const next = root.querySelector('[data-story-next]');
     const frame = root.querySelector('.ds-story-frame');
-    let index = 0;
+    const caption = frame.querySelector('.ds-story-caption');
+    const copy = root.querySelector('.ds-story-current');
+    const title = copy.querySelector('h2');
+    const description = copy.querySelector('p');
     function show(i) {
       const step = steps[i];
-      index = i;
       root.dataset.stage = step.key;
       buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
       frame.setAttribute('aria-label',step.diagram);
-      frame.querySelector('.ds-story-caption').textContent = [
-        'В начале опыта оба бруска покоятся',
-        'Горизонтальные силы · длины стрелок условные',
-        'Пунктиром показано начальное положение'
-      ][i];
-      root.querySelector('.ds-story-copy h2').textContent = step.title;
-      root.querySelector('.ds-story-copy p').textContent = step.text;
-      next.textContent = i===steps.length-1 ? 'Открыть опыт' : 'Дальше';
+      caption.textContent = step.caption;
+      title.textContent = step.title;
+      description.textContent = step.text;
     }
     buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
-    next.addEventListener('click',()=>{
-      if (index===steps.length-1) openLab();
-      else show(index+1);
-    });
+    root.querySelector('[data-story-open]').addEventListener('click',openLab);
     show(0);
   }
   return {mount};
@@ -1517,11 +1738,23 @@ window.DischoolStudioStory = (() => {
 window.DischoolCoverMotion = (() => {
   function mount(cover) {
     const photo = cover?.querySelector('img');
-    if (!photo || !window.matchMedia || cover.hasAttribute('data-optics')) return () => {};
+    if (!photo || cover.hasAttribute('data-optics')) return () => {};
     const header = cover.parentElement;
+    function updatePhoto() {
+      header.dataset.coverImage = photo.complete ? (photo.naturalWidth ? 'ready' : 'missing') : 'loading';
+    }
+    photo.addEventListener('load',updatePhoto);
+    photo.addEventListener('error',updatePhoto);
+    updatePhoto();
+    function removePhotoListeners() {
+      photo.removeEventListener('load',updatePhoto);
+      photo.removeEventListener('error',updatePhoto);
+      delete header.dataset.coverImage;
+    }
+    if (!window.matchMedia) return removePhotoListeners;
     const motion = matchMedia('(prefers-reduced-motion:no-preference)');
     const pointer = matchMedia('(hover:hover) and (pointer:fine)');
-    if (!motion.addEventListener || !window.AbortController || !window.CSS?.supports) return () => {};
+    if (!motion.addEventListener || !window.AbortController || !window.CSS?.supports) return removePhotoListeners;
     const events = new AbortController();
     const options = {signal:events.signal};
     let frame = null;
@@ -1581,6 +1814,7 @@ window.DischoolCoverMotion = (() => {
     cover.addEventListener('animationend',finish,options);
     cover.addEventListener('animationcancel',finish,options);
     photo.addEventListener('load',sync,options);
+    photo.addEventListener('error',sync,options);
     header.addEventListener('pointerleave',reset,options);
     header.addEventListener('pointercancel',reset,options);
     window.addEventListener('blur',reset,options);
@@ -1593,6 +1827,7 @@ window.DischoolCoverMotion = (() => {
       events.abort();
       observer?.disconnect();
       reset();
+      removePhotoListeners();
       delete cover.dataset.optics;
     };
   }
@@ -1600,7 +1835,9 @@ window.DischoolCoverMotion = (() => {
 })();
 
 const pane = document.querySelector('#pane');
-DischoolCoverMotion.mount(document.querySelector('.studio-cover'));
+const studio = document.querySelector('main > header');
+const studioAction = studio.querySelector('[data-home-work]');
+DischoolCoverMotion.mount(studio.querySelector('.studio-cover'));
 const weekdays = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const lessons = {1:['17:00','Квадратичная функция'],3:['18:30','Уравнения и системы'],5:['12:00','Механика']};
 const tasks = [
@@ -1613,10 +1850,12 @@ const labPages = new Set(['graph','story','mechanics','circle']);
 const pages = new Set(tabs.map(tab=>tab.dataset.page).concat([...labPages]));
 const readPage = () => {
   const name = location.hash.slice(1);
-  if(name.startsWith('labs/'))return labPages.has(name.slice(5)) ? name.slice(5) : 'labs';
+  const labPage = DischoolLabHub.route(name);
+  if(labPage)return labPage;
   return pages.has(name) ? name : 'home';
 };
 let page = readPage();
+let disposePane;
 const theme = document.querySelector('#studio-theme');
 const colorPreference = matchMedia('(prefers-color-scheme: dark)');
 function setTheme(dark) {
@@ -1636,25 +1875,35 @@ theme.addEventListener('click',()=>{
   try {localStorage.setItem('dischool-demo-theme',dark?'dark':'light');} catch {}
 });
 
-function navigate(name, target='') {
+function focusPage(target) {
+  const focus=page==='home' && target==='h2' ? studio.querySelector('h1') : pane.querySelector(target);
+  if(!focus)return;
+  if(focus.matches('h1,h2'))focus.tabIndex=-1;
+  focus.focus({preventScroll:true});
+  focus.scrollIntoView({block:'nearest'});
+}
+function navigate(name, target='h2') {
   if(!pages.has(name))return;
   if(page!==name){
     page=name;
-    history.pushState(null,'','#'+(labPages.has(name)?'labs/':'')+name);
+    history.pushState(null,'',labPages.has(name) ? DischoolLabHub.href(name) : '#'+name);
   }
   render();
-  if(!target)return;
-  const focus=pane.querySelector(target);
-  if(!focus)return;
-  if(focus.matches('h2'))focus.tabIndex=-1;
-  focus.focus({preventScroll:true});
-  pane.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  focusPage(target);
 }
 window.addEventListener('popstate',()=>{
   const next=readPage();
-  if(page!==next){page=next;render();}
+  if(page!==next){
+    const restoreFocus = pane.contains(document.activeElement);
+    page=next;
+    render();
+    if(restoreFocus)focusPage('h2');
+  }
 });
-document.querySelector('.studio-feature').addEventListener('click',()=>navigate('labs','h2'));
+studioAction.addEventListener('click',()=>{
+  demo.workOpen=true;
+  navigate('work');
+});
 
 function home(){
   const done=demo.solved.filter(Boolean).length;
@@ -1662,10 +1911,7 @@ function home(){
     '<div class="ds-flow-summary"><div><b>'+done+' / '+tasks.length+'</b><small>Решено</small></div>'+
     '<div><b>15 декабря</b><small>Ближайшее занятие</small></div></div>'+
     '<progress aria-label="Выполнение работы" value="'+done+'" max="'+tasks.length+'"></progress>'+
-    '<div class="actions"><button class="btn primary" data-home-work>'+(demo.submitted?'Посмотреть работу':done?'Продолжить домашку':'Начать домашку')+'</button></div>'+
-    '<div class="actions"><button class="btn" data-shortcut="calendar">Расписание</button><button class="btn" data-shortcut="billing">Оплата занятий</button></div></section>'+
-    '<section class="ds-flow-card ds-lab-banner"><div><h2>Лаборатория</h2><p>Графики функций, геометрия и опыты по физике.</p></div>'+
-    '<button class="btn" data-shortcut="labs">Все интерактивы</button></section>';
+    '<div class="actions"><button class="btn" data-shortcut="calendar">Расписание</button><button class="btn" data-shortcut="billing">Оплата</button></div></section>';
 }
 
 function calendar(){
@@ -1704,9 +1950,16 @@ function review(){
     '<p id="note" role="status">'+(demo.reviewState==='published'?'Учебная проверка опубликована.':demo.reviewState==='draft'?'Черновик сохранён.':'')+'</p></section>';
 }
 function render(direction=0){
+  if(typeof disposePane==='function')disposePane();
+  disposePane=undefined;
   const activeTab=labPages.has(page)?'labs':page;
-  const back='<div class="ds-lab-crumb"><button class="btn" type="button" data-shortcut="labs">К лабораториям</button></div>';
-  tabs.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===activeTab)));
+  const back='<div class="ds-lab-crumb"><a class="btn" href="#labs" data-lab-target="labs">К лабораториям</a></div>';
+  studio.toggleAttribute('data-compact',page!=='home');
+  studioAction.textContent=demo.submitted?'Посмотреть работу':demo.workOpen?'Продолжить домашку':'Начать домашку';
+  tabs.forEach(tab=>{
+    if(tab.dataset.page===activeTab)tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  });
   if(page==='labs'){
     pane.innerHTML='<section class="ds-lab-exercise"><h2>Лаборатория</h2>'+DischoolLabHub.html()+'</section>';
   }else if(page==='graph'){
@@ -1717,7 +1970,7 @@ function render(direction=0){
     DischoolStudioStory.mount(pane.querySelector('#story'),{openLab:()=>navigate('mechanics','h2')});
   }else if(page==='mechanics'){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="mech-title"><h2 id="mech-title">Два бруска на нити</h2><div id="lab"></div></section>';
-    DischoolMechanics.mount(pane.querySelector('#lab'));
+    disposePane=DischoolMechanics.mount(pane.querySelector('#lab'));
   }else if(page==='circle'){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="circle-title"><h2 id="circle-title">Вписанный угол</h2><div id="lab"></div></section>';
     DischoolCircle.mount(pane.querySelector('#lab'));
@@ -1729,18 +1982,23 @@ function render(direction=0){
   DischoolFlow.reveal(direction?pane.querySelector('#agenda'):pane.querySelector('.ds-lab-crumb + section')||pane.firstElementChild,direction);
 }
 document.querySelector('nav').addEventListener('click',event=>{
-  const button=event.target.closest('[data-page]');
-  if(button&&page!==button.dataset.page)navigate(button.dataset.page);
+  const tab=event.target.closest('[data-page]');
+  if(!tab||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(page!==tab.dataset.page)navigate(tab.dataset.page);
 });
 pane.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-lab-target]');
+  if(link){
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    navigate(link.dataset.labTarget);
+    return;
+  }
   const button=event.target.closest('button');
   if(!button)return;
   const {day,week,task,score}=button.dataset;
-  if(button.hasAttribute('data-home-work')){
-    demo.workOpen=true;navigate('work','input');
-  }else if(button.dataset.labTarget){
-    navigate(button.dataset.labTarget,'h2');
-  }else if(button.dataset.shortcut){
+  if(button.dataset.shortcut){
     navigate(button.dataset.shortcut,'h2');
   }else if(day!==undefined){const sign=Number(day)-demo.day;demo.day=Number(day);render(sign);pane.querySelector('[data-day="'+day+'"]').focus({preventScroll:true});}
   else if(week!==undefined){demo.week+=Number(week);render(Number(week));pane.querySelector('[data-week="'+week+'"]').focus({preventScroll:true});}
