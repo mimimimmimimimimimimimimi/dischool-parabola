@@ -85,6 +85,46 @@
 .parabola button:active{transform:translateY(1px)}
 .parabola-check .parabola-actions{gap:8px}
 @media(prefers-reduced-motion:reduce){.parabola button{transition:none}}
+.parabola [data-family]{flex:1 1 124px;font-weight:750}
+.parabola [data-family] small{display:block;font:500 13px/1.5 system-ui,sans-serif}
+.parabola [data-family][aria-pressed=true]{background:var(--blue,#5b40e9);color:var(--on-blue,#fff);border-color:transparent}
+.parabola-plot{align-self:start;container-type:inline-size}
+.parabola [data-kind]{min-height:2.6em;color:#d4c6ff;font-size:14px;line-height:1.3}
+.parabola-equation{font-size:clamp(18px,5.6cqi,34px);min-height:2.4em}
+.parabola-field{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:center;gap:0 6px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}
+.parabola input[type=number]{background:var(--paper,#f7f6f2);color:var(--ink,#191827);width:100%;min-width:0;padding:6px;border:1px solid var(--ds-input-line,#a99bb9);border-radius:11px;font:650 16px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:44px;text-align:center}
+.parabola input[type=range]{padding:0;min-width:0;cursor:pointer;touch-action:pan-y}
+.parabola-readout{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.parabola-layout{grid-template-columns:minmax(0,1fr)}.parabola-readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.parabola-window{display:block;color:#d4c6ff;font-size:13px;line-height:1.4}
+.parabola-level:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#f6adda}
+.parabola-level label{display:flex;gap:8px;align-items:center}
+.parabola-level input[type=number]{width:100px}
+.parabola-level output{flex:1 1 130px;font-size:14px}
+.parabola-field{grid-template-columns:minmax(0,1fr) 100px}
+.parabola-zoom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;color:#e1d8ef;font-size:14px}
+.parabola-zoom select{max-width:100%;min-height:44px;background:#302542;color:#f6f1ff;border:1px solid #857396;border-radius:10px;padding:4px 8px;font:inherit}
+
+.ds-lab-hub{display:grid;gap:clamp(20px,4vw,36px);margin-block:14px}
+.ds-lab-subject>h2,.ds-lab-banner h2{margin:0 0 10px;font-size:clamp(24px,4vw,37px);line-height:1.12;letter-spacing:-.043em}
+.ds-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.ds-lab-grid .ds-lab-card{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:9px;min-width:0}
+.ds-lab-card h3,.ds-lab-card p,.ds-lab-banner p{margin:0}
+.ds-lab-card h3{font-size:clamp(18px,3vw,23px)}
+.ds-lab-card p,.ds-lab-banner p{color:var(--ink-2,#5d5b71);overflow-wrap:anywhere}
+.ds-lab-mark{display:grid;place-items:center;min-height:44px;min-width:67px;padding-inline:8px;border-radius:11px;background:#e5dcff;color:#241936;font:italic 600 21px/1 Georgia,serif}
+[data-lab-accent=circle] .ds-lab-mark{background:#f9dbe9}
+[data-lab-accent=story] .ds-lab-mark{background:#d9eeab}
+.ds-lab-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.ds-lab-actions .btn{max-width:100%;white-space:normal;text-align:center}
+.ds-lab-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-block:12px}
+.ds-lab-crumb{margin-block:0 12px}
+.ds-lab-subject>h2:focus,.ds-lab-exercise>h2:focus{outline:none}
+.ds-lab-guide{margin-top:12px}
+.ds-lab-guide summary{display:list-item;cursor:pointer;min-height:44px;padding-block:9px;font-weight:650}
+.ds-lab-guide ol{padding-inline-start:24px}
+.ds-lab-guide li+li{margin-block-start:5px}
+.ds-lab-guide p{margin-block-end:0;color:var(--ink-2,#5d5b71)}
 
 .mechanics{display:grid;gap:12px;color:var(--ink,#191827);font-family:var(--f-ui,system-ui,sans-serif)}
 .mechanics *{box-sizing:border-box}
@@ -93,21 +133,24 @@
 .mech-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .mech-display,.mech-panel,.mech-compare{border-radius:18px;border:1px solid var(--line,#ded8eb);min-width:0}
 .mech-display{background:#242038;color:#f8f2ff;overflow:hidden}
-.mech-scene{position:relative;min-height:180px;background:radial-gradient(ellipse at 34% 72%,#50376b,transparent 70%),repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#f6e8ff19 calc(12.5% - 1px) 12.5%)}
+.mech-scene{position:relative;min-height:202px;background:radial-gradient(ellipse at 34% 72%,#50376b,transparent 70%),repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#f6e8ff19 calc(12.5% - 1px) 12.5%)}
 .mech-track{position:absolute;inset:auto 6% 35px;height:7px;border-top:1px solid #d6bef0;background:linear-gradient(#5f4b7c,#352948);border-radius:2px}
-.mech-system{--mech-shift:0%;position:absolute;bottom:42px;left:8%;width:45%;display:grid;grid-template-columns:1fr .46fr 1fr;align-items:end;transform:translateX(var(--mech-shift))}
+.mech-system{--mech-shift:0%;position:absolute;bottom:42px;left:8%;width:45%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.46fr) minmax(0,1fr);align-items:end;transform:translateX(var(--mech-shift))}
 .mech-block{position:relative;display:grid;place-content:center;min-height:57px;text-align:center;border-radius:10px 10px 3px 3px;background:linear-gradient(145deg,#ceb9ff,#9a79dc);color:#201531;box-shadow:inset 0 1px #fff8,0 5px 14px #15092266}
 .mech-right{background:linear-gradient(145deg,#dcfb9f,#a6d55e)}
-.mech-block span{font-size:12px;white-space:nowrap}
+.mech-block [data-body]{font:600 13px/1.4 system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mech-thread{align-self:center;border-top:2px solid #f4e6ff}
-.mech-arrow{position:absolute;top:-23px;left:50%;width:var(--mech-vector,18px);height:2px;background:#d9b8ff;color:#e3c9ff;opacity:0;transform:scaleX(.88);transform-origin:left;transition:opacity .2s,transform .2s;font:700 12px/1 system-ui;text-indent:2px}
-.mech-arrow:not([hidden])::after{content:'';position:absolute;right:0;top:-3px;border-block:4px solid transparent;border-left:6px solid currentColor}
+/* T and F use separate lanes above the masses. Block centres are 146%
+   of a block apart, so two vectors of at most 64% leave a clear gap. */
+.mech-arrow{position:absolute;bottom:calc(100% + 17px);left:50%;width:max(12px,var(--mech-vector));height:2px;background:currentColor;color:#f0d7ff;opacity:0;transform:scaleX(.88);transform-origin:left;transition:opacity .2s,transform .2s}
+.mech-arrow>span{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:italic 700 16px/1 Georgia,serif;color:inherit}
+.mech-arrow::after{content:'';position:absolute;right:0;top:-4px;border-block:5px solid transparent;border-left:7px solid currentColor}
 .mech-left-arrow{left:auto;right:50%;transform-origin:right}
-.mech-left-arrow:not([hidden])::after{right:auto;left:0;border-left:0;border-right:6px solid currentColor}
-.mech-pull{top:-43px;background:#cefa84;color:#cefa84}
+.mech-left-arrow::after{right:auto;left:0;border-left:0;border-right:7px solid currentColor}
+.mech-pull{bottom:calc(100% + 54px);color:#cefa84}
 .mech-forces .mech-arrow{opacity:1;transform:scaleX(1)}
 .mech-zero,.mech-end{position:absolute;bottom:9px;font-size:12px;color:#e0d1ee}
-.mech-zero{left:8%}.mech-end{left:51%}
+.mech-zero,.mech-end{transform:translateX(-50%)}.mech-zero{left:8%}.mech-end{left:50.75%}
 .mech-toggle{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;color:#f0e2ff;font-size:14px}
 .mech-toggle input{accent-color:#c8f76b}
 .mech-panel,.mech-compare{background:var(--sheet,#fff);padding:12px}
@@ -121,16 +164,17 @@
 .mechanics .mech-start{background:#251d38;color:#dbffa5}
 .mechanics :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
 .mech-toggle :focus-visible{outline-color:#c8f76b}
-.mech-readouts{margin:0;display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.mech-readouts{margin:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr))}
 .mech-readouts div{padding:7px;border-radius:10px;background:var(--blue-soft,#eee9ff);min-width:0}
 .mech-readouts dt{font-size:12px;overflow-wrap:anywhere}
-.mech-readouts dd{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;margin:0}
+.mech-readouts dd{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
 .mech-compare p{margin:4px 0 9px}.mech-compare details{margin-top:8px}.mech-compare summary{cursor:pointer;min-height:44px;padding-block:10px}
 .mech-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:600px){.mech-layout{grid-template-columns:1fr}.mech-readouts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.mech-layout{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mech-system{transform:none}.mech-arrow{transition:none}}
-.mech-force-note{display:none;margin:0;padding:0 12px 9px;color:#e0d1ee;font-size:12px}
+.mech-force-note{display:none;margin:0;padding:0 12px 9px;color:#e0d1ee;font-size:13px;line-height:1.45}
 .mech-forces .mech-force-note{display:block}
+.mech-status{line-height:1.5;overflow-wrap:anywhere}
 .ds-lab-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block:12px}
 .ds-lab-entry h2,.ds-lab-entry p{margin:0}
 .ds-material-labs{margin-block:16px}
@@ -550,14 +594,8 @@ main>header .studio-disc {z-index:-3}
 [data-demo-theme=dark] :is(input:not([type=range],[type=checkbox]),textarea){background:#21182c;color:var(--ink)}
 @media(max-width:560px){.studio-theme{top:12px;right:11px;font-size:12px}.studio-feature{font-size:14px;max-width:100%}}
 
-.studio-labs{margin-block:clamp(22px,5vw,52px)}
-.studio-labs h2{font-size:clamp(26px,4vw,47px);line-height:1.04;letter-spacing:-.055em;margin:0 0 15px}
-.studio-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
-.studio-lab{padding:clamp(14px,2.4vw,25px);min-width:0;border:1px solid var(--line);border-radius:19px;background:var(--sheet);display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:7px}
-.studio-lab h3,.studio-lab p{margin:0}.studio-lab p{color:var(--ink-2)}
-.studio-lab-mark{display:grid;place-items:center;min-height:44px;min-width:64px;border-radius:11px;padding-inline:8px;color:#22192f;background:#d9eeab;font:italic 600 21px/1 Georgia,serif}
-.studio-lab:nth-child(2) .studio-lab-mark{background:#e5dcff}.studio-lab:nth-child(3) .studio-lab-mark{background:#f9dbe9}
-.studio-lab button{margin-top:5px}
+#pane .ds-lab-card .btn.primary{background:var(--studio-night);color:var(--studio-lime)}
+[data-demo-theme=dark] #pane .ds-lab-card .btn.primary{background:var(--studio-lime);color:#201827}
 
 /* The photograph, moving reflection and existing contrast veil occupy
    separate planes. Neither the text nor its hit targets ever move. */
@@ -643,17 +681,14 @@ main>header .studio-disc {z-index:-3}
 </style>
 </head>
 <body><main>
-<header><b>дискул<span>.</span></b><button type="button" class="studio-theme" id="studio-theme" aria-pressed="false">Тёмная тема</button><h1>Учебный кабинет</h1><p>Решай задачи и проверяй законы физики на учебных примерах.</p><button class="studio-feature" type="button">Открыть опыт с двумя брусками</button><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture><svg class="studio-mask" width="0" height="0" aria-hidden="true"><defs><clipPath id="studio-disc-silhouette" clipPathUnits="objectBoundingBox"><path d="M .466 .817 C .425 .710 .478 .565 .566 .421 C .668 .255 .805 .116 .908 .068 C .979 .037 1 .079 .998 .202 C .994 .402 .879 .690 .768 .823 C .657 .950 .516 .966 .466 .817 Z"/></clipPath></defs></svg><picture class="studio-foreground" aria-hidden="true"><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" decoding="async"></picture></header>
+<header><b>дискул<span>.</span></b><button type="button" class="studio-theme" id="studio-theme" aria-pressed="false">Тёмная тема</button><h1>Учебный кабинет</h1><p>Решай задачи и проверяй законы физики на учебных примерах.</p><button class="studio-feature" type="button">Открыть лабораторию</button><div class="studio-disc" aria-hidden="true"><i></i><i></i><i></i></div><picture class="studio-cover" aria-hidden="true"><source media="(max-width: 560px)" srcset="dischool-studio-mobile.jpg"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" fetchpriority="high" decoding="async"></picture><svg class="studio-mask" width="0" height="0" aria-hidden="true"><defs><clipPath id="studio-disc-silhouette" clipPathUnits="objectBoundingBox"><path d="M .466 .817 C .425 .710 .478 .565 .566 .421 C .668 .255 .805 .116 .908 .068 C .979 .037 1 .079 .998 .202 C .994 .402 .879 .690 .768 .823 C .657 .950 .516 .966 .466 .817 Z"/></clipPath></defs></svg><picture class="studio-foreground" aria-hidden="true"><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="dischool-studio-wide.jpg" width="1420" height="799" alt="" decoding="async"></picture></header>
 <nav aria-label="Сценарии">
 <button class="btn" type="button" data-page="home" aria-pressed="true">Главная</button>
 <button class="btn" type="button" data-page="calendar" aria-pressed="false">Календарь</button>
 <button class="btn" type="button" data-page="billing" aria-pressed="false">Оплата</button>
 <button class="btn" type="button" data-page="work" aria-pressed="false">Домашка</button>
 <button class="btn" type="button" data-page="review" aria-pressed="false">Проверка</button>
-<button class="btn" type="button" data-page="graph" aria-pressed="false">Парабола</button>
-<button class="btn" type="button" data-page="story" aria-pressed="false">Опыт с брусками</button>
-<button class="btn" type="button" data-page="mechanics" aria-pressed="false">Механика</button>
-<button class="btn" type="button" data-page="circle" aria-pressed="false">Геометрия</button>
+<button class="btn" type="button" data-page="labs" aria-pressed="false">Лаборатория</button>
 </nav>
 <section id="pane" aria-label="Текущий сценарий"></section>
 <noscript>Включи JavaScript для работы с демо.</noscript>
@@ -679,189 +714,366 @@ const DischoolFlow = (() => {
 })();
 
 const DischoolParabola = (() => {
-  const initial = [1, -2, -3];
-  const presets = [[1, -2, -3], [1, -2, 1], [1, -2, 3], [-1, 0, 4]];
-  const format = new Intl.NumberFormat('ru', {maximumFractionDigits: 2});
-  const number = value => format.format(Math.abs(value) < 1e-10 ? 0 : value);
-  const formula = values => values.map((value, index) => {
-    if (!value) return '';
-    const variable = ['x²', 'x', ''][index];
-    const magnitude = variable && Math.abs(value) === 1 ? '' : number(Math.abs(value));
-    return (value < 0 ? ' − ' : index ? ' + ' : '') + magnitude + variable;
-  }).join('').trim();
+  const families = {
+    parabola: {
+      title:'Парабола', rule:'ax² + bx + c', reference:[1,0,0],
+      fields:[['a','Направление и ширина'],['b','Положение вершины'],['c','Пересечение с осью y']],
+      presets:[['Два корня',[1,-2,-3]],['Один корень',[1,-2,1]],['Без корней',[1,-2,3]],['Ветви вниз',[-1,0,4]]]
+    },
+    line: {
+      title:'Прямая', rule:'kx + b', reference:[1,0],
+      fields:[['k','Наклон'],['b','Пересечение с осью y']],
+      presets:[['Возрастание',[1,1]],['Убывание',[-0.5,2]],['Горизонталь',[0,2]],['Ось x',[0,0]]]
+    },
+    hyperbola: {
+      title:'Гипербола', rule:'k/(x − h) + v', reference:[1,0,0],
+      fields:[['k','Ветви и масштаб'],['h','Сдвиг по горизонтали'],['v','Сдвиг по вертикали']],
+      presets:[['Без сдвига',[2,0,0]],['Отражение',[-2,0,0]],['Сдвиг',[3,2,-1]],['Исключённая точка',[0,1,2]]]
+    }
+  };
+  const format = new Intl.NumberFormat('ru', {maximumFractionDigits:4});
+  const number = n => format.format(Math.abs(n) < 1e-12 ? 0 : n);
+  const approx = n => (Math.abs(n*10000-Math.round(n*10000)) > 1e-7 ? '≈ ' : '') + number(n);
+  const pair = (x,y) => '(' + approx(x) + '; ' + approx(y) + ')';
 
-  function solve([a, b, c]) {
-    const d = b * b - 4 * a * c;
-    const x = -b / (2 * a);
-    const y = -d / (4 * a);
+  // Round decimal input symmetrically at the third digit. A draft can be empty or just a sign.
+  function parseCoefficient(raw) {
+    const text = String(raw).trim().replace('−','-').replace(',','.');
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
+    const [integer, fraction=''] = text.replace(/^[+-]/,'').split('.');
+    const cents = Number(integer)*100 + Number(fraction.padEnd(2,'0').slice(0,2)) + (fraction[2] >= '5' ? 1 : 0);
+    return cents ? Math.sign(Number(text))*Math.min(10000,cents)/100 : 0;
+  }
+
+  function polynomial(values, variables) {
+    let result = '';
+    values.forEach((value,i) => {
+      if (!value) return;
+      const sign = value < 0 ? (result ? ' − ' : '−') : (result ? ' + ' : '');
+      result += sign + (variables[i] && Math.abs(value) === 1 ? '' : number(Math.abs(value))) + variables[i];
+    });
+    return result || '0';
+  }
+  function formula(values, family='parabola') {
+    if (family === 'hyperbola') {
+      const [k,h,v] = values;
+      if (!k) return number(v) + ', x ≠ ' + number(h);
+      const denominator = h ? '(x' + (h > 0 ? ' − ' : ' + ') + number(Math.abs(h)) + ')' : 'x';
+      return number(k) + '/' + denominator + (v ? (v < 0 ? ' − ' : ' + ') + number(Math.abs(v)) : '');
+    }
+    return polynomial(values, family === 'line' ? ['x',''] : ['x²','x','']);
+  }
+
+  function solve(values, family='parabola') {
+    if (family === 'hyperbola') {
+      const [k,h,v] = values;
+      return {kind:k ? 'hyperbola':'hole', roots:k && v ? [h-k/v] : [], infinite:!k && !v, h,v};
+    }
+    const [a,b,c] = family === 'line' ? [0,...values] : values;
+    if (!a) return {kind:b ? 'line':'constant', roots:b ? [-c/b || 0] : [], infinite:!b && !c, b,c};
+    // Hundredth-step inputs yield a discriminant on a ten-thousandth grid.
+    const raw = b*b - 4*a*c;
+    const d = values.every(n => Math.abs(n*100-Math.round(n*100)) < 1e-9) ? (Math.round(raw*10000)/10000 || 0) : raw;
+    const x = -b/(2*a) || 0, y = -d/(4*a) || 0;
     const roots = d < 0 ? [] : d === 0 ? [x] :
-      [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)].sort((left, right) => left - right);
-    return {d, x, y, roots};
+      [(-b-Math.sqrt(d))/(2*a),(-b+Math.sqrt(d))/(2*a)].sort((l,r) => l-r);
+    return {kind:'parabola',d,x,y,roots};
   }
 
-  function paint(canvas, values, showReference, showMarkers = true) {
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    const styles = getComputedStyle(canvas);
-    const ink = styles.color;
-    const curve = styles.getPropertyValue('--parabola-line').trim();
-    const solution = showMarkers ? solve(values) : null;
-    const scale = 32;
-    const coordinate = (x, y) => [320 + x * scale, 208 - y * scale];
-    function stroke(points) {
-      context.beginPath();
-      points.forEach(([x, y], index) => index ? context.lineTo(x, y) : context.moveTo(x, y));
-      context.stroke();
-    }
-    context.clearRect(0, 0, 640, 416);
-    context.strokeStyle = ink;
-    context.globalAlpha = .14;
-    context.lineWidth = 1;
-    for (let x = -9; x <= 9; x++) stroke([coordinate(x, -6), coordinate(x, 6)]);
-    for (let y = -6; y <= 6; y++) stroke([coordinate(-9, y), coordinate(9, y)]);
-    context.globalAlpha = .7;
-    context.lineWidth = 2;
-    stroke([coordinate(-9, 0), coordinate(9, 0)]);
-    stroke([coordinate(0, -6), coordinate(0, 6)]);
-    context.globalAlpha = 1;
-    context.fillStyle = ink;
-    context.font = '22px system-ui';
-    context.fillText('x', 598, 198);
-    context.fillText('y', 330, 33);
-    context.fillText('0', 300, 232);
-    context.save();
-    context.beginPath();
-    context.rect(32, 16, 576, 384);
-    context.clip();
-    function drawCurve([a, b, c], color, dashed) {
-      context.strokeStyle = color;
-      context.setLineDash(dashed ? [8, 7] : []);
-      context.globalAlpha = dashed ? .52 : 1;
-      context.lineWidth = dashed ? 3 : 5;
-      stroke(Array.from({length: 181}, (_, i) => {
-        const x = i / 10 - 9;
-        return coordinate(x, a * x * x + b * x + c);
-      }));
-    }
-    if (showReference) drawCurve([1, 0, 0], ink, true);
-    drawCurve(values, curve, false);
-    const markers = solution ? [[solution.x, solution.y], ...solution.roots.map(root => [root, 0])] : [];
-    for (const [x, y] of markers) {
-      context.fillStyle = curve;
-      context.beginPath();
-      context.arc(...coordinate(x, y), 7, 0, 2 * Math.PI);
-      context.fill();
-    }
-    context.restore();
+  function evaluate(values,x,family='parabola') {
+    const [a,b,c] = values;
+    if (family === 'hyperbola') return x === b ? null : a/(x-b)+c;
+    return family === 'line' ? a*x+b : (a*x+b)*x+c;
   }
 
-  function mount(root) {
+  // Clip each hyperbola branch analytically before sampling. Never join across x=h.
+  function segments(values,family='parabola',zoom=1) {
+    const [k,h,v] = values;
+    const xMax=9*zoom, yMax=6*zoom;
+    let intervals = [[-xMax,xMax]];
+    if (family === 'hyperbola') {
+      intervals = [-1,1].map(side => {
+        const sign = Math.sign(k)*side;
+        const maxDelta = yMax-sign*v, minDelta = -yMax-sign*v;
+        if (k ? maxDelta <= 0 : Math.abs(v)>yMax) return null;
+        const near = k ? Math.abs(k)/maxDelta : 0.01;
+        const far = k && minDelta>0 ? Math.abs(k)/minDelta : Infinity;
+        const lo = side < 0 ? h-far : h+near;
+        const hi = side < 0 ? h-near : h+far;
+        return [Math.max(-xMax,lo),Math.min(xMax,hi)];
+      }).filter(segment => segment && segment[0] < segment[1]);
+    }
+    return intervals.map(([lo,hi]) => {
+      const count = Math.ceil((hi-lo)*64/zoom);
+      return Array.from({length:count+1},(_,i) => {
+        const t = i/count;
+        // Denser samples at the end nearest the asymptote.
+        const u = family !== 'hyperbola' ? t : hi < h ? 1-(1-t)**2 : t*t;
+        const x = lo+(hi-lo)*u;
+        return [x,evaluate(values,x,family)];
+      });
+    });
+  }
+
+  function intersections(values,family,m) {
+    const shifted = values.slice();
+    const last = shifted.length-1;
+    shifted[last] = Math.round((shifted[last]-m)*100)/100;
+    const {roots,infinite} = solve(shifted,family);
+    return {roots,infinite,m};
+  }
+
+  function paint(canvas,values,family,compare,result,level,zoom) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const ink = '#f6f1ff', lime = '#c8f76b';
+    const xMax=9*zoom, yMax=6*zoom;
+    const X = x => 320+x*32/zoom, Y = y => 208-y*32/zoom;
+    function stroke(points,color,width,dash=[]) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      points.forEach(([x,y],i) => i ? ctx.lineTo(X(x),Y(y)) : ctx.moveTo(X(x),Y(y)));
+      ctx.stroke();
+    }
+    ctx.clearRect(0,0,640,416);
+    ctx.save();
+    ctx.font = '21px system-ui';
+    ctx.fillStyle = ink;
+    for (let x=-9;x<=9;x++) {
+      stroke([[x*zoom,-yMax],[x*zoom,yMax]],x ? '#ffffff22':'#ffffffaa',x ? 1:2);
+      if (x && x%4 === 0) ctx.fillText(String(x*zoom),X(x*zoom)-10,234);
+    }
+    for (let y=-6;y<=6;y++) {
+      stroke([[-xMax,y*zoom],[xMax,y*zoom]],y ? '#ffffff22':'#ffffffaa',y ? 1:2);
+      if (Math.abs(y) === 4) ctx.fillText(String(y*zoom),332,Y(y*zoom)+6);
+    }
+    ctx.fillText('x',615,202);
+    ctx.fillText('y',330,32);
+    ctx.fillText('0',298,233);
+    ctx.beginPath();
+    ctx.rect(25,8,590,400);
+    ctx.clip();
+    if (compare) segments(families[family].reference,family,zoom).forEach(path => stroke(path,'#ffffffaa',3,[9,7]));
+    if (result.kind === 'hyperbola') {
+      const {h,v} = result;
+      stroke([[h,-yMax],[h,yMax]],'#cbb7ff',2,[3,5]);
+      stroke([[-xMax,v],[xMax,v]],'#cbb7ff',2,[3,5]);
+    }
+    if (level) stroke([[-xMax,level.m],[xMax,level.m]],'#f6adda',3);
+    segments(values,family,zoom).forEach(path => stroke(path,lime,5));
+    const markers = result.roots.map(x => [x,0]);
+    if (result.kind === 'parabola') markers.push([result.x,result.y]);
+    if (result.kind === 'hole') markers.push([result.h,result.v]);
+    for (const [x,y] of markers) {
+      if (Math.abs(x)>xMax || Math.abs(y)>yMax) continue;
+      ctx.fillStyle = result.kind === 'hole' ? '#242038' : lime;
+      ctx.strokeStyle = lime;
+      ctx.setLineDash([]);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(X(x),Y(y),7,0,2*Math.PI);
+      ctx.fill();
+      ctx.stroke();
+    }
+    if (level) for (const x of level.roots) {
+      if (Math.abs(x)>xMax || Math.abs(level.m)>yMax) continue;
+      ctx.beginPath();
+      ctx.arc(X(x),Y(level.m),8,0,2*Math.PI);
+      ctx.fillStyle = '#f6adda';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function details(r) {
+    const roots = ['Корни',r.infinite ? (r.kind === 'hole' ? 'Все x, кроме '+number(r.h) : 'Все числа') :
+      r.roots.map(approx).join('; ') || 'Нет действительных','roots'];
+    if (r.kind === 'parabola') return [
+      ['Вершина',pair(r.x,r.y),'vertex'], ['Дискриминант',number(r.d),'discriminant'], roots,
+      ['Ветви',r.a > 0 ? 'Вверх':'Вниз','direction']
+    ];
+    if (r.kind === 'hyperbola' || r.kind === 'hole') return [
+      ['Область определения','x ≠ '+number(r.h)],['Значения',r.kind === 'hole' ? 'y = '+number(r.v) : 'y ≠ '+number(r.v)],roots,
+      r.kind === 'hole' ? ['Выколотая точка',pair(r.h,r.v)] : ['Асимптоты','x = '+number(r.h)+' и y = '+number(r.v)]
+    ];
+    return [['Наклон',number(r.b)],['Пересечение с осью y',pair(0,r.c)],roots,
+      ['Поведение',r.b > 0 ? 'Возрастает' : r.b < 0 ? 'Убывает':'Постоянная']];
+  }
+
+  function mount(root,initialFamily='parabola') {
     root.classList.add('parabola');
     root.innerHTML = `
+      <div class="parabola-actions" role="group" aria-label="Вид функции">
+        ${Object.entries(families).map(([key,f]) => `<button type="button" data-family="${key}">${f.title}<small>y = ${f.rule}</small></button>`).join('')}
+      </div>
       <div class="parabola-layout">
         <div class="parabola-plot">
+          <div data-kind></div>
           <div class="parabola-equation" aria-label="Уравнение функции">y = <span data-equation></span></div>
           <canvas width="640" height="416" aria-hidden="true"></canvas>
-          <label class="parabola-compare"><input type="checkbox" data-compare> Сравнить с y = x² (пунктир)</label>
-        </div>
-        <div class="parabola-controls">
-          <fieldset><legend>Коэффициенты</legend>
-            <label><span>a <small>Направление и ширина</small></span><output></output><input type="range" min="-3" max="3" step="1" aria-label="a — направление и ширина"></label>
-            <label><span>b <small>Положение вершины</small></span><output></output><input type="range" min="-6" max="6" step="1" aria-label="b — положение вершины"></label>
-            <label><span>c <small>Пересечение с осью y</small></span><output></output><input type="range" min="-6" max="6" step="1" aria-label="c — пересечение с осью y"></label>
-          </fieldset>
-          <div class="parabola-actions" role="group" aria-label="Примеры">
-            <button type="button" data-preset="0">Два корня</button><button type="button" data-preset="1">Один корень</button>
-            <button type="button" data-preset="2">Без корней</button><button type="button" data-preset="3">Ветви вниз</button>
+          <label class="parabola-zoom">Область графика
+            <select data-zoom><option value="1">Обычная</option><option value="2">В 2 раза шире</option><option value="5">В 5 раз шире</option><option value="20">В 20 раз шире</option></select>
+          </label>
+          <small class="parabola-window"></small>
+          <label class="parabola-compare"><input type="checkbox" data-compare><span></span></label>
+          <label class="parabola-compare"><input type="checkbox" data-level> Добавить прямую y = m</label>
+          <div class="parabola-level" hidden>
+            <label>m <input type="number" step="0.01" min="-100" max="100" inputmode="decimal" value="1" data-m></label>
+            <output aria-live="polite"></output>
           </div>
-          <button type="button" data-reset>Сбросить</button>
         </div>
+        <div class="parabola-controls"></div>
       </div>
-      <dl class="parabola-readout" aria-label="Свойства параболы">
-        <div><dt>Вершина</dt><dd data-vertex></dd></div><div><dt>Дискриминант</dt><dd data-discriminant></dd></div>
-        <div><dt>Корни</dt><dd data-roots></dd></div><div><dt>Ветви</dt><dd data-direction></dd></div>
-      </dl>
+      <dl class="parabola-readout" aria-label="Свойства функции"></dl>
       <section class="parabola-check" aria-label="Проверь себя">
         <h3>Сколько корней у текущей функции?</h3>
-        <div class="parabola-actions"><button type="button" data-answer="0">Ни одного</button><button type="button" data-answer="1">Один</button><button type="button" data-answer="2">Два</button></div>
+        <div class="parabola-actions">${['Ни одного','Один','Два','Бесконечно много'].map((text,i) => `<button type="button" data-answer="${i}">${text}</button>`).join('')}</div>
         <p role="status" data-feedback></p>
       </section>`;
-    const ranges = root.querySelectorAll('input[type="range"]');
-    const outputs = root.querySelectorAll('output');
-    const compare = root.querySelector('[data-compare]');
-    const feedback = root.querySelector('[data-feedback]');
-    const canvas = root.querySelector('canvas');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let values = initial.slice();
-    let drawn = values.slice();
-    let frame = 0;
-
-    function redraw(animate) {
-      cancelAnimationFrame(frame);
-      if (!animate || reducedMotion.matches || Math.sign(drawn[0]) !== Math.sign(values[0])) {
-        drawn = values.slice();
-        paint(canvas, drawn, compare.checked);
-        return;
-      }
-      const from = drawn.slice();
-      const to = values.slice();
-      const start = performance.now();
-      function tick(now) {
-        if (!root.isConnected) return;
-        const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 280));
-        const eased = 1 - (1 - progress) ** 3;
-        drawn = from.map((value, i) => value + (to[i] - value) * eased);
-        paint(canvas, drawn, compare.checked, progress === 1);
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      }
-      frame = requestAnimationFrame(tick);
+    const find = sel => root.querySelector(sel);
+    const compare = find('[data-compare]'), feedback = find('[data-feedback]'), canvas = find('canvas');
+    const controls = find('.parabola-controls');
+    const level = find('[data-level]'), mBox = find('[data-m]'), scale = find('[data-zoom]');
+    let m = 1;
+    let family,values,result;
+    function draw() {
+      const points = level.checked ? intersections(values,family,m) : null;
+      find('.parabola-level').hidden = !points;
+      if (points) find('output').textContent = 'Общих точек на всём графике — '+
+        (points.infinite ? 'бесконечно много' : points.roots.length);
+      const zoom=Number(scale.value);
+      find('.parabola-window').textContent='В окне x от −'+9*zoom+' до '+9*zoom+', y от −'+6*zoom+' до '+6*zoom+'. Свойства указаны для всего графика.';
+      paint(canvas,values,family,compare.checked,result,points,zoom);
+    }
+    function render() {
+      result = solve(values,family);
+      find('[data-equation]').textContent = formula(values,family);
+      const kinds = {parabola:'Парабола',line:'Прямая',constant:'Постоянная функция',hyperbola:'Гипербола',hole:'Прямая без точки'};
+      const prefix = family === 'parabola' && !values[0] ? 'a = 0 · ' : !values[0] ? 'k = 0 · ' : '';
+      find('[data-kind]').textContent = prefix+kinds[result.kind];
+      find('dl').innerHTML = details({...result,a:values[0]}).map(([name,value,key]) =>
+        `<div><dt>${name}</dt><dd${key ? ' data-'+key : ''}>${value}</dd></div>`).join('');
+      feedback.textContent = '';
+      draw();
     }
 
-    function render(animate = false) {
-      const result = solve(values);
-      ranges.forEach((range, index) => {
-        range.value = values[index];
-        outputs[index].value = number(values[index]);
+    function select(key) {
+      family = key;
+      const spec = families[key];
+      values = spec.presets[0][1].slice();
+      root.querySelectorAll('[data-family]').forEach(button => button.setAttribute('aria-pressed',button.dataset.family === key));
+      compare.checked = false;
+      find('.parabola-compare span').textContent = 'Сравнить с y = '+formula(spec.reference,key)+' (пунктир)';
+      controls.innerHTML = `<fieldset><legend>Коэффициенты</legend>
+        <small>Ввод от −100 до 100, округление до сотых</small>
+        ${spec.fields.map(([name,meaning]) => `<div class="parabola-field">
+          <span>${name} <small>${meaning}</small></span>
+          <input type="number" step="0.01" min="-100" max="100" inputmode="decimal" aria-label="Значение ${name}">
+          <input type="range" min="-6" max="6" step="0.01" aria-label="${name} — ${meaning}">
+        </div>`).join('')}</fieldset>
+        <div class="parabola-actions" role="group" aria-label="Примеры">
+          ${spec.presets.map(([label],i) => `<button type="button" data-preset="${i}">${label}</button>`).join('')}
+        </div><button type="button" data-reset>Сбросить</button>`;
+      const fields = controls.querySelectorAll('.parabola-field');
+      function setRange(range,value) {
+        const extent = Math.max(6,Math.ceil(Math.abs(value)));
+        range.min = -extent;
+        range.max = extent;
+        range.value = value;
+      }
+      function sync() {
+        fields.forEach((field,i) => {
+          const [box,range] = field.querySelectorAll('input');
+          box.value = values[i];
+          setRange(range,values[i]);
+        });
+        render();
+      }
+      fields.forEach((field,i) => {
+        const [box,range] = field.querySelectorAll('input');
+        range.addEventListener('input',() => {
+          values[i] = Number(range.value);
+          box.value = range.value;
+          render();
+        });
+        box.addEventListener('input',() => {
+          const value = parseCoefficient(box.value);
+          if (value === null) return;
+          values[i] = value;
+          setRange(range,value);
+          render();
+        });
+        box.addEventListener('blur',() => { box.value = values[i]; });
+        box.addEventListener('keydown',e => {
+          if (e.key === 'Enter') { e.preventDefault(); box.blur(); }
+        });
       });
-      root.querySelector('[data-equation]').textContent = formula(values);
-      root.querySelector('[data-vertex]').textContent = '(' + number(result.x) + '; ' + number(result.y) + ')';
-      root.querySelector('[data-discriminant]').textContent = number(result.d);
-      root.querySelector('[data-roots]').textContent = result.roots.length ? result.roots.map(root => {
-        const approximate = Math.abs(root * 100 - Math.round(root * 100)) > 1e-8;
-        return (approximate ? '≈ ' : '') + number(root);
-      }).join('; ') : 'Нет действительных';
-      root.querySelector('[data-direction]').textContent = values[0] > 0 ? 'Вверх' : 'Вниз';
-      redraw(animate);
+      controls.onclick = e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.hasAttribute('data-reset')) {
+          compare.checked = level.checked = false;
+          mBox.value = m = 1;
+        }
+        values = spec.presets[Number(b.dataset.preset || 0)][1].slice();
+        sync();
+      };
+      sync();
     }
-    ranges.forEach((range, index) => range.addEventListener('input', () => {
-      const next = Number(range.value);
-      values[index] = index === 0 && next === 0 ? -Math.sign(values[0]) : next;
-      feedback.textContent = '';
-      render(true);
-    }));
-    compare.addEventListener('change', () => redraw(false));
-    root.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      if (button.hasAttribute('data-answer')) {
-        const {d, roots} = solve(values);
-        const reason = d < 0 ? 'D < 0: действительных корней нет.' : d === 0 ? 'D = 0: один действительный корень.' : 'D > 0: два действительных корня.';
-        feedback.textContent = (Number(button.dataset.answer) === roots.length ? 'Верно. ' : 'Попробуй ещё. ') + reason;
-        return;
-      }
-      if (button.hasAttribute('data-reset')) {
-        values = initial.slice();
-        compare.checked = false;
-      } else if (button.hasAttribute('data-preset')) {
-        values = presets[Number(button.dataset.preset)].slice();
-      } else return;
-      feedback.textContent = '';
-      render(true);
+    scale.addEventListener('change',draw);
+    compare.addEventListener('change',draw);
+    level.addEventListener('change',draw);
+    mBox.addEventListener('input',() => {
+      const next = parseCoefficient(mBox.value);
+      if (next !== null) { m = next; draw(); }
     });
-    render();
+    mBox.addEventListener('blur',() => { mBox.value = m; });
+    root.querySelectorAll('[data-family]').forEach(b => b.onclick = () => {
+      if (family !== b.dataset.family) select(b.dataset.family);
+    });
+    root.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => {
+      const correct = Number(b.dataset.answer) === (result.infinite ? 3 : result.roots.length);
+      const reason = result.kind === 'parabola' ? 'D '+(result.d > 0 ? '>' : result.d < 0 ? '<' : '=')+' 0.' :
+        result.infinite ? 'На всей области определения y = 0.' :
+        result.roots.length ? 'График пересекает ось x один раз.' : 'График не пересекает ось x.';
+      feedback.textContent = (correct ? 'Верно. ' : 'Попробуй ещё. ')+reason;
+    });
+    select(Object.keys(families).includes(initialFamily) ? initialFamily : 'parabola');
   }
 
-  return {mount, solve, formula};
+  return {mount,solve,formula,evaluate,segments,parseCoefficient,intersections};
+})();
+
+const DischoolLabHub = (() => {
+  const subjects = [
+    {name:'Математика', id:'math', items:[
+      {id:'graph', mark:'y = f(x)', name:'Конструктор графиков', summary:'Парабола, прямая и гипербола. Меняй коэффициенты для практики задания №22 ОГЭ.', action:'Открыть конструктор'},
+      {id:'circle', mark:'∠ACB', name:'Вписанный угол', summary:'Двигай точку по окружности и наблюдай, какой угол остаётся постоянным.', action:'Открыть построение'}
+    ]},
+    {name:'Физика', id:'physics', items:[
+      {id:'story', mark:'F = ma', name:'Два бруска на нити', summary:'Разбери схему сил и проверь на стенде, как масса влияет на движение.', action:'Пройти разбор', extra:'Открыть стенд'}
+    ]}
+  ];
+  function html() {
+    return '<div class="ds-lab-hub">'+subjects.map(subject=>
+      '<section class="ds-lab-subject" aria-labelledby="ds-lab-'+subject.id+'"><h2 id="ds-lab-'+subject.id+'">'+subject.name+'</h2><div class="ds-lab-grid">'+
+      subject.items.map(item=>
+        '<article class="ds-flow-card ds-lab-card" data-lab-accent="'+item.id+'"><span class="ds-lab-mark" aria-hidden="true">'+item.mark+'</span><h3>'+item.name+'</h3><p>'+item.summary+'</p>'+
+        '<div class="ds-lab-actions"><button class="btn primary" type="button" data-lab-target="'+item.id+'">'+item.action+'</button>'+
+        (item.extra?'<button class="btn" type="button" data-lab-target="mechanics">'+item.extra+'</button>':'')+'</div></article>'
+      ).join('')+'</div></section>'
+    ).join('')+'</div>';
+  }
+  function graphGuide() {
+    return '<details class="ds-flow-card ds-lab-guide"><summary>Как использовать конструктор в задании №22 ОГЭ</summary>'+
+      '<ol><li>Определи вид функции и сначала запиши область определения исходного выражения.</li>'+
+      '<li>Введи коэффициенты и сверь вершину, пересечения с осями, асимптоты или выколотую точку.</li>'+
+      '<li>Если ищешь число решений при разных значениях m, сравни график с горизонталью y = m.</li></ol>'+
+      '<p>Если функция задана по частям, рассматривай каждую формулу на своём промежутке.</p></details>';
+  }
+  return {html,graphGuide};
 })();
 
 const DischoolMechanics = (() => {
@@ -911,13 +1123,13 @@ const DischoolMechanics = (() => {
           <div class="mech-scene" aria-hidden="true">
             <div class="mech-track"></div>
             <div class="mech-system">
-              <div class="mech-block mech-left"><b>m₁</b><span data-body="m1"></span><i class="mech-arrow mech-right-arrow" data-arrow="t1">T</i></div>
+              <div class="mech-block mech-left"><b>m₁</b><span data-body="m1"></span><i class="mech-arrow mech-right-arrow" data-arrow="t1"><span>T</span></i></div>
               <div class="mech-thread"></div>
-              <div class="mech-block mech-right"><b>m₂</b><span data-body="m2"></span><i class="mech-arrow mech-left-arrow" data-arrow="t2">T</i><i class="mech-arrow mech-pull" data-arrow="f">F</i></div>
+              <div class="mech-block mech-right"><b>m₂</b><span data-body="m2"></span><i class="mech-arrow mech-left-arrow" data-arrow="t2"><span>T</span></i><i class="mech-arrow mech-pull" data-arrow="f"><span>F</span></i></div>
             </div>
             <span class="mech-zero">0 м</span><span class="mech-end">3 м</span>
           </div>
-          <label class="mech-toggle"><input data-forces type="checkbox"> Показать горизонтальные силы</label><p class="mech-force-note">Длины стрелок условные. Числа смотри в измерениях.</p>
+          <label class="mech-toggle"><input data-forces type="checkbox"> Показать горизонтальные силы</label><p class="mech-force-note"></p>
         </div>
         <div class="mech-panel">
           <fieldset><legend>Параметры опыта</legend>
@@ -977,10 +1189,14 @@ const DischoolMechanics = (() => {
       }
       for (const key of ['m1','m2']) find('[data-body="'+key+'"]').textContent = parameters[key]+' кг';
       const {tension} = sample(parameters, 0);
+      find('.mech-force-note').textContent = parameters.force
+        ? 'Длины стрелок условные. Сила F — '+show(parameters.force)+'\u00a0Н, натяжение T — '+show(tension)+'\u00a0Н.'
+        : 'Сила F и натяжение T равны нулю. Горизонтальных сил нет.';
       for (const key of ['t1','t2','f']) {
         const value = key === 'f' ? parameters.force : tension;
         const arrow = find('[data-arrow="'+key+'"]');
-        arrow.style.setProperty('--mech-vector', Math.max(12, value / 30 * 58)+'px');
+        // The common scale is relative to a block, including at the end of the track.
+        arrow.style.setProperty('--mech-vector', (value / limits.force[1] * 64)+'%');
         arrow.hidden = value === 0;
       }
     }
@@ -1393,9 +1609,11 @@ const tasks = [
 ];
 const demo = {day:1, week:0, paid:false, workOpen:false, task:0, answers:['',''], solved:[false,false], checked:[false,false], submitted:false, score:null, comment:'', reviewState:''};
 const tabs = Array.from(document.querySelectorAll('[data-page]'));
-const pages = new Set(tabs.map(tab=>tab.dataset.page));
+const labPages = new Set(['graph','story','mechanics','circle']);
+const pages = new Set(tabs.map(tab=>tab.dataset.page).concat([...labPages]));
 const readPage = () => {
   const name = location.hash.slice(1);
+  if(name.startsWith('labs/'))return labPages.has(name.slice(5)) ? name.slice(5) : 'labs';
   return pages.has(name) ? name : 'home';
 };
 let page = readPage();
@@ -1422,7 +1640,7 @@ function navigate(name, target='') {
   if(!pages.has(name))return;
   if(page!==name){
     page=name;
-    history.pushState(null,'','#'+name);
+    history.pushState(null,'','#'+(labPages.has(name)?'labs/':'')+name);
   }
   render();
   if(!target)return;
@@ -1436,7 +1654,7 @@ window.addEventListener('popstate',()=>{
   const next=readPage();
   if(page!==next){page=next;render();}
 });
-document.querySelector('.studio-feature').addEventListener('click',()=>navigate('story','h2'));
+document.querySelector('.studio-feature').addEventListener('click',()=>navigate('labs','h2'));
 
 function home(){
   const done=demo.solved.filter(Boolean).length;
@@ -1446,11 +1664,8 @@ function home(){
     '<progress aria-label="Выполнение работы" value="'+done+'" max="'+tasks.length+'"></progress>'+
     '<div class="actions"><button class="btn primary" data-home-work>'+(demo.submitted?'Посмотреть работу':done?'Продолжить домашку':'Начать домашку')+'</button></div>'+
     '<div class="actions"><button class="btn" data-shortcut="calendar">Расписание</button><button class="btn" data-shortcut="billing">Оплата занятий</button></div></section>'+
-    '<section class="studio-labs" aria-labelledby="studio-labs-title"><h2 id="studio-labs-title">Лаборатории</h2><div class="studio-lab-grid">'+
-      '<article class="studio-lab"><span class="studio-lab-mark" aria-hidden="true">F = ma</span><h3>Два бруска на нити</h3><p>Проверь, как масса влияет на ускорение.</p><button class="btn" data-shortcut="story">Пройти разбор</button></article>'+
-      '<article class="studio-lab"><span class="studio-lab-mark" aria-hidden="true">y = x²</span><h3>Лаборатория параболы</h3><p>Меняй коэффициенты и следи за корнями.</p><button class="btn" data-shortcut="graph">Открыть график</button></article>'+
-      '<article class="studio-lab"><span class="studio-lab-mark" aria-hidden="true">∠ACB</span><h3>Вписанный угол</h3><p>Двигай точку и найди, что остаётся постоянным.</p><button class="btn" data-shortcut="circle">Открыть построение</button></article>'+
-      '</div></section>';
+    '<section class="ds-flow-card ds-lab-banner"><div><h2>Лаборатория</h2><p>Графики функций, геометрия и опыты по физике.</p></div>'+
+    '<button class="btn" data-shortcut="labs">Все интерактивы</button></section>';
 }
 
 function calendar(){
@@ -1489,25 +1704,29 @@ function review(){
     '<p id="note" role="status">'+(demo.reviewState==='published'?'Учебная проверка опубликована.':demo.reviewState==='draft'?'Черновик сохранён.':'')+'</p></section>';
 }
 function render(direction=0){
-  tabs.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===page)));
-  if(page==='graph'){
-    pane.innerHTML='<section aria-labelledby="parabola-title"><h2 id="parabola-title">Лаборатория параболы</h2><div id="lab"></div></section>';
+  const activeTab=labPages.has(page)?'labs':page;
+  const back='<div class="ds-lab-crumb"><button class="btn" type="button" data-shortcut="labs">К лабораториям</button></div>';
+  tabs.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===activeTab)));
+  if(page==='labs'){
+    pane.innerHTML='<section class="ds-lab-exercise"><h2>Лаборатория</h2>'+DischoolLabHub.html()+'</section>';
+  }else if(page==='graph'){
+    pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="parabola-title"><h2 id="parabola-title">Конструктор графиков</h2><div id="lab"></div>'+DischoolLabHub.graphGuide()+'</section>';
     DischoolParabola.mount(pane.querySelector('#lab'));
   }else if(page==='story'){
-    pane.innerHTML='<section id="story"></section>';
+    pane.innerHTML=back+'<section id="story"></section>';
     DischoolStudioStory.mount(pane.querySelector('#story'),{openLab:()=>navigate('mechanics','h2')});
   }else if(page==='mechanics'){
-    pane.innerHTML='<section aria-labelledby="mech-title"><h2 id="mech-title">Два бруска на нити</h2><div id="lab"></div></section>';
+    pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="mech-title"><h2 id="mech-title">Два бруска на нити</h2><div id="lab"></div></section>';
     DischoolMechanics.mount(pane.querySelector('#lab'));
   }else if(page==='circle'){
-    pane.innerHTML='<section aria-labelledby="circle-title"><h2 id="circle-title">Вписанный угол</h2><div id="lab"></div></section>';
+    pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="circle-title"><h2 id="circle-title">Вписанный угол</h2><div id="lab"></div></section>';
     DischoolCircle.mount(pane.querySelector('#lab'));
   }else{
     pane.innerHTML=({home,calendar,billing,work,review})[page]();
     if(page==='work'&&demo.workOpen)pane.querySelector('input').value=demo.answers[demo.task];
     if(page==='review')pane.querySelector('textarea').value=demo.comment;
   }
-  DischoolFlow.reveal(direction?pane.querySelector('#agenda'):pane.firstElementChild,direction);
+  DischoolFlow.reveal(direction?pane.querySelector('#agenda'):pane.querySelector('.ds-lab-crumb + section')||pane.firstElementChild,direction);
 }
 document.querySelector('nav').addEventListener('click',event=>{
   const button=event.target.closest('[data-page]');
@@ -1519,6 +1738,8 @@ pane.addEventListener('click',event=>{
   const {day,week,task,score}=button.dataset;
   if(button.hasAttribute('data-home-work')){
     demo.workOpen=true;navigate('work','input');
+  }else if(button.dataset.labTarget){
+    navigate(button.dataset.labTarget,'h2');
   }else if(button.dataset.shortcut){
     navigate(button.dataset.shortcut,'h2');
   }else if(day!==undefined){const sign=Number(day)-demo.day;demo.day=Number(day);render(sign);pane.querySelector('[data-day="'+day+'"]').focus({preventScroll:true});}
