@@ -192,8 +192,9 @@
 .mech-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){.mech-layout{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mech-system{transform:none}.mech-arrow{transition:none}}
-.mech-force-note{display:none;margin:0;color:#e0d1ee;font-size:13px;line-height:1.45}
-.mech-forces .mech-force-note{display:block}
+.mech-force-note{padding:9px 10px;border-inline-start:2px solid #cbb7ff;border-radius:4px 10px 10px 4px;background:#37294c;color:#f0e2ff;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.mech-force-note p{margin:0}
+.mech-force-note [data-force-scale]{margin-top:4px;color:#e0d1ee}
 .mech-status{color:#e0d1ee;line-height:1.5;overflow-wrap:anywhere}
 .ds-lab-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block:12px}
 .ds-lab-entry h2,.ds-lab-entry p{margin:0}
@@ -1319,8 +1320,11 @@ const DischoolMechanics = (() => {
               <div><dt>Перемещение</dt><dd data-measure="distance"></dd></div>
             </dl>
             <p class="mech-status" role="status" data-status>Измени параметры или запусти опыт.</p>
-            <label class="mech-toggle"><input data-forces type="checkbox"> Показать силы</label>
-            <p class="mech-force-note"></p>
+            <label class="mech-toggle"><input data-forces type="checkbox" aria-controls="mech-force-note"> Показать силы</label>
+            <div class="mech-force-note" id="mech-force-note" hidden>
+              <p data-force-directions></p>
+              <p data-force-scale>Длины стрелок условные.</p>
+            </div>
           </div>
         </div>
         <div class="mech-panel">
@@ -1349,6 +1353,7 @@ const DischoolMechanics = (() => {
     const system = find('.mech-system');
     const run = find('[data-run]');
     const forces = find('[data-forces]');
+    const forceNote = find('.mech-force-note');
     const status = find('[data-status]');
     const measures = root.querySelectorAll('[data-measure]');
     const units = {time:'с', acceleration:'м/с²', tension:'Н', velocity:'м/с', distance:'м'};
@@ -1379,9 +1384,12 @@ const DischoolMechanics = (() => {
       }
       for (const key of ['m1','m2']) find('[data-body="'+key+'"]').textContent = parameters[key]+' кг';
       const {tension} = sample(parameters, 0);
-      find('.mech-force-note').textContent = parameters.force
-        ? 'Длины стрелок условные. Сила F — '+show(parameters.force)+'\u00a0Н, натяжение T — '+show(tension)+'\u00a0Н.'
+      const force = show(parameters.force) + '\u00a0Н';
+      const thread = show(tension) + '\u00a0Н';
+      find('[data-force-directions]').textContent = parameters.force
+        ? `Левый брусок: T = ${thread} вправо. Правый брусок: F = ${force} вправо, T = ${thread} влево.`
         : 'Сила F и натяжение T равны нулю. Горизонтальных сил нет.';
+      find('[data-force-scale]').hidden = !parameters.force;
       for (const key of ['t1','t2','f']) {
         const value = key === 'f' ? parameters.force : tension;
         const arrow = find('[data-arrow="'+key+'"]');
@@ -1468,7 +1476,10 @@ const DischoolMechanics = (() => {
 
     root.querySelectorAll('[data-range]').forEach(field => field.addEventListener('input', () => change(field.dataset.range,field)));
     root.querySelectorAll('[data-value]').forEach(field => field.addEventListener('change', () => change(field.dataset.value,field)));
-    forces.addEventListener('change', () => root.classList.toggle('mech-forces',forces.checked));
+    forces.addEventListener('change', () => {
+      root.classList.toggle('mech-forces',forces.checked);
+      forceNote.hidden = !forces.checked;
+    });
     run.addEventListener('click', () => {
       const now = performance.now();
       if (clock.running) {
@@ -1488,12 +1499,12 @@ const DischoolMechanics = (() => {
     find('[data-compare]').addEventListener('click', () => {
       baseline = {...parameters};
       syncComparison();
-      find('[data-clear]').focus({preventScroll:true});
+      find('[data-clear]').focus();
     });
     find('[data-clear]').addEventListener('click', () => {
       baseline = null;
       syncComparison();
-      find('[data-compare]').focus({preventScroll:true});
+      find('[data-compare]').focus();
     });
     syncParameters();
     paint(0);
