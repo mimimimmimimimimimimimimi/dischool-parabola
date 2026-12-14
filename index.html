@@ -6,6 +6,9 @@
 <title>Дискул · Открытое демо</title>
 <meta name="description" content="Попробуй календарь, домашнюю работу, проверку и лабораторию Дискула на учебных примерах.">
 <style>
+.ds-skip-link{position:fixed;inset-block-start:calc(8px + var(--ds-inset-top,0px));inset-inline-start:calc(12px + var(--ds-inset-left,0px));z-index:70;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid currentColor;border-radius:12px;background:var(--ink,#191827);color:var(--sheet,#fff);font-weight:700}
+.ds-skip-link:not(:focus){clip-path:inset(50%);pointer-events:none}
+.ds-skip-link:focus,.ds-skip-target:focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
 .ds-flow-heading{font-size:clamp(29px,6vw,48px);line-height:1.04;letter-spacing:-.05em;overflow-wrap:anywhere}
 .ds-flow-card{border:1px solid var(--line,#e1daeb);border-radius:22px;background:var(--sheet,#fff);color:var(--ink,#191827);padding:clamp(14px,3vw,26px)}
 .ds-flow-card h2,.ds-flow-card h3{line-height:1.2}
@@ -734,7 +737,7 @@ main>header h1[tabindex="-1"]:focus-visible {outline:2px solid var(--studio-lime
 
 </style>
 </head>
-<body><main>
+<body><a class="ds-skip-link" id="dsSkip" href="#pane">К содержанию</a><main>
 <header>
   <b>дискул<span>.</span></b>
   <h1>Учебный кабинет</h1>
@@ -760,7 +763,7 @@ main>header h1[tabindex="-1"]:focus-visible {outline:2px solid var(--studio-lime
 <a href="#review" class="btn" data-page="review">Проверка</a>
 <a href="#labs" class="btn" data-page="labs">Лаборатория</a>
 </nav>
-<section id="pane" aria-label="Текущий сценарий"></section>
+<section class="ds-skip-target" id="pane" tabindex="-1" aria-label="Текущий сценарий"></section>
 <noscript>Включи JavaScript для работы с демо.</noscript>
 </main>
 <script>
@@ -780,7 +783,18 @@ const DischoolFlow = (() => {
     running.set(element, animation);
   }
 
-  return {reveal};
+  function bindSkipLink(link) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
+
+  return {reveal, bindSkipLink};
 })();
 
 const DischoolParabola = (() => {
@@ -1867,6 +1881,7 @@ window.DischoolCoverMotion = (() => {
 })();
 
 const pane = document.querySelector('#pane');
+DischoolFlow.bindSkipLink(document.querySelector('#dsSkip'));
 const studio = document.querySelector('main > header');
 const studioAction = studio.querySelector('[data-home-work]');
 DischoolCoverMotion.mount(studio.querySelector('.studio-cover'));
@@ -2011,6 +2026,7 @@ function render(direction=0){
     if(page==='work'&&demo.workOpen)pane.querySelector('input').value=demo.answers[demo.task];
     if(page==='review')pane.querySelector('textarea').value=demo.comment;
   }
+  document.title = (DischoolLabHub.titles[page] || (page==='home' ? 'Главная' : pane.querySelector('h2')?.textContent))+' · Дискул';
   DischoolFlow.reveal(direction?pane.querySelector('#agenda'):pane.querySelector('.ds-lab-crumb + section')||pane.firstElementChild,direction);
 }
 document.querySelector('nav').addEventListener('click',event=>{
