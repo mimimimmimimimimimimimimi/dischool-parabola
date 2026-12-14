@@ -1457,7 +1457,10 @@ const DischoolMechanics = (() => {
         viewportObserver.disconnect();
         viewportObserver.takeRecords();
       }
-      if (listening) document.removeEventListener('visibilitychange',onVisibility);
+      if (listening) {
+        document.removeEventListener('visibilitychange',onVisibility);
+        document.removeEventListener('telegram-deactivated',onDeactivated);
+      }
       listening = false;
     }
 
@@ -1469,8 +1472,12 @@ const DischoolMechanics = (() => {
       status.textContent = message;
     }
 
+    function onDeactivated() {
+      if (clock.running) pause('Пауза. Продолжи, когда вернёшься к опыту.');
+    }
+
     function onVisibility() {
-      if (document.hidden && clock.running) pause('Пауза. Продолжи, когда вернёшься к опыту.');
+      if (document.hidden) onDeactivated();
     }
 
     function change(key, field) {
@@ -1512,6 +1519,7 @@ const DischoolMechanics = (() => {
       frame = requestAnimationFrame(tick);
       if (viewportObserver) viewportObserver.observe(root);
       document.addEventListener('visibilitychange',onVisibility);
+      document.addEventListener('telegram-deactivated',onDeactivated);
       listening = true;
     });
     find('[data-reset]').addEventListener('click', () => reset('Опыт сброшен. Бруски снова покоятся.'));
