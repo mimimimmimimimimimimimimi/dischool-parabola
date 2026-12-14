@@ -189,7 +189,12 @@
 .mech-readouts div{grid-column:span 2;padding:7px;border-radius:10px;background:#37294c;min-width:0}
 .mech-readouts div:nth-last-child(-n+2){grid-column:span 3}
 .mech-readouts dt{color:#e0d1ee;font-size:12px;overflow-wrap:anywhere}
-.mech-readouts dd{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+.mech-readouts dd{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;margin:0}
+@container(max-width:300px){
+  .mech-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mech-readouts div:nth-child(n){grid-column:auto}
+  .mech-readouts div:last-child{grid-column:span 2}
+}
 @container(min-width:500px){.mech-readouts{grid-template-columns:repeat(5,minmax(0,1fr))}.mech-readouts div:nth-child(n){grid-column:auto}}
 .mech-compare p{margin:4px 0 9px}.mech-compare details{margin-top:8px}.mech-compare summary{cursor:pointer;min-height:44px;padding-block:10px}
 .mech-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -616,7 +621,7 @@ main>header h1[tabindex="-1"]:focus-visible {outline:2px solid var(--studio-lime
 @media (max-width:560px) {
   main>header {padding:21px 19px}
   main>header p {max-width:38ch;font-size:14px}
-  main>header h1 {margin:26px 0 15px;font-size:clamp(36px,10.1vw,52px)}
+  main>header:not([data-compact]) h1 {max-width:none;margin:26px 0 15px;font-size:clamp(36px,10.1vw,52px)}
   .studio-disc {width:min(51%,220px);margin-top:0;top:-9%;right:-14%}
   main>nav .btn {font-size:14px}
 }
