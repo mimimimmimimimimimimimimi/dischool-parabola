@@ -146,7 +146,7 @@
 .mechanics *{box-sizing:border-box}
 .mechanics [hidden]{display:none!important}
 .mech-intro,.mech-status{margin:0;color:var(--ink-2,#5d5b71);font-size:14px}
-.mech-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.mech-layout{display:grid;align-items:start;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .mech-display,.mech-panel,.mech-compare{border-radius:18px;border:1px solid var(--line,#ded8eb);min-width:0}
 .mech-display{background:#242038;color:#f8f2ff;overflow:hidden}
 .mech-scene{position:relative;min-height:202px;background:radial-gradient(ellipse at 34% 72%,#50376b,transparent 70%),repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#f6e8ff19 calc(12.5% - 1px) 12.5%)}
@@ -167,7 +167,8 @@
 .mech-forces .mech-arrow{opacity:1;transform:scaleX(1)}
 .mech-zero,.mech-end{position:absolute;bottom:9px;font-size:12px;color:#e0d1ee}
 .mech-zero,.mech-end{transform:translateX(-50%)}.mech-zero{left:8%}.mech-end{left:50.75%}
-.mech-toggle{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;color:#f0e2ff;font-size:14px}
+.mech-instruments{display:grid;gap:10px;padding:12px;border-top:1px solid #6d5a85;container-type:inline-size}
+.mech-toggle{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;color:#f0e2ff;font-size:14px}
 .mech-toggle input{accent-color:#c8f76b}
 .mech-panel,.mech-compare{background:var(--sheet,#fff);padding:12px}
 .mech-panel fieldset{margin:0;padding:0;border:0;min-width:0}
@@ -175,22 +176,25 @@
 .mech-control{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
 .mech-control label{min-width:0}.mech-control input{width:100%;min-height:44px;margin:0;accent-color:var(--blue,#5b40e9)}
 .mech-control input[type=number]{border:1px solid var(--line,#ded8eb);border-radius:10px;background:var(--sheet,#fff);color:inherit;padding:5px;font:inherit}
-.mech-actions{display:flex;flex-wrap:wrap;gap:6px}
+.mech-actions{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
 .mechanics button{min-height:44px;border:1px solid var(--line,#ded8eb);border-radius:10px;background:var(--sheet,#fff);color:inherit;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
-.mechanics .mech-start{background:#251d38;color:#dbffa5}
+.mechanics .mech-actions button{background:#352849;border-color:#85759b;overflow-wrap:anywhere}
+.mechanics .mech-actions .mech-start{background:#cefa84;border-color:#cefa84;color:#201531;font-weight:700}
 .mechanics :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
-.mech-toggle :focus-visible{outline-color:#c8f76b}
-.mech-readouts{margin:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr))}
-.mech-readouts div{padding:7px;border-radius:10px;background:var(--blue-soft,#eee9ff);min-width:0}
-.mech-readouts dt{font-size:12px;overflow-wrap:anywhere}
+.mech-display :focus-visible{outline-color:#cefa84}
+.mech-readouts{margin:0;display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.mech-readouts div{grid-column:span 2;padding:7px;border-radius:10px;background:#37294c;min-width:0}
+.mech-readouts div:nth-last-child(-n+2){grid-column:span 3}
+.mech-readouts dt{color:#e0d1ee;font-size:12px;overflow-wrap:anywhere}
 .mech-readouts dd{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+@container(min-width:500px){.mech-readouts{grid-template-columns:repeat(5,minmax(0,1fr))}.mech-readouts div:nth-child(n){grid-column:auto}}
 .mech-compare p{margin:4px 0 9px}.mech-compare details{margin-top:8px}.mech-compare summary{cursor:pointer;min-height:44px;padding-block:10px}
 .mech-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){.mech-layout{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mech-system{transform:none}.mech-arrow{transition:none}}
-.mech-force-note{display:none;margin:0;padding:0 12px 9px;color:#e0d1ee;font-size:13px;line-height:1.45}
+.mech-force-note{display:none;margin:0;color:#e0d1ee;font-size:13px;line-height:1.45}
 .mech-forces .mech-force-note{display:block}
-.mech-status{line-height:1.5;overflow-wrap:anywhere}
+.mech-status{color:#e0d1ee;line-height:1.5;overflow-wrap:anywhere}
 .ds-lab-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block:12px}
 .ds-lab-entry h2,.ds-lab-entry p{margin:0}
 .ds-material-labs{margin-block:16px}
@@ -1307,7 +1311,17 @@ const DischoolMechanics = (() => {
             </div>
             <span class="mech-zero">0 м</span><span class="mech-end">3 м</span>
           </div>
-          <label class="mech-toggle"><input data-forces type="checkbox"> Показать силы</label><p class="mech-force-note"></p>
+          <div class="mech-instruments">
+            <div class="mech-actions"><button type="button" class="mech-start" data-run>Запустить</button><button type="button" data-reset>Сбросить</button></div>
+            <dl class="mech-readouts" aria-label="Измерения">
+              <div><dt>Время</dt><dd data-measure="time"></dd></div><div><dt>Ускорение</dt><dd data-measure="acceleration"></dd></div>
+              <div><dt>Натяжение</dt><dd data-measure="tension"></dd></div><div><dt>Скорость</dt><dd data-measure="velocity"></dd></div>
+              <div><dt>Перемещение</dt><dd data-measure="distance"></dd></div>
+            </dl>
+            <p class="mech-status" role="status" data-status>Измени параметры или запусти опыт.</p>
+            <label class="mech-toggle"><input data-forces type="checkbox"> Показать силы</label>
+            <p class="mech-force-note"></p>
+          </div>
         </div>
         <div class="mech-panel">
           <fieldset><legend>Параметры опыта</legend>
@@ -1315,15 +1329,8 @@ const DischoolMechanics = (() => {
             ${control('m2','Масса правого бруска','кг')}
             ${control('force','Внешняя сила','Н')}
           </fieldset>
-          <div class="mech-actions"><button type="button" class="mech-start" data-run>Запустить</button><button type="button" data-reset>Сбросить</button></div>
         </div>
       </div>
-      <dl class="mech-readouts" aria-label="Измерения">
-        <div><dt>Время</dt><dd data-measure="time"></dd></div><div><dt>Ускорение</dt><dd data-measure="acceleration"></dd></div>
-        <div><dt>Натяжение</dt><dd data-measure="tension"></dd></div><div><dt>Скорость</dt><dd data-measure="velocity"></dd></div>
-        <div><dt>Перемещение</dt><dd data-measure="distance"></dd></div>
-      </dl>
-      <p class="mech-status" role="status" data-status>Измени параметры или запусти опыт.</p>
       <section class="mech-compare">
         <h3>Сравни два опыта</h3>
         <p>Что произойдёт с ускорением, если увеличить массу правого бруска и оставить силу прежней?</p>
