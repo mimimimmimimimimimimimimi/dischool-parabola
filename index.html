@@ -3533,7 +3533,7 @@ const DischoolFipiLab = (() => {
     ]]
   ];
   const entries=new Map(groups.flatMap(([,items])=>items).map(([id,title,summary,tool,mode])=>[id,{id,title,summary,tool,mode,year:archiveCodes.has(id)?2025:2026}]));
-  const original=id=>'<a class="btn" href="'+bank+id+'" target="_blank" rel="noopener noreferrer">Оригинал ФИПИ</a>';
+  const original=id=>'<a class="btn" href="'+bank+id+'" target="_blank" rel="noopener noreferrer" aria-label="Оригинал ФИПИ · '+id+'">Оригинал ФИПИ</a>';
   const listUrl='#labs/fipi';
 
   function get(hash) {
@@ -3548,7 +3548,7 @@ const DischoolFipiLab = (() => {
         '</h2><div class="ds-lab-grid">'+items.map(([id,name,summary,tool,mode])=>
         '<article class="ds-flow-card ds-fipi-card"><p class="ds-fipi-code">'+id+' · Навигатор '+entries.get(id).year+'</p><h3>'+name+'</h3><p>'+summary+'</p>'+
         '<div class="ds-lab-actions"><a class="btn primary" href="'+(mode?listUrl+'/'+id:DischoolLabHub.href(tool))+
-        '" aria-label="'+(mode?'Выполнить '+id:'Похожий опыт для '+id)+'">'+(mode?'Выполнить опыт':'Похожий опыт')+'</a>'+
+        '"'+(mode?' data-fipi-launch="'+id+'"':'')+' aria-label="'+(mode?'Выполнить опыт · '+id:'Похожий опыт для '+id)+'">'+(mode?'Выполнить опыт':'Похожий опыт')+'</a>'+
         original(id)+'</div></article>').join('')+'</div></section>').join('')+'</div>';
   }
 
@@ -3558,7 +3558,7 @@ const DischoolFipiLab = (() => {
       root.innerHTML=html();
       return;
     }
-    root.innerHTML='<div class="ds-lab-actions ds-fipi-back"><a class="btn" href="'+listUrl+
+    root.innerHTML='<div class="ds-lab-actions ds-fipi-back"><a class="btn" data-fipi-return href="'+listUrl+
       '">К заданиям ФИПИ</a>'+original(item.id)+'</div><div data-fipi-experiment></div>';
     const experiment=root.querySelector('[data-fipi-experiment]');
     if(item.tool==='electric')DischoolElectricLab.mount(experiment,{fipi:item});
@@ -3733,9 +3733,13 @@ window.addEventListener('popstate',()=>{
   if(page!==next||(next==='fipi'&&location.hash!==renderedHash)){
     const restoreFocus = pane.contains(document.activeElement);
     const returningToStory=page==='mechanics'&&next==='story';
+    const previousExperiment=page==='fipi'?DischoolFipiLab.get(renderedHash):null;
+    const returningToCatalog=previousExperiment&&location.hash==='#labs/fipi';
     page=next;
     render();
     if(returningToStory)focusPage('[data-story-open]');
+    else if(returningToCatalog)focusPage('[data-fipi-launch="'+previousExperiment.id+'"]');
+    else if(next==='fipi'&&DischoolFipiLab.get(location.hash))focusPage('h2');
     else if(restoreFocus)focusPage('h2');
   }
 });
@@ -3823,7 +3827,9 @@ function render(direction=0){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="circle-title"><h2 id="circle-title">Вписанный угол</h2><div id="lab"></div></section>';
     DischoolCircle.mount(pane.querySelector('#lab'));
   }else if(page==='fipi'){
-    pane.innerHTML=back+'<section class="ds-lab-exercise"><h2>Задания ФИПИ · физика</h2><div id="lab"></div></section>';
+    const experiment=DischoolFipiLab.get(location.hash);
+    pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="fipi-title"><h2 id="fipi-title">'+
+      (experiment?.title||DischoolLabHub.titles.fipi)+'</h2><div id="lab"></div></section>';
     DischoolFipiLab.mount(pane.querySelector('#lab'),location.hash);
   }else if(page==='oscillation'){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="oscillation-title"><h2 id="oscillation-title">Колебания маятников</h2><div id="lab"></div></section>';
@@ -3848,7 +3854,8 @@ function render(direction=0){
     if(page==='work'&&demo.workOpen)pane.querySelector('input').value=demo.answers[demo.task];
     if(page==='review')pane.querySelector('textarea').value=demo.comment;
   }
-  document.title = (DischoolLabHub.titles[page] || (page==='home' ? 'Главная' : pane.querySelector('h2')?.textContent))+' · Дискул';
+  document.title = (page==='fipi'?pane.querySelector('h2').textContent:
+    DischoolLabHub.titles[page] || (page==='home' ? 'Главная' : pane.querySelector('h2')?.textContent))+' · Дискул';
   DischoolFlow.reveal(direction?pane.querySelector('#agenda'):pane.querySelector('.ds-lab-crumb + section')||pane.firstElementChild,direction);
 }
 document.querySelector('nav').addEventListener('click',event=>{
@@ -3858,6 +3865,20 @@ document.querySelector('nav').addEventListener('click',event=>{
   if(page!==tab.dataset.page)navigate(tab.dataset.page);
 });
 pane.addEventListener('click',event=>{
+  const fipiLaunch=event.target.closest('[data-fipi-launch]');
+  const fipiReturn=event.target.closest('[data-fipi-return]');
+  if((fipiLaunch||fipiReturn)&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+    if(fipiLaunch){
+      event.preventDefault();
+      history.pushState({fromFipiCatalog:true},'',fipiLaunch.hash);
+      render();
+      focusPage('h2');
+    }else if(history.state?.fromFipiCatalog){
+      event.preventDefault();
+      history.back();
+    }
+    return;
+  }
   if(event.target.closest('[data-story-back]')&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
     event.preventDefault();
     history.back();
