@@ -28,6 +28,24 @@
 .ds-flow-card .ds-billing-day,.ds-flow-card .ds-agenda-day{transition:background-color .19s,border-color .19s,transform .15s}
 .ds-flow-card .ds-billing-day:active,.ds-flow-card .ds-agenda-day:active{transform:scale(.97)}
 .ds-flow-task{scroll-margin-block-start:18px}
+.ds-hw-layout{display:grid;align-items:start;gap:12px}
+.ds-hw-layout>*{min-width:0}
+.ds-hw-layout #hwTop{padding:clamp(14px,2.4vw,22px)}
+.ds-hw-layout .ds-flow-heading{font-size:clamp(24px,5vw,32px);line-height:1.12;letter-spacing:-.035em;margin-block:5px}
+.ds-hw-layout #hwTop .actions{margin:0}
+.ds-hw-layout #hwBack{min-height:44px}
+.ds-hw-layout #hwTop>.ds-meta{margin-block:4px 8px}
+.ds-hw-progress{display:grid;gap:6px;margin-block:12px;color:var(--ink-2,#5d5b71);font-size:13px}
+.ds-hw-progress div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.ds-hw-progress b{color:var(--ink,#191827);font-variant-numeric:tabular-nums}
+.ds-hw-instruction{white-space:pre-wrap;overflow-wrap:anywhere;margin-block:10px}
+#dsWorkTasks>summary{min-height:44px;padding:10px 12px;border:1px solid var(--line,#e1daeb);border-radius:12px;cursor:pointer;font-weight:650}
+#dsWorkTasks[open]>summary{background:var(--blue-soft,#eee9ff)}
+.ds-hw-layout #dsSubmitWork,.ds-hw-layout #dsRefreshWork{margin-top:10px;max-width:100%;white-space:normal}
+@media(min-width:920px){
+ .ds-hw-layout{grid-template-columns:minmax(245px,31%) minmax(0,1fr);gap:18px}
+ .ds-hw-layout .ds-flow-heading{font-size:clamp(22px,2.4vw,27px);hyphens:auto}
+}
 .ds-review-jump{display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
 .ds-review-jump .btn{min-width:44px}
 .ds-review-task-state{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
@@ -126,13 +144,36 @@
 .ds-lab-hub{display:grid;gap:clamp(20px,4vw,36px);margin-block:14px}
 .ds-lab-subject>h2,.ds-lab-banner h2{margin:0 0 10px;font-size:clamp(24px,4vw,37px);line-height:1.12;letter-spacing:-.043em}
 .ds-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
-.ds-lab-grid .ds-lab-card{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:9px;min-width:0}
+.ds-lab-grid .ds-lab-card{display:grid;grid-template-rows:auto 1fr;gap:13px;min-width:0}
+.ds-lab-card-copy{display:grid;grid-template-rows:auto 1fr auto;gap:8px;min-width:0}
+.ds-lab-scene{--scene-accent:#d1baff;display:grid;place-items:center;min-height:120px;overflow:hidden;border-radius:14px;background:
+  radial-gradient(circle,#ffffff14 1px,transparent 1.4px) center/18px 18px,
+  radial-gradient(ellipse at 50% 42%,#44315f,#211a36 78%);color:#e9dfed}
+[data-lab-accent=circle] .ds-lab-scene{--scene-accent:#f6adda}
+[data-lab-accent=story] .ds-lab-scene{--scene-accent:#c8f76b}
+.ds-lab-scene svg{width:min(100%,340px);height:120px;display:block}
+[data-lab-accent=circle] .ds-lab-scene svg{transform:scale(1.16)}
+[data-lab-accent=story] .ds-lab-scene svg{transform:scale(1.14)}
+.ds-lab-scene svg text{fill:currentColor;font:600 11px system-ui,sans-serif}
+.ds-lab-guide-line,.ds-lab-scene-line{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ds-lab-guide-line{opacity:.68}
+.ds-lab-scene-line{stroke:var(--scene-accent);stroke-width:2.4}
+.ds-lab-dash{stroke-dasharray:4 4}
+.ds-lab-scene-point,.ds-lab-angle{fill:var(--scene-accent)}
+.ds-lab-angle{fill-opacity:.38}
+.ds-lab-block{fill:#c9b0ff}
+.ds-lab-block-pull{fill:#c8f76b}
+.ds-lab-scene svg .ds-lab-block-label{fill:#211a36}
+@media(min-width:800px){
+ .ds-lab-grid [data-lab-accent=story]{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto;align-items:center}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .ds-lab-scene-overlay{opacity:.45;transition:opacity 180ms ease-out}
+ .ds-lab-card:hover .ds-lab-scene-overlay,.ds-lab-card:focus-within .ds-lab-scene-overlay{opacity:1}
+}
 .ds-lab-card h3,.ds-lab-card p,.ds-lab-banner p{margin:0}
 .ds-lab-card h3{font-size:clamp(18px,3vw,23px)}
 .ds-lab-card p,.ds-lab-banner p{color:var(--ink-2,#5d5b71);overflow-wrap:anywhere}
-.ds-lab-mark{display:grid;place-items:center;min-height:44px;min-width:67px;padding-inline:8px;border-radius:11px;background:#e5dcff;color:#241936;font:italic 600 21px/1 Georgia,serif}
-[data-lab-accent=circle] .ds-lab-mark{background:#f9dbe9}
-[data-lab-accent=story] .ds-lab-mark{background:#d9eeab}
 .ds-lab-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
 .ds-lab-actions .btn{max-width:100%;white-space:normal;text-align:center}
 .ds-lab-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-block:12px}
@@ -213,7 +254,7 @@
 .circle-lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;color:var(--ink,#191827);font:500 15px/1.45 var(--f-ui,system-ui,sans-serif);overflow-wrap:anywhere}
 .circle-lab *{box-sizing:border-box}
 .circle-lab .cl-plot,.circle-lab .cl-panel{min-width:0;border-radius:20px;padding:clamp(12px,2vw,20px)}
-.circle-lab .cl-plot{display:grid;align-content:center;background:radial-gradient(circle,#ffffff12 .9px,transparent 1px) center/18px 18px,#242038;color:#f6f1ff}
+.circle-lab .cl-plot{display:grid;align-content:center;background:radial-gradient(circle,#ffffff16 .9px,transparent 1px) center/18px 18px,radial-gradient(ellipse at 50% 35%,#3b2d53,#211d33 72%);color:#f6f1ff}
 .circle-lab .cl-values{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#ded9ed;font-size:13px;text-align:center}
 .circle-lab .cl-values strong{display:block;color:#cbb7ff;font-size:16px;font-variant-numeric:tabular-nums}
 .circle-lab .cl-values span{font-size:clamp(20px,3vw,26px)}
@@ -233,8 +274,11 @@
 .circle-lab button[aria-pressed=true]{background:var(--blue,#5b40e9);color:var(--on-blue,#fff);border-color:transparent}
 .circle-lab :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:2px}
 .circle-lab input[type=range]{display:block;width:100%;margin:0;padding:0;min-height:44px;accent-color:var(--blue,#5b40e9);cursor:pointer}
-.circle-lab .cl-toggle{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer}
-.circle-lab .cl-toggle input{accent-color:var(--blue,#5b40e9)}
+.circle-lab .cl-reveal{justify-self:center;color:#f6f1ff;background:#ffffff0d;border-color:#cbb7ff66;padding-inline:16px}
+.circle-lab .cl-reveal:hover,.circle-lab .cl-reveal:focus-visible{border-color:#cbb7ff;outline-color:#cbb7ff}
+.circle-lab .cl-reveal[aria-pressed=true]{color:#242038;background:#cbb7ff}
+.circle-lab .cl-reveal-mask{transform:scale(0);transform-origin:160px 160px;transform-box:view-box}
+.circle-lab [data-revealed=true] .cl-reveal-mask{transform:scale(1)}
 .circle-lab .cl-panel p{margin:0;color:var(--ink-2,#5d5b71);font-size:14px}
 .circle-lab .cl-check{border-top:1px solid var(--line,#ddd8eb);padding-top:16px}
 .circle-lab .cl-check legend{float:left;width:100%}
@@ -242,7 +286,10 @@
 .circle-lab [role=status]:empty{margin-top:-14px}
 .circle-lab [role=status]:not(:empty){border-radius:12px;background:var(--amber-soft,#fcf0dd);color:var(--amber,#8f5600);padding:12px}
 .circle-lab [role=status][data-correct=true]{background:var(--green-soft,#e7f4ec);color:var(--green,#146f4d)}
-@media(prefers-reduced-motion:no-preference){.circle-lab button{transition:background-color .15s,color .15s}}
+@media(prefers-reduced-motion:no-preference){
+ .circle-lab button{transition:background-color .15s,color .15s}
+ .circle-lab .cl-reveal-mask{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+}
 
 .ds-story {
   --story-night:#1e1932;
@@ -350,6 +397,9 @@
 .ds-story-steps button {flex:1 1 0;min-width:0;background:transparent;color:inherit;font-size:clamp(13px,1.65cqi,15px)}
 .ds-story-steps button[aria-pressed=true] {background:var(--story-night);color:var(--story-lime)}
 .ds-story button:focus-visible {outline:3px solid var(--blue,#5b40e9);outline-offset:3px}
+.ds-story-timeline {display:grid;gap:2px;color:var(--ink-2,#5d5b71);font-size:13px;font-weight:650}
+.ds-story-timeline input {width:100%;margin:0;min-height:44px;accent-color:var(--blue,#5b40e9);cursor:pointer}
+.ds-story-timeline input:focus-visible {outline:3px solid var(--blue,#5b40e9);outline-offset:3px;border-radius:8px}
 .ds-story-copy {display:grid}
 .ds-story-copy>div {grid-area:1/1;min-width:0}
 .ds-story-measure {visibility:hidden}
@@ -371,6 +421,9 @@
   .ds-story[data-stage="evidence"] .ds-story-pair {transition:transform .65s cubic-bezier(.45,0,.8,.55)}
   .ds-story-before,.ds-story-vector {transition:opacity .16s ease}
   .ds-story[data-stage="forces"] .ds-story-vector {transition-delay:.28s}
+  .ds-story[data-story-scrubbing] .ds-story-pair {transform:translateX(var(--story-travel));transition:none}
+  .ds-story[data-story-scrubbing] .ds-story-vector {opacity:var(--story-forces);transition:none}
+  .ds-story[data-story-scrubbing] .ds-story-before {opacity:var(--story-origin);transition:none}
   .ds-story button:active {transform:translateY(1px)}
 }
 
@@ -1240,13 +1293,42 @@ const DischoolParabola = (() => {
 const DischoolLabHub = (() => {
   const subjects = [
     {name:'Математика', id:'math', items:[
-      {id:'graph', mark:'y = f(x)', name:'Конструктор графиков', summary:'Парабола, прямая и гипербола. Меняй коэффициенты для практики задания №22 ОГЭ.', action:'Открыть конструктор'},
-      {id:'circle', mark:'∠ACB', name:'Вписанный угол', summary:'Двигай точку по окружности и наблюдай, какой угол остаётся постоянным.', action:'Открыть построение'}
+      {id:'graph', name:'Конструктор графиков', summary:'Парабола, прямая и гипербола. Меняй коэффициенты для практики задания №22 ОГЭ.', action:'Открыть конструктор'},
+      {id:'circle', name:'Вписанный угол', summary:'Двигай точку по окружности и наблюдай, какой угол остаётся постоянным.', action:'Открыть построение'}
     ]},
     {name:'Физика', id:'physics', items:[
-      {id:'story', mark:'F = ma', name:'Два бруска на нити', summary:'Разбери схему сил и проверь на стенде, как масса влияет на движение.', action:'Пройти разбор', extra:'Открыть стенд'}
+      {id:'story', name:'Два бруска на нити', summary:'Разбери схему сил и проверь на стенде, как масса влияет на движение.', action:'Пройти разбор', extra:'Открыть стенд'}
     ]}
   ];
+  const scenes = {
+    graph: `<path class="ds-lab-guide-line" d="M37 99H222m-92 10V14"/>
+      <path class="ds-lab-scene-line" d="M46 27Q130 158 214 27"/>
+      <g class="ds-lab-scene-overlay">
+        <path class="ds-lab-guide-line ds-lab-dash" d="M37 68H222"/>
+        <circle class="ds-lab-scene-point" cx="79" cy="68" r="4"/>
+        <circle class="ds-lab-scene-point" cx="181" cy="68" r="4"/>
+        <text x="192" y="61">y = m</text>
+      </g>`,
+    circle: `<circle class="ds-lab-guide-line" cx="130" cy="63" r="32"/>
+      <path class="ds-lab-scene-line" d="M102.3 47L130 95L157.7 47"/>
+      <path class="ds-lab-angle" d="M130 95l-7.5-13a15 15 0 0 1 15 0z"/>
+      <circle class="ds-lab-scene-point" cx="130" cy="95" r="4"/>
+      <text x="90" y="47">A</text><text x="164" y="47">B</text><text x="127" y="111">C</text>
+      <g class="ds-lab-scene-overlay">
+        <path class="ds-lab-guide-line ds-lab-dash" d="M102.3 47L130 63L157.7 47"/>
+        <path class="ds-lab-scene-line" d="M102.3 47A32 32 0 0 1 157.7 47"/>
+      </g>`,
+    story: `<path class="ds-lab-guide-line" d="M35 92H225"/>
+      <path class="ds-lab-guide-line" d="M94 75H145"/>
+      <rect class="ds-lab-block" x="48" y="61" width="46" height="31" rx="5"/>
+      <rect class="ds-lab-block ds-lab-block-pull" x="145" y="61" width="46" height="31" rx="5"/>
+      <text class="ds-lab-block-label" x="62" y="81">m₁</text>
+      <text class="ds-lab-block-label" x="159" y="81">m₂</text>
+      <g class="ds-lab-scene-overlay">
+        <path class="ds-lab-scene-line" d="M86 46h24m-5-4 5 4-5 4m60-4h-24m5-4-5 4 5 4m41-4h34m-5-4 5 4-5 4"/>
+        <text x="91" y="36">T</text><text x="150" y="36">T</text><text x="199" y="36">F</text>
+      </g>`
+  };
   const titles = {labs:'Лаборатория',graph:'Конструктор графиков',circle:'Вписанный угол',
     story:'Два бруска на нити',mechanics:'Два бруска на нити'};
 
@@ -1262,9 +1344,11 @@ const DischoolLabHub = (() => {
     return '<div class="ds-lab-hub">'+subjects.map(subject=>
       '<section class="ds-lab-subject" aria-labelledby="ds-lab-'+subject.id+'"><h2 id="ds-lab-'+subject.id+'">'+subject.name+'</h2><div class="ds-lab-grid">'+
       subject.items.map(item=>
-        '<article class="ds-flow-card ds-lab-card" data-lab-accent="'+item.id+'"><span class="ds-lab-mark" aria-hidden="true">'+item.mark+'</span><h3>'+item.name+'</h3><p>'+item.summary+'</p>'+
+        '<article class="ds-flow-card ds-lab-card" data-lab-accent="'+item.id+'">'+
+        '<div class="ds-lab-scene" aria-hidden="true"><svg viewBox="0 0 260 126" focusable="false">'+scenes[item.id]+'</svg></div>'+
+        '<div class="ds-lab-card-copy"><h3>'+item.name+'</h3><p>'+item.summary+'</p>'+
         '<div class="ds-lab-actions"><a class="btn primary" href="'+href(item.id)+'" data-lab-target="'+item.id+'">'+item.action+'</a>'+
-        (item.extra?'<a class="btn" href="'+href('mechanics')+'" data-lab-target="mechanics">'+item.extra+'</a>':'')+'</div></article>'
+        (item.extra?'<a class="btn" href="'+href('mechanics')+'" data-lab-target="mechanics">'+item.extra+'</a>':'')+'</div></div></article>'
       ).join('')+'</div></section>'
     ).join('')+'</div>';
   }
@@ -1309,7 +1393,7 @@ const DischoolMechanics = (() => {
     };
   }
 
-  function mount(root) {
+  function mount(root, {showForces = false} = {}) {
     root.classList.add('mechanics');
     const control = (key, title, unit) => {
       const [min,max] = limits[key];
@@ -1502,10 +1586,13 @@ const DischoolMechanics = (() => {
 
     root.querySelectorAll('[data-range]').forEach(field => field.addEventListener('input', () => change(field.dataset.range,field)));
     root.querySelectorAll('[data-value]').forEach(field => field.addEventListener('change', () => change(field.dataset.value,field)));
-    forces.addEventListener('change', () => {
+    function syncForces() {
       root.classList.toggle('mech-forces',forces.checked);
       forceNote.hidden = !forces.checked;
-    });
+    }
+    forces.checked = showForces === true;
+    syncForces();
+    forces.addEventListener('change',syncForces);
     run.addEventListener('click', () => {
       const now = performance.now();
       if (clock.running) {
@@ -1545,6 +1632,7 @@ const DischoolCircle = (() => {
   const rad = Math.PI / 180;
   const radius = 122;
   const O = {x: 160, y: 160};
+  let instance = 0;
   const clamp = (x, bound) => Math.max(-bound, Math.min(bound, x));
   const point = (angle, distance = radius, origin = O) => ({
     x: origin.x + distance * Math.cos(angle * rad),
@@ -1571,17 +1659,21 @@ const DischoolCircle = (() => {
   }
 
   function mount(root) {
+    const maskId = 'circle-construction-mask-' + (++instance);
     root.innerHTML = `
       <section class="circle-lab" aria-label="Вписанный угол">
-        <div class="cl-plot">
+        <div class="cl-plot" data-revealed="false">
           <div class="cl-values">
             <div>Центральный<strong>∠AOB <span data-central></span></strong></div>
             <div>Вписанный<strong>∠ACB <span data-inscribed></span></strong></div>
           </div>
           <svg viewBox="0 0 320 320" role="img" aria-label="Окружность с центром O">
+            <defs>
+              <clipPath id="${maskId}"><circle class="cl-reveal-mask" cx="160" cy="160" r="128"/></clipPath>
+            </defs>
             <circle cx="160" cy="160" r="122" stroke="#958daa" stroke-width="1.5" fill="none"/>
             <g stroke-linejoin="round" stroke-linecap="round" fill="none">
-              <g data-construction>
+              <g data-construction clip-path="url(#${maskId})">
                 <path data-radii stroke="#cbb7ff" stroke-width="2" stroke-dasharray="5 5"/>
                 <path data-central-sector stroke="#cbb7ff" fill="#cbb7ff" fill-opacity=".29" stroke-width="2"/>
               </g>
@@ -1600,6 +1692,7 @@ const DischoolCircle = (() => {
               <circle class="cl-grip" r="32" fill="transparent"/>
             </g>
           </svg>
+          <button type="button" class="cl-reveal" data-show aria-pressed="false">Центральный угол на схеме</button>
         </div>
         <div class="cl-panel">
           <fieldset>
@@ -1613,7 +1706,6 @@ const DischoolCircle = (() => {
             <button type="button" data-other-arc>Перенести C на другую дугу</button>
             <button type="button" data-reset>Сбросить</button>
           </div>
-          <label class="cl-toggle"><input data-show type="checkbox" checked> Показать построение</label>
           <p>Передвигай C за зелёную точку или ползунком. Вписанный угол ACB равен половине градусной меры выделенной дуги AB, которая не содержит C.</p>
           <fieldset class="cl-check">
             <legend>Что происходит с ∠ACB, пока C движется по одной дуге?</legend>
@@ -1627,6 +1719,7 @@ const DischoolCircle = (() => {
       </section>`;
     const find = selector => root.querySelector(selector);
     const svg = find('svg');
+    const plot = find('.cl-plot');
     const slider = find('[data-position]');
     const construction = find('[data-show]');
     const grip = find('.cl-grip');
@@ -1660,10 +1753,11 @@ const DischoolCircle = (() => {
     }
 
     slider.addEventListener('input', draw);
-    function showConstruction() {
-      find('[data-construction]').setAttribute('visibility',construction.checked ? 'visible' : 'hidden');
+    function showConstruction(visible) {
+      plot.dataset.revealed = visible;
+      construction.setAttribute('aria-pressed', visible);
     }
-    construction.addEventListener('change',showConstruction);
+    construction.addEventListener('click', () => showConstruction(plot.dataset.revealed !== 'true'));
     find('[data-other-arc]').addEventListener('click', () => {
       onMinor = !onMinor;
       draw();
@@ -1672,10 +1766,9 @@ const DischoolCircle = (() => {
       arc = 120;
       onMinor = false;
       slider.value = '-30';
-      construction.checked = true;
+      showConstruction(false);
       choices.forEach(button => button.removeAttribute('aria-pressed'));
       feedback.textContent = '';
-      showConstruction();
       draw();
     });
     sizes.forEach(b => b.addEventListener('click', () => {
@@ -1744,7 +1837,9 @@ window.DischoolStudioStory = (() => {
     }
   ];
 
-  function mount(root, {openLab}) {
+  const stops = [0, 50, 100];
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function mount(root, {openLab, stage = 0, progress, onStage = () => {}}) {
     root.classList.add('ds-story');
     root.innerHTML = `
       <div class="ds-story-frame" role="img">
@@ -1766,6 +1861,9 @@ window.DischoolStudioStory = (() => {
         <div class="ds-story-steps" role="group" aria-label="Этапы опыта">
           ${steps.map((step,i)=>`<button type="button" data-story-step="${i}">${step.label}</button>`).join('')}
         </div>
+        <label class="ds-story-timeline">Ход опыта
+          <input type="range" min="0" max="100" step="1" value="0">
+        </label>
         <div class="ds-story-copy">
           <div class="ds-story-current" aria-live="polite" aria-atomic="true"><h2></h2><p></p></div>
           ${steps.map(step=>`<div class="ds-story-measure" aria-hidden="true"><h2>${step.title}</h2><p>${step.text}</p></div>`).join('')}
@@ -1778,7 +1876,11 @@ window.DischoolStudioStory = (() => {
     const copy = root.querySelector('.ds-story-current');
     const title = copy.querySelector('h2');
     const description = copy.querySelector('p');
+    const timeline = root.querySelector('.ds-story-timeline input');
+    let active;
     function show(i) {
+      if(active === i)return;
+      active = i;
       const step = steps[i];
       root.dataset.stage = step.key;
       buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
@@ -1787,9 +1889,34 @@ window.DischoolStudioStory = (() => {
       title.textContent = step.title;
       description.textContent = step.text;
     }
-    buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
-    root.querySelector('[data-story-open]').addEventListener('click',openLab);
-    show(0);
+    function setProgress(value, scrubbing) {
+      timeline.value = value;
+      const i = value < 25 ? 0 : value < 65 ? 1 : 2;
+      if(scrubbing){
+        const displacement = clamp((value - 65) / 35);
+        const forces = clamp(Math.min((value - 15) / 25, (65 - value) / 15));
+        root.style.setProperty('--story-travel', 34 * displacement ** 2 + '%');
+        root.style.setProperty('--story-forces', forces);
+        root.style.setProperty('--story-origin', clamp(displacement * 5));
+      }
+      root.toggleAttribute('data-story-scrubbing', scrubbing);
+      timeline.setAttribute('aria-valuetext', steps[i].label + ', ' + value + '%');
+      show(i);
+    }
+    const saveProgress = () => onStage(active, +timeline.value);
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      setProgress(stops[i], false);
+      saveProgress();
+    }));
+    timeline.addEventListener('input', () => setProgress(+timeline.value, true));
+    timeline.addEventListener('change', saveProgress);
+    root.querySelector('[data-story-open]').addEventListener('click',()=>{
+      saveProgress();
+      openLab({showForces:steps[active].key === 'forces'});
+    });
+    const saved = Number.isInteger(progress) && progress >= 0 && progress <= 100
+      ? progress : stops[stage] ?? 0;
+    setProgress(saved, !stops.includes(saved));
   }
   return {mount};
 })();
@@ -1942,11 +2069,11 @@ function focusPage(target) {
   focus.focus({preventScroll:true});
   focus.scrollIntoView({block:'nearest'});
 }
-function navigate(name, target='h2') {
+function navigate(name, target='h2', state=null) {
   if(!pages.has(name))return;
   if(page!==name){
     page=name;
-    history.pushState(null,'',labPages.has(name) ? DischoolLabHub.href(name) : '#'+name);
+    history.pushState(state,'',labPages.has(name) ? DischoolLabHub.href(name) : '#'+name);
   }
   render();
   focusPage(target);
@@ -1955,9 +2082,11 @@ window.addEventListener('popstate',()=>{
   const next=readPage();
   if(page!==next){
     const restoreFocus = pane.contains(document.activeElement);
+    const returningToStory=page==='mechanics'&&next==='story';
     page=next;
     render();
-    if(restoreFocus)focusPage('h2');
+    if(returningToStory)focusPage('[data-story-open]');
+    else if(restoreFocus)focusPage('h2');
   }
 });
 studioAction.addEventListener('click',()=>{
@@ -2027,10 +2156,18 @@ function render(direction=0){
     DischoolParabola.mount(pane.querySelector('#lab'));
   }else if(page==='story'){
     pane.innerHTML=back+'<section id="story"></section>';
-    DischoolStudioStory.mount(pane.querySelector('#story'),{openLab:()=>navigate('mechanics','h2')});
+    DischoolStudioStory.mount(pane.querySelector('#story'),{
+      stage:history.state?.storyStage,
+      progress:history.state?.storyProgress,
+      onStage:(stage,progress)=>history.replaceState({...history.state,storyStage:stage,storyProgress:progress},''),
+      openLab:options=>navigate('mechanics','h2',{fromStory:true,...options})
+    });
   }else if(page==='mechanics'){
-    pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="mech-title"><h2 id="mech-title">Два бруска на нити</h2><div id="lab"></div></section>';
-    disposePane=DischoolMechanics.mount(pane.querySelector('#lab'));
+    const storyBack=history.state?.fromStory
+      ? '<a class="btn" href="#labs/story" data-story-back>К этапам опыта</a>'
+      : '';
+    pane.innerHTML=back.replace('</div>',storyBack+'</div>')+'<section class="ds-lab-exercise" aria-labelledby="mech-title"><h2 id="mech-title">Два бруска на нити</h2><div id="lab"></div></section>';
+    disposePane=DischoolMechanics.mount(pane.querySelector('#lab'),{showForces:history.state?.showForces});
   }else if(page==='circle'){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="circle-title"><h2 id="circle-title">Вписанный угол</h2><div id="lab"></div></section>';
     DischoolCircle.mount(pane.querySelector('#lab'));
@@ -2049,6 +2186,11 @@ document.querySelector('nav').addEventListener('click',event=>{
   if(page!==tab.dataset.page)navigate(tab.dataset.page);
 });
 pane.addEventListener('click',event=>{
+  if(event.target.closest('[data-story-back]')&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+    event.preventDefault();
+    history.back();
+    return;
+  }
   const link=event.target.closest('a[data-lab-target]');
   if(link){
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
