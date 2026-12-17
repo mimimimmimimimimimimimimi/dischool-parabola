@@ -458,9 +458,9 @@
 .hydro-apparatus{position:relative;width:min(220px,100%);height:222px;margin:12px auto}
 .hydro-vessel,.hydro-water{position:absolute;inset:auto 11% 0;height:112px;border-radius:0 0 16px 16px}
 .hydro-vessel{border:2px solid #d5c6ff;border-top:0;background:repeating-linear-gradient(#d5c6ff80 0 1px,transparent 1px 14px) right/20% 92% no-repeat}
-.hydro-water{height:calc(80px + var(--immersion)*18px);background:linear-gradient(#8adcf080,#5b76d42e);border-top:2px solid #b1e4ff}
-.hydro-cylinder{position:absolute;top:calc(102px + var(--immersion)*22px);left:calc(50% - 18px);width:36px;height:40px;border-radius:6px;background:linear-gradient(90deg,#ac98e6,#eee5ff 48%,#ac98e6)}
-.hydro-anchor{position:absolute;top:8px;left:50%;height:calc(95px + var(--immersion)*22px);border-left:2px solid #f6eeff}
+.hydro-water{height:calc(80px + var(--displacement,0px));background:linear-gradient(#8adcf080,#5b76d42e);border-top:2px solid #b1e4ff}
+.hydro-cylinder{position:absolute;top:calc(102px + var(--immersion)*40px - var(--displacement,0px));left:calc(50% - 18px);width:36px;height:40px;border-radius:6px;background:linear-gradient(90deg,#ac98e6,#eee5ff 48%,#ac98e6)}
+.hydro-anchor{position:absolute;top:8px;left:50%;height:calc(95px + var(--immersion)*40px - var(--displacement,0px));border-left:2px solid #f6eeff}
 .hydro-depth{display:grid;grid-template-columns:1fr auto;gap:4px}
 .hydro-depth [data-hydro-depth]{color:#c8f76b;font-variant-numeric:tabular-nums}
 .hydro-depth input{grid-column:1/-1;width:100%;margin:0;min-height:44px;accent-color:#c8f76b;touch-action:pan-y}
@@ -472,6 +472,18 @@
 .physics-answer label:not([hidden]){display:grid;gap:4px;width:100%}
 .physics-answer :is(input,select){min-width:0;max-width:100%}
 .physics-work [role=status]{min-height:1.5em;color:var(--ink-2,#5d5b71)}
+
+.hydro-variant{display:grid;gap:4px;margin-bottom:8px}
+.hydro-solution .hydro-water{background:linear-gradient(#a58df080,#6051a34d);border-top-color:#dac3ff}
+.hydro-steel .hydro-cylinder{background:linear-gradient(90deg,#5d627e,#c9d0e5 48%,#5d627e)}
+@media (max-width:440px){.hydro-lab .physics-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.hydro-lab .physics-instruments[data-count="1"]{grid-template-columns:1fr}
+.hydro-lab .physics-instruments[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (prefers-reduced-motion:no-preference){
+ .hydro-water,.hydro-anchor{transition:height .14s ease-out}
+ .hydro-cylinder{transition:top .14s ease-out}
+}
 
 .electric-scene{display:grid;gap:12px}
 .electric-scene p{margin:0;min-height:1.5em}
@@ -496,6 +508,18 @@
 .electric-elapsed{align-self:center}
 .electric-circuit .electric-contact{fill:#d9ccff}
 
+.electric-circuit .lamp-halo{fill:#fff0a0;stroke:none;opacity:calc(var(--lamp-light,0)*.35)}
+.electric-circuit .lamp-filament{stroke:#fff1b1;opacity:calc(.55 + var(--lamp-light,0)*.45)}
+@media (prefers-reduced-motion:no-preference){.electric-circuit .lamp-halo{transition:opacity 160ms ease}}
+
+.connections-instrument{grid-template-columns:1fr}
+.connections-lab .connections-points button{flex:1 1 120px}
+.connections-lab .connections-probes{fill:none;stroke:#c8f76b;stroke-width:2}
+.connections-lab [data-meter-symbol] circle{stroke:#c8f76b}
+.connections-lab form select{width:100%;text-overflow:ellipsis}
+.connections-lab td{white-space:nowrap}
+@media (max-width:420px){.connections-lab .physics-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.connections-lab .physics-modes button{padding-inline:6px;font-size:.84em}}
+
 .optics-scene{display:grid;gap:8px}
 .optics-scene p{margin:0;min-height:3em}
 .optics-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:.86em}
@@ -515,6 +539,34 @@
 .optics-position{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}
 .optics-position strong{color:#c8f76b;font-variant-numeric:tabular-nums}
 .optics-position input{grid-column:1/-1;width:100%;min-height:44px;margin:0;accent-color:#c8f76b;touch-action:pan-y}
+
+.optics-assembly{display:grid;gap:4px}
+.optics-assembly select{width:100%}
+.optics-bench [data-stacked-lens]{fill:#f6adda44;stroke:#f6adda}
+.optics-lab[data-optics-mode=stacked] .physics-table{max-height:none}
+@media (max-width:420px){.optics-lab .physics-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.optics-lab .physics-modes button{padding-inline:6px;font-size:.84em}.optics-lab .physics-modes [data-mode=stacked]{grid-column:1/-1}}
+
+.refraction-scene{display:grid;gap:8px}
+.refraction-key{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:.86em}
+.refraction-key span::before{content:'';display:inline-block;width:10px;height:3px;margin:0 6px 3px 0;background:#c8f76b}
+.refraction-key span+span::before{background:#ffbfed}
+.refraction-dial{display:block;width:min(100%,390px);margin-inline:auto}
+.refraction-ring,.refraction-normal,.refraction-rule path{fill:none;stroke:#e0d4f7;stroke-width:1}
+.refraction-ring{opacity:.55}
+.refraction-rule .refraction-minor{opacity:.45;stroke-width:.7}
+.refraction-normal{stroke-dasharray:3 4}
+.refraction-rule text,.refraction-word{fill:#fff;text-anchor:middle;dominant-baseline:central;font:11px system-ui}
+.refraction-rule text{font-variant-numeric:tabular-nums}
+.refraction-glass{fill:#72bcfa33;stroke:#a8d7fa;stroke-width:1.5}
+.refraction-in,.refraction-out{fill:none;stroke:#c8f76b;stroke-width:2.5;stroke-linecap:round}
+.refraction-out{stroke:#ffbfed}
+.refraction-origin{fill:#fff}
+[data-refraction-arc-in],[data-refraction-arc-out]{stroke-width:1.5}
+.refraction-angle{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+.refraction-angle strong,.refraction-reading strong{color:#c8f76b;font-variant-numeric:tabular-nums}
+.refraction-angle input{grid-column:1/-1;width:100%;margin:0;min-height:44px;accent-color:#c8f76b;touch-action:pan-y}
+.refraction-reading summary{cursor:pointer;min-height:44px;align-content:center}
+.refraction-reading p{margin:0 0 8px}
 
 .forces-scene{display:grid;gap:10px}
 .forces-instruments{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -541,6 +593,9 @@
 @media (max-width:440px){.forces-lab .physics-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .forces-apparatus [data-track].is-rough{stroke:#f6adda;stroke-width:3;stroke-dasharray:3 2}
 
+.forces-spring-experiment .physics-table td{white-space:nowrap}
+.forces-spring-experiment .physics-table{max-height:none}
+
 .machines-scene{display:grid;gap:8px}
 .machines-instruments{grid-template-columns:repeat(2,minmax(0,1fr))}
 .machines-apparatus{display:block;width:min(100%,390px);margin-inline:auto}
@@ -563,6 +618,8 @@
 .machine-mark{fill:#eee1ff;font:11px system-ui}
 .machine-pointer{fill:none;stroke:#f6adda;stroke-width:2}
 
+.machine-applied{stroke:#c8f76b;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 .oscillation-scene{display:grid;gap:8px}
 .oscillation-instruments{grid-template-columns:repeat(2,minmax(0,1fr))}
 .oscillation-apparatus{display:block;width:min(100%,360px);margin-inline:auto}
@@ -576,6 +633,20 @@
 .oscillation-controls label{display:grid;gap:4px;min-width:0}
 .oscillation-scene p{margin:0;min-height:3em}
 
+.lab-planning fieldset{margin:0;padding:0;border:0;min-width:0}
+.lab-planning legend{margin-bottom:10px;font-weight:700}
+.planning-equipment fieldset{display:grid;gap:8px}
+.planning-equipment label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border:1px solid #d5c6ff55;border-radius:10px;cursor:pointer}
+.planning-equipment input{width:20px;height:20px;accent-color:#c8f76b}
+.planning-options{display:grid;gap:7px;margin:10px 0}
+.planning-options button{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:8px;text-align:start;font-weight:500}
+.planning-options [data-step-number]{display:grid;place-items:center;min-height:24px;border:1px solid currentColor;border-radius:50%;font-variant-numeric:tabular-nums}
+.planning-options [aria-pressed=false] [data-step-number]{opacity:.24}
+.planning-count{color:var(--ink-2,#5d5b71);font-size:.9em}
+.lab-planning details{border-top:1px solid var(--line,#ded8ea);padding-top:8px}
+.lab-planning summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650}
+.lab-planning ol{padding-inline-start:24px}
+
 .ds-lab-catalog-entry{margin:0 0 14px}
 .ds-fipi-labs{display:grid;gap:14px}
 .ds-fipi-labs p,.ds-fipi-labs h2,.ds-fipi-labs h3{margin:0}
@@ -587,6 +658,27 @@
 .hydro-lab [data-hydro-relation]:not([hidden]){display:grid;gap:6px;box-sizing:border-box;min-width:0;width:100%;margin:0;padding:10px;border:1px solid var(--line,#ded8ea);border-radius:11px}
 .hydro-lab [data-hydro-relation] input{width:100%}
 .hydro-lab [data-hydro-error]{color:var(--ink-2,#5d5b71)}
+
+.ds-fipi-labs [hidden]{display:none!important}
+.ds-fipi-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:end;gap:8px;padding:12px}
+.ds-fipi-tools label{display:grid;gap:4px;min-width:0}
+.ds-fipi-tools :is(input,select){min-height:44px;width:100%;border:1px solid var(--line,#ded8ea);border-radius:11px;padding:8px;color:var(--ink,#191827);background:var(--sheet,#fff);font:inherit;box-sizing:border-box}
+.ds-fipi-tools :focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
+.ds-fipi-tools button:disabled{opacity:.6}
+.ds-fipi-labs .ds-lab-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+
+.ds-fipi-results{display:grid;gap:14px}
+.ds-fipi-results:empty{display:none}
+.ds-fipi-pages{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;max-width:380px}
+.ds-fipi-pages button{min-height:44px}
+.ds-fipi-pages button:disabled{opacity:.55;cursor:default}
+.ds-fipi-pages [data-fipi-page]{font-variant-numeric:tabular-nums;color:var(--ink-2,#5d5b71)}
+.ds-fipi-labs [data-fipi-count]:focus-visible{outline:2px solid var(--blue,#5b40e9);outline-offset:3px}
+@media (max-width:420px){
+ .ds-fipi-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ds-fipi-tools label:first-child,.ds-fipi-tools .ds-lab-actions{grid-column:1/-1}
+}
+@media (max-width:420px){.ds-fipi-tools select{font-size:.92em}.ds-fipi-pages{max-width:none}}
 
 :root{--ink:#191827;--ink-2:#5d5b71;--line:#ded8ea;--sheet:#fff;--blue:#5b40e9;--blue-soft:#eee9ff;--amber:#754700;--amber-soft:#fcf0dd;--green:#146f4d;--green-soft:#e7f4ec;background:#f7f6f2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 body{margin:0}main{max-width:970px;margin:auto;padding:20px clamp(13px,4.2vw,40px) 48px}
@@ -1534,9 +1626,11 @@ const DischoolLabHub = (() => {
     ]},
     {name:'Физика', id:'physics', items:[
       {id:'story', name:'Два бруска на нити', summary:'Разбери схему сил и проверь на стенде, как масса влияет на движение.', action:'Пройти разбор', extra:'Открыть стенд'},
-      {id:'hydro', name:'Плотность и сила Архимеда', summary:'Сними показания весов, мензурки и динамометра. Выполни три лабораторные в формате №17 ОГЭ.', action:'Открыть лабораторные'},
+      {id:'hydro', name:'Плотность и сила Архимеда', summary:'Сними показания весов, мензурки и динамометра. Проверь, как погружение, жидкость и масса тела влияют на показания.', action:'Открыть лабораторные'},
       {id:'electric', name:'Электрическая цепь', summary:'Подключи приборы, измерь сопротивление и проверь закон Ома. Найди мощность и работу тока.', action:'Открыть стенд по электричеству'},
-      {id:'optics', name:'Собирающая линза', summary:'Перемещай предмет и экран, получай резкое изображение и измеряй фокусное расстояние.', action:'Открыть оптический стенд'},
+      {id:'connections', name:'Соединения проводников', summary:'Сравни напряжения в последовательной цепи и токи в параллельных ветвях.', action:'Открыть стенд соединений'},
+      {id:'optics', name:'Собирающая линза', summary:'Найди резкое изображение и сравни фокус одной линзы и двух сложенных.', action:'Открыть оптический стенд'},
+      {id:'refraction', name:'Преломление света', summary:'Сними показания с транспортира и вычисли показатель преломления стекла.', action:'Открыть опыт с лучом'},
       {id:'forces', name:'Пружина и трение', summary:'Сними показания с линейки и динамометра, найди жёсткость пружины и исследуй силу трения.', action:'Открыть стенд сил'},
       {id:'machines', name:'Рычаг и блоки', summary:'Уравновесь рычаг и сравни силу и путь нити в двух опытах с блоками.', action:'Открыть стенд механизмов'},
       {id:'oscillation', name:'Колебания маятников', summary:'Сравни показания секундомера для нитяного и пружинного маятников.', action:'Открыть стенд колебаний'}
@@ -1569,10 +1663,18 @@ const DischoolLabHub = (() => {
       <circle class="ds-lab-block" cx="130" cy="67" r="12"/><text class="ds-lab-block-label" x="126" y="71">V</text>
       <rect class="ds-lab-block" x="113" y="88" width="34" height="14" rx="4"/>
       <path class="ds-lab-scene-overlay ds-lab-scene-line" d="M74 36h26m-5-4 5 4-5 4m68 55h24m-5-4 5 4-5 4"/>`,
+    connections: `<path class="ds-lab-guide-line" d="M62 36H198V99H62ZM62 67H198"/>
+      <rect class="ds-lab-block" x="108" y="58" width="44" height="18" rx="4"/>
+      <rect class="ds-lab-block" x="108" y="90" width="44" height="18" rx="4"/>
+      <path class="ds-lab-scene-overlay ds-lab-scene-line" d="M66 67h31m-5-4 5 4-5 4m-26 28h31m-5-4 5 4-5 4"/>`,
     optics: `<path class="ds-lab-guide-line ds-lab-dash" d="M38 66H222"/>
       <path class="ds-lab-angle" d="M130 24Q153 66 130 108Q107 66 130 24Z"/>
       <path class="ds-lab-scene-line" d="M58 67V37l-5 5m5-5 5 5M201 36V101"/>
       <path class="ds-lab-scene-overlay ds-lab-scene-line" d="M58 37H130L201 96M58 37L201 96"/>`,
+    refraction: `<path class="ds-lab-angle" d="M87 64a43 43 0 0 0 86 0z"/>
+      <path class="ds-lab-guide-line ds-lab-dash" d="M130 21v87"/>
+      <path class="ds-lab-scene-line" d="M86 25l44 39 22 35"/>
+      <path class="ds-lab-scene-overlay ds-lab-guide-line" d="M108 45a27 27 0 0 1 22-8m0 53a26 26 0 0 0 14-4"/>`,
     forces: `<path class="ds-lab-guide-line" d="M85 22H175M175 25V101m0-14h8m-8-16h8m-8-16h8m-8-16h8"/>
       <path class="ds-lab-scene-line" d="M130 22v8l-10 5 20 5-20 5 20 5-20 5 20 5-20 5 20 5-10 5v9"/>
       <rect class="ds-lab-block" x="114" y="84" width="32" height="22" rx="4"/>
@@ -1596,7 +1698,7 @@ const DischoolLabHub = (() => {
       </g>`
   };
   const titles = {labs:'Лаборатория',graph:'Конструктор графиков',circle:'Вписанный угол',
-    story:'Два бруска на нити',mechanics:'Два бруска на нити',hydro:'Плотность и сила Архимеда',electric:'Электрическая цепь',optics:'Собирающая линза',forces:'Пружина и трение',machines:'Рычаг и блоки',oscillation:'Колебания маятников',fipi:'Задания ФИПИ · физика'};
+    story:'Два бруска на нити',mechanics:'Два бруска на нити',hydro:'Плотность и сила Архимеда',electric:'Электрическая цепь',connections:'Соединения проводников',optics:'Собирающая линза',refraction:'Преломление света',forces:'Пружина и трение',machines:'Рычаг и блоки',oscillation:'Колебания маятников',fipi:'Задания ФИПИ · физика'};
 
   function route(hash) {
     const name=hash.replace(/^#/,'');
@@ -2195,24 +2297,53 @@ const DischoolHydroLab=(()=>{
   const modes={
     density:{name:'Плотность тела',task:'Сними показание весов. Запиши объём воды без погружения и после полного погружения цилиндра. Найди среднюю плотность цилиндра.',label:'Плотность, г/см³',answer:bodyMass/bodyVolume},
     force:{name:'Сила Архимеда',task:'Измерь силу натяжения нити в воздухе и при полном погружении цилиндра. Найди выталкивающую силу.',label:'Сила Архимеда, Н',answer:waterDensity*gravity*bodyVolume/1e6},
-    relation:{name:'Сила и объём',task:'Запиши не менее трёх измерений при разной глубине. Для каждого найди выталкивающую силу как разность показания в воздухе и показания в воде. Как она связана с погружённым объёмом?'}
+    relation:{name:'Сила и объём',task:'Запиши не менее трёх измерений при разной глубине. Для каждого найди выталкивающую силу как разность показания в воздухе и показания в воде. Как она связана с погружённым объёмом?'},
+    liquid:{name:'Сила и жидкость',task:'Используй один цилиндр. Запиши показания в воздухе и при полном погружении сначала в воду (1000 кг/м³), затем в солевой раствор (1200 кг/м³). Вычисли выталкивающую силу в каждом случае и сравни результаты.'},
+    mass:{name:'Сила и масса',task:'Стальной и алюминиевый цилиндры имеют одинаковый объём. Сними показания для каждого цилиндра в воздухе и при полном погружении в воду. Вычисли и сравни выталкивающие силы.'}
   };
   const display=(value,digits=0)=>value.toLocaleString('ru-RU',{minimumFractionDigits:digits,maximumFractionDigits:digits});
-  const fipiCylinders={
-    BDD67B:{mass:66,volume:56,number:3},'049B09':{mass:66,volume:56,number:3},
-    '8C7C46':{mass:195,volume:25,number:1},'513676':{mass:95,volume:34,number:4}
+  const cylinders={
+    1:{mass:195,volume:25,number:1},2:{mass:70,volume:25,number:2},
+    3:{mass:66,volume:56,number:3},4:{mass:95,volume:34,number:4}
   };
-  function measure(percent,{mass=bodyMass,volume:capacity=bodyVolume}={}){
+  const fipiCylinders={BDD67B:3,'049B09':3,'8C7C46':1,'513676':4,
+    DCC884:2,E68958:4,'48A91B':2,F7B656:3};
+  const comparisons={
+    liquid:[
+      {label:'Вода',density:1000},
+      {label:'Солевой раствор',density:1200}
+    ],
+    mass:[
+      {label:'Сталь',...cylinders[1]},
+      {label:'Алюминий',...cylinders[2]}
+    ]
+  };
+  function measure(percent,{mass=bodyMass,volume:capacity=bodyVolume,density=waterDensity}={}){
     if(!Number.isFinite(percent)||percent<0||percent>100)throw new RangeError('Погружение должно быть от 0 до 100%.');
     const volume=capacity*percent/100;
-    const buoyancy=waterDensity*gravity*volume/1e6;
-    return {percent,volume,total:startVolume+volume,weight:mass/1000*gravity-buoyancy,buoyancy};
+    const buoyancy=density*gravity*volume/1e6;
+    return {percent,volume,total:startVolume+volume,weight:mass/1000*gravity-buoyancy,buoyancy,mass};
   }
+  const readNumber=raw=>raw?.trim()?Number(raw.trim().replace(',','.')):NaN;
+  function verifyComparison(mode,readings,answers) {
+    for(let i=0;i<comparisons[mode].length;i++){
+      const air=readings.get(i+'/0'), immersed=readings.get(i+'/100');
+      if(!air||!immersed)return 'Запиши показания в воздухе и при полном погружении для обоих вариантов.';
+    }
+    const matches=comparisons[mode].every((_,i)=>Math.abs(readNumber(answers.values[i])-
+      (readings.get(i+'/0').weight-readings.get(i+'/100').weight))<.005);
+    if(!matches)return 'Для каждого варианта вычти показание в жидкости из показания в воздухе.';
+    const liquid=mode==='liquid';
+    if(answers.conclusion!==(liquid?'second':'same'))return 'Сравни две вычисленные выталкивающие силы.';
+    return liquid?'Верно. При одинаковом объёме вытесненной жидкости в более плотном растворе сила больше.':
+      'Верно. При одинаковом погружённом объёме в воде выталкивающие силы одинаковы.';
+  }
+
   function mount(root,{fipi}={}){
-    const modeId=fipi?.mode, cylinder=fipiCylinders[fipi?.id];
-    const measured=percent=>{
-      const row=measure(percent,cylinder);
-      if(modeId==='force')row.weight=Math.round(row.weight/0.02)*0.02;
+    const modeId=fipi?.mode, cylinder=cylinders[fipiCylinders[fipi?.id]];
+    const measured=(percent,profile)=>{
+      const row=measure(percent,profile||cylinder);
+      if(modeId==='force')row.weight=Math.round(row.weight/0.02+1e-10)*0.02;
       return row;
     };
     const relation=fipi&&modeId==='relation', density=fipi&&modeId==='density', force=fipi&&modeId==='force';
@@ -2230,8 +2361,8 @@ const DischoolHydroLab=(()=>{
       </section>
       <div class="physics-layout">
         <section class="physics-scene" aria-label="Виртуальные приборы">
-          <div class="physics-instruments">
-            <div ${force?'hidden':''}><small>Весы</small><strong>${fipi?display(cylinder.mass,1):bodyMass} г</strong></div>
+          <div class="physics-instruments" data-count="${force?1:density?2:3}">
+            <div ${force?'hidden':''}><small>Весы</small><strong data-hydro-mass></strong></div>
             <div ${density?'hidden':''}><small>Динамометр</small><strong data-hydro-force></strong></div>
             <div ${force?'hidden':''}><small>Мензурка</small><strong data-hydro-volume></strong></div>
           </div>
@@ -2239,6 +2370,8 @@ const DischoolHydroLab=(()=>{
             <div class="hydro-anchor"></div><div class="hydro-water"></div><div class="hydro-cylinder"></div>
             <div class="hydro-vessel"></div>
           </div>
+          <label class="hydro-variant" hidden><span data-hydro-variant-label></span><select data-hydro-variant></select></label>
+          ${density?'<div class="physics-actions"><button type="button" data-hydro-weigh>Взвесить цилиндр</button></div>':''}
           <label class="hydro-depth">Погружено <span data-hydro-depth aria-hidden="true"></span>
             <input type="range" min="0" max="100" step="5" value="0" aria-label="Погружение цилиндра">
           </label>
@@ -2249,9 +2382,9 @@ const DischoolHydroLab=(()=>{
             <button type="button" data-hydro-clear>Начать заново</button>
           </div>
           <div class="physics-table">
-            <table><caption>Журнал измерений</caption><thead><tr>
+            <table><caption>Журнал измерений</caption><thead><tr data-hydro-standard-head>
               <th scope="col">Погружено</th>${force?'':'<th scope="col">'+(relation?'В воде, см³':'Объём, мл')+'</th>'}${density?'':'<th scope="col">'+(fipi?'Динамометр, Н':'Сила, Н')+'</th>'}
-            </tr></thead><tbody></tbody></table>
+            </tr><tr data-hydro-comparison-head hidden><th scope="col">Вариант</th><th scope="col">В воздухе, Н</th><th scope="col">В жидкости, Н</th></tr></thead><tbody></tbody></table>
           </div>
           <form class="physics-answer">
             <label data-hydro-result><span></span><input type="text" inputmode="decimal" autocomplete="off"></label>
@@ -2260,6 +2393,15 @@ const DischoolHydroLab=(()=>{
               <select><option value="">Выбери вывод</option><option value="up">Растёт пропорционально объёму</option>
               <option value="same">Остаётся неизменной</option><option value="down">Уменьшается при погружении</option></select>
             </label>
+            <fieldset data-hydro-comparison data-hydro-relation hidden>
+              <legend>Выталкивающая сила</legend>
+              <label><span data-comparison-first></span><input type="text" inputmode="decimal" data-comparison-answer></label>
+              <label><span data-comparison-second></span><input type="text" inputmode="decimal" data-comparison-answer></label>
+              <label>Где сила больше?<select data-comparison-conclusion>
+                <option value="">Выбери вывод</option><option value="first" data-first-option></option>
+                <option value="second" data-second-option></option><option value="same">Сила одинакова</option>
+              </select></label>
+            </fieldset>
             <button type="submit">Проверить вывод</button>
           </form>
           <p role="status" data-hydro-feedback></p>
@@ -2271,27 +2413,56 @@ const DischoolHydroLab=(()=>{
     const list=find('tbody'), feedback=find('[data-hydro-feedback]');
     const result=find('[data-hydro-result]'), conclusion=find('[data-hydro-conclusion]');
     const input=result.querySelector('input'), select=conclusion.querySelector('select');
-    let active=modeId||'density';
+    const variant=find('[data-hydro-variant]'), compare=find('[data-hydro-comparison]');
+    const comparisonAnswers=Array.from(compare.querySelectorAll('[data-comparison-answer]'));
+    let active=modeId||'density', massRecorded=false;
+    const weigh=find('[data-hydro-weigh]');
     const readings=new Map();
     function draw(){
-      const reading=measured(+depth.value);
+      const profile=comparisons[active]?.[Number(variant.value)];
+      const reading=measured(+depth.value,profile);
+      if(profile){
+        reading.variant=Number(variant.value);
+        reading.label=profile.label;
+      }
+      scene.classList.toggle('hydro-solution',active==='liquid'&&reading.variant===1);
+      scene.classList.toggle('hydro-steel',active==='mass'&&reading.variant===0);
+      find('[data-hydro-mass]').textContent=density?
+        (massRecorded?display(reading.mass,1)+' ± 0,1 г':'—'):display(reading.mass,fipi?1:0)+' г';
+      if(weigh)weigh.disabled=massRecorded||reading.percent!==0;
       scene.style.setProperty('--immersion',reading.percent/100);
+      scene.style.setProperty('--displacement',(reading.volume*.45)+'px');
       find('[data-hydro-depth]').textContent=reading.percent+'%';
       find('[data-hydro-force]').textContent=display(reading.weight,2)+' Н';
       find('[data-hydro-volume]').textContent=display(reading.total)+' мл';
       depth.setAttribute('aria-valuetext',reading.percent+' процентов');
+      find('[data-hydro-record]').disabled=Boolean(profile||density||force)&&reading.percent!==0&&reading.percent!==100;
       return reading;
     }
     function renderLog(){
+      const options=comparisons[active];
+      if(options){
+        const value=(i,depth)=>{
+          const row=readings.get(i+'/'+depth);
+          return row?display(row.weight,2):'—';
+        };
+        list.innerHTML=options.map((profile,i)=>'<tr><th scope="row">'+profile.label+'</th><td>'+
+          value(i,0)+'</td><td>'+value(i,100)+'</td></tr>').join('');
+        return;
+      }
+
       list.innerHTML=Array.from(readings.values()).sort((a,b)=>a.percent-b.percent).map(row=>
         `<tr><th scope="row">${row.percent}%</th>${force?'':'<td>'+display(relation?row.volume:row.total)+'</td>'}${density?'':'<td>'+display(row.weight,2)+(force?' ± 0,02':'')+'</td>'}</tr>`).join('');
       if(!readings.size)list.innerHTML='<tr><td colspan="'+(force||density?2:3)+'">Записей пока нет</td></tr>';
     }
     function clear(){
       readings.clear();
+      massRecorded=false;
       depth.value='0';
       input.value='';
       select.value='';
+      find('[data-comparison-conclusion]').value='';
+      comparisonAnswers.forEach(field=>{field.value='';});
       root.querySelectorAll('[data-force]').forEach(field=>{field.value='';});
       feedback.textContent='';
       renderLog();
@@ -2302,28 +2473,52 @@ const DischoolHydroLab=(()=>{
       root.querySelectorAll('[data-hydro-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.hydroMode===key)));
       find('[data-hydro-title]').textContent=modes[key].name;
       find('[data-hydro-task]').textContent=relation ? 'Запиши показание динамометра в воздухе, а затем при погружении цилиндра на четверть, наполовину и целиком. Для каждого случая вычисли выталкивающую силу и сделай вывод.' :
-        density ? 'Взвесь цилиндр №'+cylinder.number+' и определи его объём по разности показаний мензурки до и после погружения. Запиши оба показания и вычисли среднюю плотность в г/см³.' :
-        force ? 'Подвесь цилиндр №4 к динамометру. Запиши показания с погрешностью в воздухе и после полного погружения в воду. По их разности вычисли силу Архимеда. Для полного ответа зарисуй установку.' : modes[key].task;
-      result.hidden=key==='relation';
+        density ? 'Взвесь цилиндр №'+cylinder.number+' в воздухе. Запиши показания мензурки до и после полного погружения, вычисли объём и среднюю плотность в г/см³. Для полного ответа зарисуй установку.' :
+        force ? 'Подвесь цилиндр №'+cylinder.number+' к динамометру. Запиши показания с погрешностью в воздухе и после полного погружения в воду. По их разности вычисли силу Архимеда. Для полного ответа зарисуй установку.' : modes[key].task;
+      const options=comparisons[key];
+      variant.closest('label').hidden=compare.hidden=find('[data-hydro-comparison-head]').hidden=!options;
+      find('[data-hydro-standard-head]').hidden=Boolean(options);
+      if(options){
+        find('[data-hydro-variant-label]').textContent=key==='liquid'?'Жидкость':'Материал цилиндра';
+        variant.innerHTML=options.map((profile,i)=>'<option value="'+i+'">'+profile.label+'</option>').join('');
+        find('[data-comparison-first]').textContent=options[0].label+', Н';
+        find('[data-comparison-second]').textContent=options[1].label+', Н';
+        find('[data-first-option]').textContent=key==='liquid'?'В воде':'У стального цилиндра';
+        find('[data-second-option]').textContent=key==='liquid'?'В солевом растворе':'У алюминиевого цилиндра';
+      }
+      result.hidden=key==='relation'||Boolean(options);
       conclusion.hidden=key!=='relation';
       result.querySelector('span').textContent=modes[key].label||'';
-      find('.physics-answer button').textContent=key==='relation'?'Проверить вывод':'Проверить ответ';
+      find('.physics-answer button').textContent=key==='relation'||options?'Проверить вывод':'Проверить ответ';
       clear();
     }
     root.querySelectorAll('[data-hydro-mode]').forEach(button=>button.addEventListener('click',()=>{
       if(active!==button.dataset.hydroMode)show(button.dataset.hydroMode);
     }));
     depth.addEventListener('input',draw);
+    variant.addEventListener('change',()=>{depth.value='0';feedback.textContent='';draw();});
     find('[data-hydro-clear]').addEventListener('click',clear);
+    weigh?.addEventListener('click',()=>{
+      massRecorded=true;
+      draw();
+      feedback.textContent='Масса записана. Теперь сними показания мензурки.';
+      find('[data-hydro-record]').focus({preventScroll:true});
+    });
     find('[data-hydro-record]').addEventListener('click',()=>{
       const reading=draw();
-      if(readings.has(reading.percent)){feedback.textContent='Такое показание уже записано.';return;}
-      readings.set(reading.percent,reading);
+      const key=reading.label?reading.variant+'/'+reading.percent:reading.percent;
+      if(readings.has(key)){feedback.textContent='Такое показание уже записано.';return;}
+      readings.set(key,reading);
       renderLog();
       feedback.textContent='Измерение записано.';
     });
     find('form').addEventListener('submit',e=>{
       e.preventDefault();
+      if(comparisons[active]){
+        feedback.textContent=verifyComparison(active,readings,{values:comparisonAnswers.map(field=>field.value),
+          conclusion:find('[data-comparison-conclusion]').value});
+        return;
+      }
       if(active==='relation'){
         const number=field=>field.trim()?Number(field.trim().replace(',','.')):NaN;
         if(relation){
@@ -2345,14 +2540,21 @@ const DischoolHydroLab=(()=>{
         feedback.textContent='Запиши показания при погружении 0% и 100%.';
         return;
       }
-      const raw=input.value.trim().replace(',','.'),value=Number(raw);
-      feedback.textContent=raw&&Number.isFinite(value)&&Math.abs(value-(density?cylinder.mass/cylinder.volume:force?measured(100).buoyancy:modes[active].answer))<=(density ? 0.025 : 0.005)?'Верно.':
+      if(density&&!massRecorded){
+        feedback.textContent='Подними цилиндр из воды и взвесь его.';
+        return;
+      }
+      const initial=readings.get(0), immersed=readings.get(100);
+      const expected=density?initial.mass/(immersed.total-initial.total):
+        force?initial.weight-immersed.weight:modes[active].answer;
+      const value=readNumber(input.value);
+      feedback.textContent=Number.isFinite(value)&&Math.abs(value-expected)<=(density ? 0.025 : 0.005)?'Верно.':
         active==='density'?'Раздели массу на разность объёмов воды. 1 мл равен 1 см³.':
         'Вычти показание в воде из показания в воздухе.';
     });
     show(active);
   }
-  return {mount,measure};
+  return {mount,measure,verifyComparison};
 })();
 
 const DischoolElectricLab = (() => {
@@ -2361,7 +2563,27 @@ const DischoolElectricLab = (() => {
     '9D489F':{resistor:'R₂',resistance:5.7,current:.4,minutes:6,voltageStep:.1},
     'D4815C':{resistor:'R₃',resistance:8.2,current:.3,voltageStep:.1},
     '908A55':{resistor:'R₂',resistance:5.7,current:.5,minutes:8,voltageStep:.2},
-    'C0F1E5':{resistor:'R₂',resistance:5.7,currents:[.3,.4,.5],voltageStep:.1}
+    'C0F1E5':{resistor:'R₂',resistance:5.7,currents:[.3,.4,.5],voltageStep:.1},
+    'D053C4':{resistor:'R₃',resistance:8.2,currents:[.1,.2,.3],voltageStep:.1,adjustable:true},
+    'C7C9ED':{resistor:'R₃',resistance:8.2,current:.5,voltageStep:.2},
+    'D4B818':{resistor:'R₁',resistance:4.7,current:.4,voltageStep:.1},
+    '31BBF1':{resistor:'R₁',resistance:4.7,current:.5,voltageStep:.1},
+    'FA6A26':{resistor:'R₂',resistance:5.7,current:.5,voltageStep:.1},
+    '930128':{resistor:'R₃',resistance:8.2,current:.3,voltageStep:.1},
+    '25F44E':{resistor:'R₁',resistance:4.7,currents:[.3,.4,.5],voltageStep:.1},
+    '000824':{resistor:'R₃',resistance:8.2,currents:[.2,.3,.4],voltageStep:.2,adjustable:true},
+    '735140':{resistor:'R₂',resistance:5.7,current:.7,voltageStep:.2,wideMeter:true},
+    '6CAEB6':{resistor:'R₁',resistance:4.7,current:.8,voltageStep:.2,wideMeter:true},
+    '22FAB7':{resistor:'R₃',resistance:8.2,current:.3,minutes:10,voltageStep:.1},
+    'D0B9B0':{resistor:'R₁',resistance:4.7,current:.4,minutes:10,voltageStep:.1},
+    'E50BB3':{resistor:'R₁',resistance:4.7,current:.5,minutes:5,voltageStep:.1},
+    'B16450':{resistor:'R₂',resistance:5.7,current:.4,voltageStep:.1},
+    DEF7F0:{lamp:true,current:.5,voltageStep:.2,adjustable:true},
+    '5D997D':{lamp:true,current:.4,voltageStep:.2,adjustable:true},
+    '44E805':{resistor:'R₁',resistance:4.7,currents:[.2,.3,.4],voltageStep:.1,rheostatMax:45},
+    '6E8801':{resistor:'R₂',resistance:5.7,currents:[.1,.2,.3],voltageStep:.1,rheostatMax:45},
+    '077D73':{resistor:'R₂',resistance:5.7,currents:[.2,.3,.4],voltageStep:.1,rheostatMax:45},
+    '7360D4':{resistor:'R₁',resistance:4.7,currents:[.1,.2,.3],voltageStep:.1,rheostatMax:45}
   };
   const settings = {voltage:[1.5, 3, 4.5, 6], time:[20,40,60]};
   const modes = {
@@ -2380,29 +2602,37 @@ const DischoolElectricLab = (() => {
   }
 
   const roundScale=(value,scale)=>Number((Math.round(value/scale)*scale).toFixed(2));
-  function measureFipi(series,parallel,keyClosed,rheostat,experiment) {
-    if(series!=='A'||parallel!=='V'||!keyClosed||rheostat<0||rheostat>10)return null;
-    const unroundedCurrent=4.5/(rheostat+experiment.resistance);
-    if(unroundedCurrent>0.6 || !Number.isFinite(unroundedCurrent))return {overRange:true};
-    const current=roundScale(unroundedCurrent,.02);
-    const voltage=roundScale(unroundedCurrent*experiment.resistance,experiment.voltageStep);
+  const ammeterScales={small:{limit:.6,step:.02},wide:{limit:3,step:.1}};
+  // Approximate steady-state filament curve, anchored at the rated 4.8 V and 0.5 A.
+  const lampVoltage=current=>current*(2.4+14.4*current);
+  const lampCurrent=(sourceVoltage,rheostat)=>{
+    const linear=rheostat+2.4;
+    return 2*sourceVoltage/(linear+Math.sqrt(linear**2+57.6*sourceVoltage));
+  };
+  function measureFipi(series,parallel,keyClosed,rheostat,experiment,sourceVoltage=4.5,range='small') {
+    if(series!=='A'||parallel!=='V'||!keyClosed||rheostat<0||rheostat>(experiment.rheostatMax||10))return null;
+    const unroundedCurrent=experiment.lamp?lampCurrent(sourceVoltage,rheostat):sourceVoltage/(rheostat+experiment.resistance);
+    const scale=experiment.wideMeter&&range==='wide'?ammeterScales.wide:ammeterScales.small;
+    if(unroundedCurrent>scale.limit || !Number.isFinite(unroundedCurrent))return {overRange:true};
+    const current=roundScale(unroundedCurrent,scale.step);
+    const voltage=roundScale(experiment.lamp?lampVoltage(unroundedCurrent):unroundedCurrent*experiment.resistance,experiment.voltageStep);
     const time=(experiment.minutes||0)*60, power=voltage*current;
-    return {current,voltage,time,power,work:power*time};
+    return {current,voltage,time,power,work:power*time,resistance:voltage/current,currentError:scale.step};
   }
 
   function verifyFipi(mode,rows,answers,experiment) {
     if(mode==='relation'){
-      if(!experiment.currents.every(current=>rows.some(row=>row.current===current)))return 'Запиши показания при 0,3 А, 0,4 А и 0,5 А.';
+      if(!experiment.currents.every(current=>rows.some(row=>row.current===current)))return 'Запиши показания при '+experiment.currents.map(value=>fmt(value)+' А').join(', ')+'.';
       return answers.conclusion==='direct'?'Верно. При постоянном сопротивлении сила тока прямо пропорциональна напряжению.':
         'Сравни, как меняются напряжение и сила тока, когда сопротивление резистора постоянно.';
     }
 
-    const target=rows.filter(row=>row.current===experiment.current);
+    const target=rows.filter(row=>row.current===experiment.current&&(!experiment.wideMeter||row.currentError===ammeterScales.wide.step));
     if(!target.length)return 'Реостатом установи '+fmt(experiment.current)+' А и запиши показания.';
     if(answers.formula!==mode)return 'Проверь формулу для искомой величины.';
     if(target.some(row=>Math.abs(number(answers[mode])-row[mode])<.005))return 'Верно.';
     return mode==='work'?'Используй показания из журнала, переведи время в секунды и умножь U, I и t.':
-      'Умножь напряжение на силу тока из журнала.';
+      mode==='resistance'?'Раздели напряжение на силу тока из журнала.':'Умножь напряжение на силу тока из журнала.';
   }
 
   function verify(mode, rows, answers) {
@@ -2425,7 +2655,12 @@ const DischoolElectricLab = (() => {
   function mount(root,{fipi}={}) {
     const experiment=fipi?fipiExperiments[fipi.id]:null;
     const hasTime=Boolean(experiment?.minutes), relationship=Boolean(experiment?.currents);
-    const error=experiment?'Погрешности показаний: ±0,02 А и ±'+fmt(experiment.voltageStep)+' В.':'';
+    const lamp=Boolean(experiment?.lamp), component=lamp?'Лампочка':'Резистор';
+    const inSeries=lamp?'Последовательно с лампочкой':'Последовательно с резистором';
+    const inParallel=lamp?'Параллельно лампочке':'Параллельно резистору';
+    const sourceOptions=lamp?settings.voltage:experiment?.adjustable?[1.5,3,4.5]:settings.voltage;
+    const currentError=experiment?.wideMeter?ammeterScales.wide.step:ammeterScales.small.step;
+    const error=experiment?'Погрешности по условию — ±'+fmt(currentError)+' А и ±'+fmt(experiment.voltageStep)+' В.':'';
     const circuitExtra=experiment?`
       <path class="electric-wire" d="M75 26H102M121 26H139M75 26V50M75 84V125"/>
       <circle class="electric-contact" cx="102" cy="26" r="2"/><circle class="electric-contact" cx="121" cy="26" r="2"/>
@@ -2437,7 +2672,8 @@ const DischoolElectricLab = (() => {
     root.classList.add('physics-lab','electric-lab');
     root.innerHTML=`
       <div class="physics-modes" role="group" aria-label="Лабораторная работа" ${experiment?'hidden':''}>${Object.entries(modes).map(([id,mode])=>'<button type="button" data-mode="'+id+'" aria-pressed="false">'+mode.label+'</button>').join('')}</div>
-      <section class="physics-intro"><h2 data-title></h2><p data-instruction></p><p class="physics-source">${experiment?'Симуляция задания №17 · '+fipi.id:'Авторская практика · формат №17 ОГЭ'}</p><p class="physics-source" ${experiment?'':'hidden'}>${error}</p></section>
+      <section class="physics-intro"><h2 data-title></h2><p data-instruction></p><p class="physics-source">${experiment?'Симуляция задания №17 · '+fipi.id:'Авторская практика · формат №17 ОГЭ'}</p><p class="physics-source" ${experiment?'':'hidden'}>${error}</p>${lamp?'<p class="physics-source">Показания получены на модели лампочки. В реальной установке они могут отличаться.</p>':''}
+      ${experiment?.rheostatMax?'<p class="physics-source">Для малых токов при 4,5 В у виртуального реостата расширен диапазон до '+experiment.rheostatMax+' Ом.</p>':''}</section>
       <div class="physics-layout">
         <section class="physics-scene electric-scene" aria-label="Стенд с электрической цепью">
           <div class="physics-instruments electric-readings">
@@ -2448,22 +2684,25 @@ const DischoolElectricLab = (() => {
             <path class="electric-wire" d="M171 26H235V57M235 69V125H202M108 125H75M108 125V78H139M171 78H202V125"/>
             ${experiment?circuitExtra:'<path class="electric-wire" d="M75 26H139M75 26V125"/>'}
             <path class="electric-flow" d="${experiment?'M139 26H75V48M75 86V125H108':'M139 26H75V125H108'}M171 26H235V54M235 72V125H202"/>
-            <rect x="108" y="113" width="94" height="24" rx="4"/>
+            ${lamp?'<path class="electric-wire" d="M108 125h32m30 0h32"/><circle class="lamp-halo" cx="155" cy="125" r="20"/>'+
+              '<circle cx="155" cy="125" r="15"/><path class="electric-wire lamp-filament" d="M145 115l20 20m0-20-20 20"/>':
+              '<rect x="108" y="113" width="94" height="24" rx="4"/>'}
             <circle cx="155" cy="26" r="16"/><circle cx="155" cy="78" r="16"/>
             <text data-series-mark x="155" y="26">?</text><text data-parallel-mark x="155" y="78">?</text>
             <path class="electric-wire" d="M222 57H248M228 69H242"/>
             <text class="electric-caption" x="257" y="56">+</text>
-            <text x="155" y="125">${experiment?.resistor||'R'}</text>
-            <text class="electric-caption" x="155" y="154">Резистор</text>
+            ${lamp?'':'<text x="155" y="125">'+(experiment?.resistor||'R')+'</text>'}
+            <text class="electric-caption" x="155" y="154">${component}</text>
           </svg>
           <div class="electric-controls">
-            <label>Последовательно с резистором<select data-series>${instrumentOptions}</select></label>
-            <label>Параллельно резистору<select data-parallel>${instrumentOptions}</select></label>
-            <label ${experiment?'hidden':''}>Напряжение источника<select data-set-voltage>${options(settings.voltage,'В')}</select></label>
+            <label>${inSeries}<select data-series>${instrumentOptions}</select></label>
+            <label>${inParallel}<select data-parallel>${instrumentOptions}</select></label>
+            <label ${experiment&&!experiment.adjustable?'hidden':''}>Напряжение источника<select data-set-voltage>${options(sourceOptions,'В')}</select></label>
+            ${experiment?.wideMeter?'<label>Предел амперметра<select data-range><option value="small">0,6 А</option><option value="wide">3 А</option></select></label>':''}
             <label data-time-control hidden>Время работы тока<select data-set-time>${options(settings.time,'с')}</select></label>
           </div>
           ${experiment?`<label class="electric-rheostat">Сопротивление реостата <strong data-rheostat-value></strong>
-            <input type="range" min="0" max="10" step=".1" value="10" data-rheostat aria-label="Сопротивление реостата">
+            <input type="range" min="0" max="${experiment.rheostatMax||10}" step=".1" value="${experiment.rheostatMax||10}" data-rheostat aria-label="Сопротивление реостата">
           </label>
           <div class="physics-actions">
             <button type="button" data-key aria-pressed="false">Замкнуть ключ</button>
@@ -2503,8 +2742,8 @@ const DischoolElectricLab = (() => {
     const record=q('[data-record]'), clear=q('[data-clear]'), status=q('[role=status]'), form=q('form');
     const logs={resistance:new Map(),relation:new Map(),power:new Map(),work:new Map()};
     let selected=fipi?.mode||'resistance',keyClosed=false;
-    const rheostat=q('[data-rheostat]');
-    const currentReading=()=>experiment?measureFipi(series.value,parallel.value,keyClosed,Number(rheostat.value),experiment):
+    const rheostat=q('[data-rheostat]'), range=q('[data-range]');
+    const currentReading=()=>experiment?measureFipi(series.value,parallel.value,keyClosed,Number(rheostat.value),experiment,experiment.adjustable?Number(voltage.value):4.5,range?.value):
       measure(series.value,parallel.value,+voltage.value,+time.value);
     const showTime=()=>experiment?hasTime:selected==='power';
     function drawCircuit() {
@@ -2513,7 +2752,9 @@ const DischoolElectricLab = (() => {
       q('[data-parallel-mark]').textContent=parallel.value||'?';
       q('[data-current]').textContent=ready ? fmt(row.current)+' А' : row?.overRange ? 'Предел шкалы' : '—';
       q('[data-voltage]').textContent=ready ? fmt(row.voltage)+' В' : '—';
-      q('.electric-circuit').classList.toggle('is-connected',Boolean(ready));
+      const diagram=q('.electric-circuit');
+      diagram.classList.toggle('is-connected',Boolean(ready));
+      if(lamp)diagram.style.setProperty('--lamp-light',ready?Math.min(1,row.power/2.4):0);
       if(experiment){
         const setting=fmt(Number(rheostat.value))+' Ом';
         q('[data-rheostat-value]').textContent=setting;
@@ -2523,7 +2764,8 @@ const DischoolElectricLab = (() => {
         q('[data-key]').textContent=keyClosed?'Разомкнуть ключ':'Замкнуть ключ';
       }
       q('[data-wiring]').textContent=ready ? 'Цепь собрана. Сними показания.' :
-        row?.overRange ? 'Ток вышел за предел шкалы. Увеличь сопротивление реостата.' :
+        row?.overRange ? (experiment?.wideMeter&&range.value==='small'?
+          'Ток вышел за предел шкалы. Переключи амперметр на диапазон до 3 А.':'Ток вышел за предел шкалы. Увеличь сопротивление реостата.') :
         series.value==='A'&&parallel.value==='V'&&experiment ? 'Подключение верное. Замкни ключ.' :
         series.value&&parallel.value ? 'Проверь подключение приборов.' : 'Выбери прибор для каждой ветви.';
       record.disabled=!ready;
@@ -2532,7 +2774,7 @@ const DischoolElectricLab = (() => {
       const rows=Array.from(logs[selected].values());
       clear.disabled=!rows.length;
       q('tbody').innerHTML=rows.length ? rows.map(row=>'<tr><td>'+fmt(row.voltage)+
-        (experiment?' ± '+fmt(experiment.voltageStep):'')+'</td><td>'+fmt(row.current)+(experiment?' ± 0,02':'')+'</td>'+
+        (experiment?' ± '+fmt(experiment.voltageStep):'')+'</td><td>'+fmt(row.current)+(experiment?' ± '+fmt(row.currentError):'')+'</td>'+
         (showTime() ? '<td>'+fmt(row.time)+'</td>' : '')+'</tr>').join('') :
         '<tr><td colspan="'+(showTime()?3:2)+'">Пока нет измерений</td></tr>';
     }
@@ -2541,9 +2783,10 @@ const DischoolElectricLab = (() => {
       const mode=modes[id];
       root.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===id)));
       root.querySelectorAll('[data-answer-for]').forEach(label=>{label.hidden=!label.dataset.answerFor.split(' ').includes(id)||(experiment&&id==='power'&&label.querySelector('[name=work]'));});
-      q('[data-title]').textContent=relationship?'Исследуй зависимость силы тока от напряжения':experiment?(hasTime?'Вычисли работу тока':'Вычисли мощность тока'):mode.title;
-      q('[data-instruction]').textContent=relationship?'Подключи приборы к резистору R₂, замкни ключ и последовательно установи ток 0,3 А, 0,4 А и 0,5 А. Запиши показания с погрешностями, затем сформулируй вывод. Для полного ответа зарисуй схему цепи.':experiment?'Подключи приборы, замкни ключ и реостатом установи '+fmt(experiment.current)+
-        ' А через '+experiment.resistor+'. Запиши показания с погрешностями. '+(hasTime?'Найди работу за '+experiment.minutes+' мин.':'Найди мощность на резисторе.')+
+      q('[data-title]').textContent=relationship?'Исследуй зависимость силы тока от напряжения':experiment?(hasTime?'Вычисли работу тока':id==='resistance'?'Вычисли сопротивление':'Вычисли мощность тока'):mode.title;
+      q('[data-instruction]').textContent=lamp?'Подключи приборы к лампочке и замкни ключ. Подбери напряжение источника и настрой реостат до показания '+fmt(experiment.current)+
+        ' А. Запиши показания с погрешностями, затем вычисли '+(id==='power'?'мощность':'сопротивление при этом токе')+' и зарисуй цепь.':relationship?'Подключи приборы к резистору '+experiment.resistor+', замкни ключ и последовательно установи ток '+experiment.currents.map(value=>fmt(value)+' А').join(', ')+'. '+(experiment.adjustable?'При необходимости меняй напряжение источника. ':'')+'Запиши показания с погрешностями, затем сформулируй вывод и зарисуй схему цепи.':experiment?'Подключи приборы, замкни ключ и реостатом установи '+fmt(experiment.current)+
+        ' А через '+experiment.resistor+'. '+(experiment.wideMeter?'Выбери подходящий предел амперметра. ':'')+'Запиши показания с погрешностями. '+(hasTime?'Найди работу за '+experiment.minutes+' мин.':id==='resistance'?'Найди сопротивление резистора.':'Найди мощность на резисторе.')+
         ' Для полного ответа зарисуй схему цепи.':mode.instruction;
       q('[data-time-heading]').hidden=!showTime();
       q('[data-time-control]').hidden=Boolean(experiment)||id!=='power';
@@ -2551,7 +2794,7 @@ const DischoolElectricLab = (() => {
       drawTable();
     }
     root.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>showMode(button.dataset.mode)));
-    [series,parallel,voltage,time].forEach(select=>select.addEventListener('change',drawCircuit));
+    [series,parallel,voltage,time,range].filter(Boolean).forEach(select=>select.addEventListener('change',drawCircuit));
     if(experiment){
       rheostat.addEventListener('input',drawCircuit);
       q('[data-key]').addEventListener('click',()=>{keyClosed=!keyClosed;drawCircuit();});
@@ -2559,7 +2802,7 @@ const DischoolElectricLab = (() => {
     record.addEventListener('click',()=>{
       const row=currentReading();
       if(!row||row.overRange)return;
-      const key=experiment ? row.voltage+'/'+row.current : selected==='power' ? row.voltage+'/'+row.time : row.voltage;
+      const key=experiment ? row.voltage+'/'+row.current+'/'+row.currentError : selected==='power' ? row.voltage+'/'+row.time : row.voltage;
       const exists=logs[selected].has(key);
       logs[selected].set(key,row);
       drawTable();
@@ -2581,13 +2824,207 @@ const DischoolElectricLab = (() => {
   }
   return {mount,measure,verify,measureFipi,verifyFipi,fipiExperiments};
 })();
+const DischoolConnectionsLab=(()=>{
+  const r1=4.7,r2=5.7,source=4.5;
+  const keys=['first','second','total'];
+  const modes={
+    series:{label:'Последовательно',title:'Как складываются напряжения?',
+      task:'Замкни ключ. Переставляй вольтметр и запиши напряжение на каждом резисторе и на обоих вместе. Сложи показания для двух резисторов и сравни с общим напряжением с учётом погрешностей.',
+      points:['На R₁','На R₂','На обоих резисторах'],symbol:'V',unit:'В',error:.2,sum:'Сумма напряжений на R₁ и R₂, В'},
+    parallel:{label:'Параллельно',title:'Как складываются токи в ветвях?',
+      task:'Замкни ключ и настрой реостат так, чтобы общий ток укладывался в предел 0,6 А. Измерь ток до разветвления и в каждой ветви при одной настройке реостата. Сложи токи ветвей и сравни с общим током с учётом погрешностей.',
+      points:['Через R₁','Через R₂','До разветвления'],symbol:'A',unit:'А',error:.02,sum:'Сумма токов в ветвях, А'}
+  };
+  const display=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+  const fmt=value=>display.format(value);
+  function measure(mode,rheostat){
+    const scale=value=>Number((Math.round(value/modes[mode].error+1e-10)*modes[mode].error).toFixed(2));
+    if(mode==='series'){
+      const current=source/(r1+r2);
+      return {first:scale(current*r1),second:scale(current*r2),total:scale(source)};
+    }
+    const equivalent=r1*r2/(r1+r2), total=source/(equivalent+rheostat);
+    if(total>.6)return null;
+    return {first:scale(total*equivalent/r1),second:scale(total*equivalent/r2),total:scale(total)};
+  }
+
+  function verify(mode,rows,answer,conclusion){
+    if(!keys.every(key=>rows.has(key)))return 'Запиши показания во всех трёх точках.';
+    const sum=rows.get('first')+rows.get('second');
+    const value=answer.trim()?Number(answer.trim().replace(',','.')):NaN;
+    if(!Number.isFinite(value)||Math.abs(value-sum)>.005)return 'Сложи показания на двух резисторах.';
+    if(conclusion!=='agree')return 'Сравни разность с суммарной погрешностью трёх измерений.';
+    const config=modes[mode], diff=Math.abs(sum-rows.get('total'));
+    return 'Верно. Разность '+fmt(diff)+' '+config.unit+' укладывается в суммарную погрешность '+fmt(3*config.error)+' '+config.unit+'.';
+  }
+
+  const resistor=(x,y,n)=>'<rect x="'+(x-22)+'" y="'+(y-10)+'" width="44" height="20" rx="4"/><text x="'+x+'" y="'+y+'">R'+n+'</text>';
+  const diagrams={
+    series:{wire:'M54 32H113M137 32H250V63M250 78V110H204M160 110H144M100 110H54V32',
+      shapes:resistor(122,110,'₁')+resistor(182,110,'₂'),
+      probes:['M100 110v42h22m0 0h22v-42','M160 110v42h22m0 0h22v-42','M100 110v42h52m0 0h52v-42'],
+      locations:[[122,152],[182,152],[152,152]]},
+    parallel:{wire:'M54 32H113M137 32H200M236 32H250V63M250 78V150H54V32M54 98h196',
+      shapes:resistor(156,98,'₁')+resistor(156,150,'₂')+
+        '<rect x="200" y="23" width="36" height="18" rx="4"/><path class="electric-wire" d="M203 46l28-28m-8 1 8-1-2 8"/>',
+      locations:[[94,98],[94,150],[80,32]]}
+  };
+
+  function mount(root){
+    root.classList.add('physics-lab','connections-lab');
+    root.innerHTML=`
+      <div class="physics-modes" role="group" aria-label="Соединение проводников">
+        <button type="button" data-mode="series" aria-pressed="true">${modes.series.label}</button>
+        <button type="button" data-mode="parallel" aria-pressed="false">${modes.parallel.label}</button>
+      </div>
+      <section class="physics-intro">
+        <h2 data-title></h2><p data-task></p>
+        <p class="physics-source">Тренировочная лабораторная · комплект №3</p>
+        <a href="https://phys-oge.sdamgia.ru/doc/spec/27sp9oge_phys.pdf#page=12" target="_blank" rel="noopener noreferrer">Оборудование по спецификации</a>
+      </section>
+      <div class="physics-layout">
+        <section class="physics-scene electric-scene" aria-label="Виртуальная электрическая цепь">
+          <div class="physics-instruments connections-instrument"><div><small data-meter-name></small><strong data-meter>—</strong></div></div>
+          <svg class="electric-circuit" viewBox="0 0 310 180" aria-hidden="true">
+            <path class="electric-wire" data-wires/><g data-shapes></g>
+            <circle class="electric-contact" cx="113" cy="32" r="2"/><circle class="electric-contact" cx="137" cy="32" r="2"/>
+            <path class="electric-wire" data-switch-symbol/><path class="electric-wire" d="M236 63h28m-23 15h18"/>
+            <text class="electric-caption" x="281" y="71">4,5 В</text>
+            <path class="connections-probes" data-probes/>
+            <g data-meter-symbol hidden><circle r="13"/><text x="0" y="0"></text></g>
+          </svg>
+          <div class="physics-actions"><button type="button" data-switch aria-pressed="false">Замкнуть ключ</button></div>
+          <label class="electric-rheostat" hidden>Сопротивление реостата <strong data-ohms></strong>
+            <input data-rheostat type="range" min="0" max="10" value="10" step=".1">
+          </label>
+          <div class="physics-actions connections-points" role="group" aria-label="Место подключения прибора">
+            ${keys.map(key=>'<button type="button" data-point="'+key+'" aria-pressed="false"></button>').join('')}
+          </div>
+          <p data-observation aria-live="polite"></p>
+        </section>
+        <section class="physics-work" aria-label="Измерения и вывод">
+          <div class="physics-actions">
+            <button type="button" data-record disabled>Записать измерение</button>
+            <button type="button" data-clear disabled>Очистить журнал</button>
+          </div>
+          <div class="physics-table">
+            <table><caption>Журнал измерений</caption>
+              <thead><tr><th scope="col">Место измерения</th><th scope="col" data-unit></th></tr></thead><tbody></tbody></table>
+          </div>
+          <form class="physics-answer">
+            <label><span data-sum-label></span><input type="text" inputmode="decimal" name="sum" autocomplete="off"></label>
+            <label>Совпадают ли сумма и общее показание в пределах погрешности?
+              <select name="conclusion"><option value="">Выбери вывод</option><option value="agree">Совпадают</option>
+                <option value="different">Расходятся</option></select>
+            </label>
+            <button>Проверить вывод</button>
+          </form>
+          <p role="status"></p>
+        </section>
+      </div>`;
+    const q=selector=>root.querySelector(selector);
+    const modeButtons=Array.from(root.querySelectorAll('[data-mode]'));
+    const points=Array.from(root.querySelectorAll('[data-point]'));
+    const rheostat=q('[data-rheostat]'), power=q('[data-switch]'), form=q('form');
+    const record=q('[data-record]'), clear=q('[data-clear]'), status=q('[role=status]');
+    const states=Object.fromEntries(Object.keys(modes).map(mode=>[mode,{
+      point:'',closed:false,rheostat:10,rows:new Map(),sum:'',conclusion:'',message:''
+    }]));
+    let mode='series';
+    const current=()=>states[mode];
+    const meterReading=()=>current().closed&&current().point?measure(mode,current().rheostat)?.[current().point]:undefined;
+    function drawScene(){
+      const state=current(), config=modes[mode], diagram=diagrams[mode];
+      const reading=meterReading(), index=keys.indexOf(state.point);
+      const symbol=q('[data-meter-symbol]');
+      q('[data-switch-symbol]').setAttribute('d',state.closed?'M113 32h24':'M113 32l24-12');
+      q('[data-probes]').setAttribute('d',diagram.probes?.[index]||'');
+      symbol.toggleAttribute('hidden',index<0);
+      if(index>=0)symbol.setAttribute('transform','translate('+diagram.locations[index].join(' ')+')');
+      symbol.querySelector('text').textContent=config.symbol;
+      q('[data-meter-name]').textContent=mode==='series'?'Вольтметр':'Амперметр';
+      q('[data-meter]').textContent=reading==null?'—':fmt(reading)+' '+config.unit;
+      power.setAttribute('aria-pressed',String(state.closed));
+      power.textContent=state.closed?'Разомкнуть ключ':'Замкнуть ключ';
+      rheostat.closest('label').hidden=mode!=='parallel';
+      rheostat.value=state.rheostat;
+      rheostat.disabled=state.rows.size>0;
+      rheostat.setAttribute('aria-valuetext',fmt(state.rheostat)+' Ом');
+      q('[data-ohms]').textContent=fmt(state.rheostat)+' Ом';
+      points.forEach((button,i)=>{
+        button.textContent=config.points[i];
+        button.setAttribute('aria-pressed',String(button.dataset.point===state.point));
+      });
+      const overload=state.closed&&measure(mode,state.rheostat)===null;
+      q('[data-observation]').textContent=!state.closed?'Замкни ключ, чтобы снять показание.':
+        overload?'Ток выходит за предел амперметра. Увеличь сопротивление реостата.':
+        !state.point?'Выбери место подключения прибора.':state.rows.size&&mode==='parallel'?
+        'Настройка реостата сохранена для всех трёх замеров.':'Сними показание прибора.';
+      record.disabled=reading==null;
+    }
+    function drawJournal(){
+      const state=current(), config=modes[mode];
+      q('[data-unit]').textContent='Показание, '+config.unit;
+      q('tbody').innerHTML=keys.map((key,i)=>'<tr><th scope="row">'+config.points[i]+'</th><td>'+
+        (state.rows.has(key)?fmt(state.rows.get(key))+' ± '+fmt(config.error):'—')+'</td></tr>').join('');
+      clear.disabled=!state.rows.size;
+    }
+    function show(){
+      const state=current(), config=modes[mode], diagram=diagrams[mode];
+      q('[data-wires]').setAttribute('d',diagram.wire);
+      q('[data-shapes]').innerHTML=diagram.shapes;
+      modeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+      q('[data-title]').textContent=config.title;
+      q('[data-task]').textContent=config.task;
+      q('[data-sum-label]').textContent=config.sum;
+      form.elements.namedItem('sum').value=state.sum;
+      form.elements.namedItem('conclusion').value=state.conclusion;
+      status.textContent=state.message;
+      drawScene();
+      drawJournal();
+    }
+    function message(text){
+      status.textContent=text;
+      current().message=text;
+    }
+    modeButtons.forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.mode;show();}));
+    points.forEach(button=>button.addEventListener('click',()=>{current().point=button.dataset.point;drawScene();}));
+    power.addEventListener('click',()=>{current().closed=!current().closed;drawScene();});
+    rheostat.addEventListener('input',()=>{current().rheostat=Number(rheostat.value);drawScene();});
+    record.addEventListener('click',()=>{
+      const reading=meterReading();
+      if(reading==null)return;
+      current().rows.set(current().point,reading);
+      message('Измерение записано.');
+      drawScene();
+      drawJournal();
+    });
+    clear.addEventListener('click',()=>{
+      const state=current();
+      state.rows.clear();
+      state.sum=state.conclusion='';
+      message('Журнал очищен.');
+      show();
+      (mode==='parallel'?rheostat:points[0]).focus();
+    });
+    form.addEventListener('input',event=>{current()[event.target.name]=event.target.value;message('');});
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      message(verify(mode,current().rows,form.elements.namedItem('sum').value,form.elements.namedItem('conclusion').value));
+    });
+    show();
+  }
+  return {mount,measure,verify};
+})();
+
 const DischoolOpticsLab = (() => {
   const focal = 10;
   const itemHeight = 5;
   const format = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1});
   const modes = {
     focal:{label:'Фокус и оптическая сила',title:'Измерь фокусное расстояние линзы',instruction:'Получив резкое изображение, добейся, чтобы оно было размером с предмет. Запиши расстояния и найди фокусное расстояние и оптическую силу.'},
-    image:{label:'Свойства изображения',title:'Сравни изображения на экране',instruction:'Получив резкое изображение, запиши измерения для двух положений предмета: в 15 и в 30 см от линзы. Сравни ориентацию и размер изображений.'}
+    image:{label:'Свойства изображения',title:'Сравни изображения на экране',instruction:'Получив резкое изображение, запиши измерения для двух положений предмета: в 15 и в 30 см от линзы. Сравни ориентацию и размер изображений.'},
+    stacked:{label:'Две линзы',title:'Как меняется фокус двух сложенных линз?',instruction:'Свет от удалённого окна падает на линзы. Передвинь экран до резкого изображения и запиши расстояние для каждой установки. Сравни обе пары с линзой №2 и вычисли оптическую силу каждой пары. Округли результаты до целых диоптрий.'}
   };
   function observe(object, screen, focus=focal) {
     const image = object > focus ? focus*object/(object-focus) : Infinity;
@@ -2618,17 +3055,52 @@ const DischoolOpticsLab = (() => {
       'Сравни размер и направление стрелок. Подумай, можно ли получить мнимое изображение на экране.';
   }
 
+  const experiments={
+    '9E8583':{lens:1,distance:30,error:.4, lamp:true},'E0C08D':{lens:2,distance:15,error:.4,lamp:true},
+    '69AA4B':{lens:2,error:.2},'47F533':{lens:1,error:.2},
+    'FEF34F':{lens:1,distance:15,error:.4,lamp:true},'848427':{lens:1,distance:15,error:.2},
+    '005C5C':{lens:2,distance:15,error:.2},'9F5CCB':{lens:1,distance:18,error:.2},
+    '8444CF':{lens:2,distance:18,error:.2},'29449B':{lens:1,distance:30,error:.2},
+    'B00E35':{lens:2,distance:8,error:.2},DF7CDA:{lens:2,distance:7.5,error:.4,lamp:true}
+  };
+  function verifyDistant(rows,answers){
+    const row=rows.find(item=>item.sharp);
+    if(!row)return 'Запиши расстояние от линзы до экрана, когда изображение окна резкое.';
+    if(answers.formula!=='inverse')return 'Выбери формулу оптической силы через фокусное расстояние.';
+    return parse(answers.focus)===row.screen && Math.abs(parse(answers.power)-100/row.screen)<.005 ? 'Верно.' :
+      'Укажи показание из журнала в сантиметрах. Для оптической силы переведи его в метры и найди обратную величину.';
+  }
+  const assemblies={
+    first:{label:'Линза №1',focus:focal},
+    second:{label:'Линза №2',focus:5},
+    twoConverging:{label:'Линзы №1 и №2',focus:1/(1/focal+1/5)},
+    mixed:{label:'Линзы №2 и №3',focus:1/(1/5-1/7.5)}
+  };
+  function verifyStacked(rows,answers){
+    if(!Object.keys(assemblies).every(id=>rows.has(id)))return 'Запиши резкое изображение для каждой из четырёх установок.';
+    const base=rows.get('second').screen;
+    for(const id of ['twoConverging','mixed']){
+      const distance=rows.get(id).screen;
+      if(parse(answers[id])!==Math.round(100/distance))return 'Раздели 100 на измеренное фокусное расстояние в сантиметрах и округли оптическую силу до целых.';
+      const direction=distance<base?'closer':'further';
+      if(answers[id+'Focus']!==direction)return 'Сравни расстояние для каждой пары с расстоянием для линзы №2.';
+    }
+    return 'Верно. Оптические силы двух тонких линз, сложенных вплотную, складываются. Рассеивающая линза уменьшает общую оптическую силу.';
+  }
+  const directionOptions='<option value="">Выбери положение</option><option value="closer">Ближе к линзам</option><option value="further">Дальше от линз</option>';
   function mount(root,{fipi}={}) {
-    const lensNumber=fipi?.id==='E0C08D'?2:1, focus=lensNumber===2?5:focal;
-    const objectDistance=lensNumber===2?15:30;
+    const experiment=experiments[fipi?.id], fipiDistant=fipi?.mode==='focal';
+    const lensNumber=experiment?.lens||1, focus=lensNumber===2?5:focal;
+    const objectDistance=experiment?.distance||30;
+    const uncertainty=experiment?' ± '+format.format(experiment.error):'';
 
     root.classList.add('physics-lab','optics-lab');
     root.innerHTML=`
       <div class="physics-modes" role="group" aria-label="Лабораторная работа" ${fipi?'hidden':''}>${Object.entries(modes).map(([id,mode])=>'<button type="button" data-mode="'+id+'" aria-pressed="false">'+mode.label+'</button>').join('')}</div>
-      <section class="physics-intro"><h2 data-title></h2><p data-instruction></p><p class="physics-source">${fipi?'Симуляция задания №17 · '+fipi.id:'Авторская практика · формат №17 ОГЭ'}</p>${fipi?'<p class="physics-source">Погрешность измерения расстояний ±4 мм.</p>':''}</section>
+      <section class="physics-intro"><h2 data-title></h2><p data-instruction></p><p class="physics-source">${fipi?'Симуляция задания №17 · '+fipi.id:'Авторская практика · формат №17 ОГЭ'}</p>${experiment?'<p class="physics-source">Погрешность измерения расстояний ±'+format.format(experiment.error*10)+' мм.</p>':''}</section>
       <div class="physics-layout">
         <section class="physics-scene optics-scene" aria-label="Оптическая скамья">
-          <div class="optics-legend"><span>Предмет · ${itemHeight} см</span><span>${fipi?'Линза №'+lensNumber:'Линза'}</span><span>Экран</span></div>
+          <div class="optics-legend"><span data-light-label></span><span data-lens-label></span><span>Экран</span></div>
           <svg class="optics-bench" viewBox="0 0 360 174" aria-hidden="true">
             <path class="optics-axis" d="M9 85H351"/>
             <path class="optics-scale" d="M10 142H350"/>
@@ -2636,16 +3108,19 @@ const DischoolOpticsLab = (() => {
             <defs><clipPath id="ds-optics-rail"><rect x="9" y="12" width="342" height="123"/></clipPath></defs>
             <g clip-path="url(#ds-optics-rail)"><path class="optics-light" data-ray-central/><path class="optics-light" data-ray-parallel/></g>
             <path class="optics-lens" d="M150 31Q174 85 150 139Q126 85 150 31Z"/>
+            <path class="optics-lens" data-stacked-lens hidden/>
             <path class="optics-object" data-object-arrow/>
             <path class="optics-screen" data-screen-line/>
             <path class="optics-image" data-image-arrow/>
             <circle class="optics-blur" data-spot r="0"/>
           </svg>
+          ${fipi?'':'<label class="optics-assembly" hidden>Установка<select data-assembly>'+
+            Object.entries(assemblies).map(([id,model])=>'<option value="'+id+'">'+model.label+'</option>').join('')+'</select></label>'}
           <label class="optics-position" ${fipi?'hidden':''}>Предмет до линзы <strong data-object-value>30 см</strong>
-            <input data-object type="range" min="5" max="35" value="${objectDistance}" aria-label="Расстояние от предмета до линзы">
+            <input data-object type="range" min="5" max="35" step="${fipi?0.5:1}" value="${objectDistance}" aria-label="Расстояние от предмета до линзы">
           </label>
           <label class="optics-position">Линза до экрана <strong data-screen-value>28 см</strong>
-            <input data-screen type="range" min="5" max="50" step="${lensNumber===2?0.5:1}" value="28" aria-label="Расстояние от линзы до экрана">
+            <input data-screen type="range" min="${fipiDistant?2:5}" max="50" step="${experiment?.error===.2?0.1:lensNumber===2?0.5:1}" value="28" aria-label="Расстояние от линзы до экрана">
           </label>
           <p data-observation></p>
         </section>
@@ -2656,21 +3131,26 @@ const DischoolOpticsLab = (() => {
           </div>
           <div class="physics-table">
             <table><caption>Журнал резких изображений</caption>
-            <thead><tr><th scope="col">Предмет, см</th><th scope="col">Экран, см</th><th scope="col">Изображение, см</th></tr></thead>
+            <thead><tr></tr></thead>
             <tbody></tbody></table>
           </div>
           <form class="physics-answer">
             <label data-for="focal">Фокусное расстояние, см<input type="text" inputmode="decimal" name="focus"></label>
             <label data-for="focal">Оптическая сила, дптр<input type="text" inputmode="decimal" name="power"></label>
+            ${fipiDistant?'<label data-for="focal">Формула<select name="formula"><option value="">Выбери формулу</option><option value="inverse">D = 1/F</option><option value="twice">D = 2F</option></select></label>':''}
             <label data-for="image" data-near>Размер при 15 см<select name="near">${sizeOptions}</select></label>
             <label data-for="image">${fipi?'Размер изображения':'Размер при 30 см'}<select name="far">${sizeOptions}</select></label>
             <label data-for="image">${fipi?'Ориентация изображения':'Ориентация обоих изображений'}<select name="direction">
               <option value="">Выбери ориентацию</option><option value="upright">Прямые</option><option value="inverted">Перевёрнутые</option>
             </select></label>
-            ${fipi?`<label>Вид изображения<select name="type">
+            ${fipi&&!fipiDistant?`<label>Вид изображения<select name="type">
               <option value="">Выбери вид</option><option value="real">Действительное</option>
               <option value="virtual">Мнимое</option>
             </select></label>`:''}
+            <label data-for="stacked" hidden>Оптическая сила линз №1 и №2, дптр<input type="text" inputmode="decimal" name="twoConverging"></label>
+            <label data-for="stacked" hidden>Фокус линз №1 и №2 относительно линзы №2<select name="twoConvergingFocus">${directionOptions}</select></label>
+            <label data-for="stacked" hidden>Оптическая сила линз №2 и №3, дптр<input type="text" inputmode="decimal" name="mixed"></label>
+            <label data-for="stacked" hidden>Фокус линз №2 и №3 относительно линзы №2<select name="mixedFocus">${directionOptions}</select></label>
             <button>Проверить ответ</button>
           </form>
           <p role="status"></p>
@@ -2679,63 +3159,94 @@ const DischoolOpticsLab = (() => {
     const q=selector=>root.querySelector(selector);
     const object=q('[data-object]'),screen=q('[data-screen]'),status=q('[role=status]'),form=q('form');
     const record=q('[data-record]'),clear=q('[data-clear]');
-    const logs={focal:new Map(),image:new Map()};
-    let selected=fipi?'image':'focal';
-    const current=()=>observe(Number(object.value),Number(screen.value),focus);
+    const assembly=q('[data-assembly]'), secondLens=q('[data-stacked-lens]');
+    const logs={focal:new Map(),image:new Map(),stacked:new Map()};
+    let selected=fipi?.mode||'focal';
+    const stacked=()=>selected==='stacked';
+    const distant=()=>fipiDistant||stacked();
+    const current=()=>{
+      const activeAssembly=stacked()?assembly.value:'';
+      const activeFocus=activeAssembly?assemblies[activeAssembly].focus:focus;
+      const reading=observe(Number(object.value),Number(screen.value),activeFocus);
+      if(distant())reading.sharp=Math.abs(reading.screen-activeFocus)<=.050001;
+      return {...reading,focus:activeFocus,assembly:activeAssembly};
+    };
     const axis=85,lens=150,objectHeight=itemHeight*5,units=3.7;
     const arrow=(x,y)=>'M'+x+' '+axis+'V'+y+'m-4 '+(y>axis?-5:5)+'l4 '+(y>axis?5:-5)+' 4 '+(y>axis?-5:5);
     function drawBench() {
-      const reading=current();
-      const left=lens-reading.object*units,right=lens+reading.screen*units;
-      const top=axis-objectHeight;
-      const central=axis+objectHeight*reading.screen/reading.object;
-      const parallel=top+objectHeight*reading.screen/focus;
-      q('[data-ray-central]').setAttribute('d','M'+left+' '+top+'L'+right+' '+central);
+      const reading=current(), isDistant=distant();
+      const left=isDistant?12:lens-reading.object*units,right=lens+reading.screen*units;
+      const top=axis-objectHeight, bottom=axis+objectHeight;
+      const central=isDistant?bottom-objectHeight*reading.screen/reading.focus:axis+objectHeight*reading.screen/reading.object;
+      const parallel=top+objectHeight*reading.screen/reading.focus;
+      q('[data-ray-central]').setAttribute('d',isDistant?'M'+left+' '+bottom+'H'+lens+'L'+right+' '+central:
+        'M'+left+' '+top+'L'+right+' '+central);
       q('[data-ray-parallel]').setAttribute('d','M'+left+' '+top+'H'+lens+'L'+right+' '+parallel);
-      q('[data-object-arrow]').setAttribute('d',arrow(left,top));
+      q('[data-object-arrow]').setAttribute('d',isDistant?'':arrow(left,top));
       q('[data-screen-line]').setAttribute('d','M'+right+' 27V135');
-      q('[data-image-arrow]').setAttribute('d',reading.sharp ? arrow(right,Math.min(135,central)) : '');
+      q('[data-image-arrow]').setAttribute('d',reading.sharp&&!isDistant ? arrow(right,Math.min(135,central)) : '');
       const spot=q('[data-spot]');
       spot.setAttribute('cx',right);
       spot.setAttribute('cy',Math.min(132,(central+parallel)/2));
-      spot.setAttribute('r',reading.sharp ? 0 : Math.min(9,Math.max(3,Math.abs(central-parallel)/2)));
-      q('[data-object-value]').textContent=reading.object+' см';
+      spot.setAttribute('r',reading.sharp ? (isDistant?2:0) : Math.min(9,Math.max(3,Math.abs(central-parallel)/2)));
+      const pair=reading.assembly==='twoConverging'||reading.assembly==='mixed';
+      secondLens.toggleAttribute('hidden',!pair);
+      if(pair)secondLens.setAttribute('d',reading.assembly==='mixed'?
+        'M154 31h9Q155 85 163 139h-9Q162 85 154 31Z':'M157 31Q181 85 157 139Q133 85 157 31Z');
+      q('[data-light-label]').textContent=isDistant?'Свет издалека':'Предмет · '+itemHeight+' см';
+      q('[data-lens-label]').textContent=reading.assembly?assemblies[reading.assembly].label:fipi?'Линза №'+lensNumber:'Линза';
+      q('[data-object-value]').textContent=format.format(reading.object)+' см';
       q('[data-screen-value]').textContent=format.format(reading.screen)+' см';
-      object.setAttribute('aria-valuetext',reading.object+' см');
+      object.setAttribute('aria-valuetext',format.format(reading.object)+' см');
       screen.setAttribute('aria-valuetext',format.format(reading.screen)+' см');
       const message=reading.sharp ? 'Изображение резкое.' :
-        reading.object<=focus ? 'Резкого изображения при таком положении предмета на экране нет.' : 'Изображение размыто. Передвинь экран.';
+        !isDistant&&reading.object<=reading.focus ? 'Резкого изображения при таком положении предмета на экране нет.' : 'Изображение размыто. Передвинь экран.';
       q('[data-observation]').textContent=message;
       record.disabled=!reading.sharp;
     }
     function drawTable() {
       const rows=Array.from(logs[selected].values());
       clear.disabled=!rows.length;
-      q('tbody').innerHTML=rows.length ? rows.map(row=>'<tr><td>'+row.object+(fipi?' ± 0,4':'')+'</td><td>'+format.format(row.screen)+(fipi?' ± 0,4':'')+
-        '</td><td>'+format.format(row.height)+'</td></tr>').join('') : '<tr><td colspan="3">Пока нет измерений</td></tr>';
+      const headers=stacked()?['Установка','Линза до экрана, см']:fipiDistant?['Линза до экрана, см']:['Предмет, см','Экран, см','Изображение, см'];
+      q('thead tr').innerHTML=headers.map(title=>'<th scope="col">'+title+'</th>').join('');
+      q('tbody').innerHTML=rows.length ? rows.map(row=>{
+        const measured=format.format(row.screen)+(stacked()?' ± 0,2':uncertainty);
+        return '<tr>'+(stacked()?'<th scope="row">'+assemblies[row.assembly].label+'</th><td>'+measured+'</td>':
+          fipiDistant?'<td>'+measured+'</td>':'<td>'+format.format(row.object)+uncertainty+'</td><td>'+measured+
+          '</td><td>'+format.format(row.height)+'</td>')+'</tr>';
+      }).join('') : '<tr><td colspan="'+headers.length+'">Пока нет измерений</td></tr>';
     }
     function showMode(id) {
       selected=id;
+      root.dataset.opticsMode=id;
       const mode=modes[id];
       root.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===id)));
       root.querySelectorAll('[data-for]').forEach(label=>{label.hidden=label.dataset.for!==id||Boolean(fipi&&label.hasAttribute('data-near'));});
-      q('[data-title]').textContent=fipi?'Определи свойства изображения':mode.title;
-      q('[data-instruction]').textContent=fipi?'Лампа закреплена в '+objectDistance+' см от собирающей линзы №'+lensNumber+'. Передвинь экран до резкого изображения, запиши расстояния с погрешностями и опиши изображение. Для полного ответа зарисуй установку.':mode.instruction;
+      q('[data-title]').textContent=fipiDistant?'Измерь оптическую силу линзы':fipi?'Определи свойства изображения':mode.title;
+      q('[data-instruction]').textContent=fipiDistant?'Свет от удалённого окна падает на линзу №'+lensNumber+'. Передвинь экран до резкого изображения. Запиши измерение с погрешностью, вычисли оптическую силу и зарисуй ход лучей.':fipi?(experiment.lamp?'Лампа закреплена в ':'Предмет закреплён в ')+objectDistance+' см от собирающей линзы №'+lensNumber+'. Передвинь экран до резкого изображения, запиши расстояния с погрешностями и опиши изображение. Для полного ответа зарисуй установку.':mode.instruction;
+      object.closest('label').hidden=Boolean(fipi)||stacked();
+      if(assembly){
+        assembly.closest('label').hidden=!stacked();
+        screen.min=stacked()?2:5;
+        screen.step=stacked()?.1:1;
+      }
       status.textContent='';
+      drawBench();
       drawTable();
     }
     q('[data-observation]').id='ds-optics-observation';
     [object,screen].forEach(input=>input.setAttribute('aria-describedby','ds-optics-observation'));
     root.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>showMode(button.dataset.mode)));
-    [object,screen].forEach(input=>input.addEventListener('input',()=>{
+    [object,screen,assembly].filter(Boolean).forEach(input=>input.addEventListener('input',()=>{
       status.textContent='';
       drawBench();
     }));
     record.addEventListener('click',()=>{
       const reading=current();
       if(!reading.sharp)return;
-      const exists=logs[selected].has(reading.object);
-      logs[selected].set(reading.object,reading);
+      const key=reading.assembly||reading.object;
+      const exists=logs[selected].has(key);
+      logs[selected].set(key,reading);
       drawTable();
       status.textContent=exists ? 'Это измерение уже в журнале.' : 'Измерение записано.';
     });
@@ -2748,12 +3259,156 @@ const DischoolOpticsLab = (() => {
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const rows=Array.from(logs[selected].values()), answers=Object.fromEntries(new FormData(form));
-      status.textContent=fipi?verifyFipi(rows,answers):verify(selected,rows,answers);
+      status.textContent=stacked()?verifyStacked(logs[selected],answers):fipiDistant?verifyDistant(rows,answers):fipi?verifyFipi(rows,answers):verify(selected,rows,answers);
     });
     showMode(selected);
-    drawBench();
   }
   return {mount,observe,verify,verifyFipi};
+})();
+
+const DischoolRefractionLab=(()=>{
+  const radians=Math.PI/180, glassIndex=1.5, expectedAngles=[30,45,60];
+  const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+  const fmt=value=>format.format(value);
+  const number=raw=>raw?.trim()?Number(raw.trim().replace(',','.')):NaN;
+  function observe(angle){
+    const refracted=Math.asin(Math.sin(angle*radians)/glassIndex)/radians;
+    return {angle,refracted,reading:Math.round(refracted)};
+  }
+  function verify(rows,answers){
+    if(!expectedAngles.every(angle=>rows.has(angle)))return 'Запиши измерения при 30°, 45° и 60°.';
+    if(answers.conclusion!=='increase')return 'Сравни углы преломления в трёх строках журнала.';
+    const mean=expectedAngles.reduce((sum,angle)=>sum+Math.sin(angle*radians)/Math.sin(rows.get(angle)*radians),0)/expectedAngles.length;
+    const index=number(answers.index);
+    if(!Number.isFinite(index)||Math.abs(index-mean)>.0050001){
+      return 'Для каждой строки раздели синус угла падения на синус угла преломления. Затем усредни результаты.';
+    }
+    return 'Верно. Угол преломления растёт с углом падения, а отношение их синусов для этого стекла остаётся примерно постоянным.';
+  }
+
+  const cx=160,cy=122;
+  function point(angle,radius,sign){
+    const x=sign*radius*Math.sin(angle*radians), y=sign*radius*Math.cos(angle*radians);
+    return [cx+x,cy+y];
+  }
+  const rule=Array.from({length:181},(_,i)=>i-90).map(angle=>[-1,1].map(sign=>{
+    const a=point(angle,97,sign), b=point(angle,angle%10===0?88:angle%5===0?91:95,sign);
+    const label=point(angle,109,sign);
+    return '<path'+(angle%5!==0?' class="refraction-minor"':'')+' d="M'+a.join(' ')+'L'+b.join(' ')+'"/>'+
+      (angle%30===0&&Math.abs(angle)!==90?'<text x="'+label[0]+'" y="'+label[1]+'">'+Math.abs(angle)+'</text>':'');
+  }).join('')).join('');
+  function arc(angle,radius,sign){
+    return 'M'+point(0,radius,sign).join(' ')+'A'+radius+' '+radius+' 0 0 0 '+point(angle,radius,sign).join(' ');
+  }
+
+  function mount(root){
+    root.classList.add('physics-lab','refraction-lab');
+    root.innerHTML=`
+      <section class="physics-intro">
+        <h2>Как луч преломляется в стекле?</h2>
+        <p>Направь луч на центр плоской грани полуцилиндра. При углах падения 30°, 45° и 60° измерь угол преломления от нормали и запиши его в журнал. По трём измерениям определи средний показатель преломления стекла, округли до сотых и сделай вывод.</p>
+        <p class="physics-source">Авторская практика · комплект №4</p>
+      </section>
+      <div class="physics-layout">
+        <section class="physics-scene refraction-scene" aria-label="Транспортир и стеклянный полуцилиндр">
+          <div class="refraction-key"><span>Падающий луч</span><span>Преломлённый луч</span></div>
+          <svg class="refraction-dial" viewBox="0 0 320 250" aria-hidden="true">
+            <circle class="refraction-ring" cx="160" cy="122" r="97"/>
+            <g class="refraction-rule">${rule}</g>
+            <path class="refraction-glass" d="M78 122a82 82 0 0 0 164 0Z"/>
+            <path class="refraction-normal" d="M160 25v194"/>
+            <text class="refraction-word" x="221" y="13">нормаль</text>
+            <text class="refraction-word" x="264" y="114">воздух</text>
+            <text class="refraction-word" x="264" y="138">стекло</text>
+            <path class="refraction-in" data-refraction-in/>
+            <path class="refraction-out" data-refraction-out/>
+            <path class="refraction-in" data-refraction-arc-in/>
+            <path class="refraction-out" data-refraction-arc-out/>
+            <circle class="refraction-origin" cx="160" cy="122" r="3"/>
+          </svg>
+          <label class="refraction-angle">Угол падения <strong data-refraction-angle>30°</strong>
+            <input type="range" min="0" max="75" step="1" value="30" aria-label="Угол падения">
+          </label>
+          <details class="refraction-reading">
+            <summary>Цифровое считывание транспортира</summary>
+            <p>Угол преломления <strong data-refraction-reading></strong></p>
+          </details>
+        </section>
+        <section class="physics-work" aria-label="Измерения и ответы">
+          <form class="physics-answer" data-refraction-record>
+            <label>Измеренный угол преломления, °<input type="text" inputmode="decimal" name="angle"></label>
+            <div class="physics-actions"><button>Записать измерение</button>
+              <button type="button" data-refraction-clear disabled>Очистить журнал</button></div>
+          </form>
+          <div class="physics-table">
+            <table><caption>Журнал измерений</caption>
+            <thead><tr><th scope="col">Угол падения</th><th scope="col">Угол преломления</th></tr></thead><tbody></tbody></table>
+          </div>
+          <form class="physics-answer" data-refraction-answer>
+            <label>Показатель преломления<input type="text" inputmode="decimal" name="index"></label>
+            <label>Что происходит с углом преломления при увеличении угла падения?<select name="conclusion">
+              <option value="">Выбери вывод</option><option value="increase">Увеличивается</option>
+              <option value="same">Остаётся тем же</option><option value="decrease">Уменьшается</option>
+            </select></label>
+            <button>Проверить вывод</button>
+          </form>
+          <p role="status"></p>
+        </section>
+      </div>`;
+    const q=selector=>root.querySelector(selector);
+    const angle=q('input[type=range]'), measuring=q('[data-refraction-record]'), answer=q('[data-refraction-answer]');
+    const input=measuring.elements.namedItem('angle'), status=q('[role=status]'), clear=q('[data-refraction-clear]');
+    const rows=new Map();
+    const current=()=>observe(Number(angle.value));
+    function draw(){
+      const row=current();
+      const incoming=point(row.angle,95,-1);
+      const exit=point(row.refracted,107,1);
+      q('[data-refraction-in]').setAttribute('d','M'+incoming.join(' ')+'L'+cx+' '+cy);
+      q('[data-refraction-out]').setAttribute('d','M'+cx+' '+cy+'L'+exit.join(' '));
+      q('[data-refraction-arc-in]').setAttribute('d',arc(row.angle,32,-1));
+      q('[data-refraction-arc-out]').setAttribute('d',arc(row.refracted,39,1));
+      q('[data-refraction-angle]').textContent=row.angle+'°';
+      q('[data-refraction-reading]').textContent=row.reading+'°';
+      angle.setAttribute('aria-valuetext',row.angle+' градусов');
+    }
+    function renderLog(){
+      clear.disabled=!rows.size;
+      q('tbody').innerHTML=rows.size ? Array.from(rows).sort((a,b)=>a[0]-b[0]).map(([a,b])=>
+        '<tr><th scope="row">'+a+'°</th><td>'+fmt(b)+'°</td></tr>').join(''):'<tr><td colspan="2">Пока нет измерений</td></tr>';
+    }
+    angle.addEventListener('input',()=>{
+      input.value='';
+      status.textContent='';
+      draw();
+    });
+    measuring.addEventListener('submit',event=>{
+      event.preventDefault();
+      const {reading,angle:incident}=current(), value=number(input.value);
+      if(!Number.isInteger(value)||value<0||value>90||Math.abs(value-reading)>1){
+        status.textContent='Уточни угол преломления по шкале от нормали. Записывай с точностью до одного градуса.';
+        return;
+      }
+      rows.set(incident,value);
+      renderLog();
+      status.textContent='Измерение записано.';
+    });
+    clear.addEventListener('click',()=>{
+      rows.clear();
+      measuring.reset();
+      answer.reset();
+      renderLog();
+      input.focus();
+      status.textContent='Журнал очищен.';
+    });
+    answer.addEventListener('submit',event=>{
+      event.preventDefault();
+      status.textContent=verify(rows,Object.fromEntries(new FormData(answer)));
+    });
+    draw();
+    renderLog();
+  }
+  return {mount,observe,verify};
 })();
 
 const DischoolForcesLab = (() => {
@@ -2763,6 +3418,7 @@ const DischoolForcesLab = (() => {
     elastic:{label:'Закон Гука',title:'Как сила упругости зависит от удлинения?',task:'Запиши показания без груза и с тремя разными грузами. По точкам на графике определи, как сила упругости зависит от удлинения.'},
     friction:{label:'Коэффициент трения',title:'Измерь коэффициент трения скольжения',task:'Равномерно протяни каретку динамометром по горизонтальной рейке. Запиши показания и вычисли коэффициент трения.' ,answer:'Коэффициент трения'},
     load:{label:'Трение и нагрузка',title:'Как нагрузка влияет на силу трения?',task:'Для каждой из трёх нагрузок равномерно протяни каретку и запиши показания. По графику определи зависимость силы трения от силы нормальной реакции.'},
+    surface:{label:'Трение и поверхность',title:'Как поверхность влияет на силу трения?',task:'Равномерно протяни один и тот же брусок по рейке А и по покрытию Б. Запиши два измерения при одинаковой нагрузке и сравни показания динамометра.'},
     work:{label:'Работа трения',title:'Вычисли работу силы трения',task:'Выбери нормальную реакцию 3 Н и путь 50 см. Равномерно протяни каретку, запиши показания и вычисли работу силы трения с учётом её направления.',answer:'Работа силы трения, Дж'}
   };
   const isSpring=mode=>mode==='spring'||mode==='elastic';
@@ -2770,12 +3426,13 @@ const DischoolForcesLab = (() => {
   const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
   const fmt=value=>format.format(value);
 
-  function observe(mode, load, distance) {
+  function observe(mode, load, distance, surface='A') {
     if(isSpring(mode)){
       const extension=100*load/stiffness;
       return {x:extension,y:load,length:unloaded+extension};
     }
-    return {x:load,y:load*coefficient,distance,work:-load*coefficient*distance/100};
+    const friction=load*(mode==='surface'&&surface==='B'?0.6:coefficient);
+    return {x:load,y:friction,distance,work:-friction*distance/100,surface};
   }
 
   function verify(mode, rows, answers) {
@@ -2789,6 +3446,10 @@ const DischoolForcesLab = (() => {
       const count=new Set(rows.filter(row=>row.x>0).map(row=>row.x)).size;
       if(count<3 || (isSpring(mode)&&!rows.some(row=>row.x===0)))return 'Запиши все требуемые измерения для графика.';
       return answers.conclusion==='direct' ? 'Верно. По измерениям получилась прямая пропорциональность.' : 'Посмотри, как изменяется сила между соседними точками.';
+    }
+    if(mode==='surface'){
+      if(!rows.some(a=>a.surface==='A'&&rows.some(b=>b.surface==='B'&&a.x===b.x)))return 'Запиши показания для А и Б при одинаковой нагрузке.';
+      return answers.surfaceConclusion==='rough'?'Верно. При одинаковой нагрузке сила трения на покрытии Б больше.':'Сравни показания динамометра при одной и той же нагрузке.';
     }
     if(mode==='work'){
       const row=rows.find(row=>row.x===3&&row.distance===50);
@@ -2806,35 +3467,79 @@ const DischoolForcesLab = (() => {
     return {loads,surface,x:normal,y:friction,distance,work:-friction*distance/100};
   }
 
-  function verifyFipi(rows,answers) {
-    const target=rows.find(row=>row.loads===3&&row.surface==='B'&&row.distance===17);
-    if(!target)return 'Запиши измерение с тремя грузами на поверхности Б при перемещении на 17 см.';
+  const frictionWork={
+    '02C1F2':{loads:3,surface:'B',distance:17,error:'0,1'},'6C211E':{loads:3,surface:'B',distance:20,error:'0,1'},
+    '3CC317':{loads:2,surface:'B',distance:16,error:'0,1'},'119783':{loads:2,surface:'B',distance:12,error:'0,1'},
+    '811764':{loads:2,surface:'A',distance:15,error:'0,02'},'6295C5':{loads:3,surface:'A',distance:18,error:'0,02'},
+    '4F473E':{loads:3,surface:'A',distance:22,error:'0,02'},'ABE43B':{loads:2,surface:'A',distance:20,error:'0,02'}
+  };
+  function verifyFipi(rows,answers,experiment=frictionWork['02C1F2']) {
+    const {loads,surface,distance}=experiment;
+    const target=rows.find(row=>row.loads===loads&&row.surface===surface&&row.distance===distance);
+    if(!target)return 'Запиши измерение с '+(loads===3?'тремя':'двумя')+' грузами на поверхности '+(surface==='B'?'Б':'А')+' при перемещении на '+distance+' см.';
     if(answers.formula!=='negative')return 'Сила трения направлена против перемещения. Проверь знак в формуле.';
     const value=Number(String(answers.value).trim().replace('−','-').replace(',','.'));
     return Math.abs(value-target.work)<.005 ? 'Верно.' : 'Умножь измеренную силу на путь в метрах и учти направление силы.';
   }
 
-  const springs={'0CC0F8':{number:1,load:1,stiffness:50,forceError:'0,1'},'D053C4':{number:2,load:6,stiffness:10,forceError:'0,02'}};
-  const weights={0:0,1:1,4:.6,6:.8};
+  const springModels={1:{stiffness:50,forceError:'0,1',dynamometer:2},2:{stiffness:10,forceError:'0,02',dynamometer:1}};
+  const springTasks={'0CC0F8':[1,'1'],'5708CF':[2,'6'],'C80D7E':[1,'1+2+3'],
+    '3487DE':[2,'5'],'8ED1DC':[1,'1+2'],'6C299B':[2,'4'],'97FEAB':[1,'1+2+3']};
+  const springs=Object.fromEntries(Object.entries(springTasks).map(([id,[number,load]])=>[
+    id,{number,load,...springModels[number]}
+  ]));
+  const weights={0:0,1:1,2:1,3:1,4:.6,5:.7,6:.8};
+  const loadName=load=>String(load).split('+').map(number=>'№'+number).join(', ');
+  function springOptions(spring){
+    const loads=spring.number===1?['1','1+2','1+2+3']:['4','5','6'];
+    return '<option value="0">Без груза</option>'+loads.map(load=>'<option value="'+load+'">'+
+      (load.includes('+')?'Грузы ':'Груз ')+loadName(load)+'</option>').join('');
+  }
   function observeSpring(id,load) {
-    const spring=springs[id], force=weights[load], extension=100*force/spring.stiffness;
-    return {load,x:extension,y:force,length:unloaded+extension};
+    const weightsOnSpring=String(load).split('+');
+    const force=weightsOnSpring.reduce((sum,number)=>sum+weights[number],0);
+    const extension=100*force/springs[id].stiffness;
+    return {load:String(load),count:force?weightsOnSpring.length:0,x:extension,y:force,length:unloaded+extension};
   }
 
   function verifySpring(id,rows,answers) {
     const spring=springs[id];
-    if(!rows.some(row=>row.load===0)||!rows.some(row=>row.load===spring.load))return 'Запиши длину без груза и показания для груза №'+spring.load+'.';
+    const initial=rows.find(row=>row.load==='0'), loaded=rows.find(row=>row.load===spring.load);
+    if(!initial||!loaded)return 'Запиши длину без груза и показания с требуемым набором грузов ('+loadName(spring.load)+').';
     if(answers.formula!=='spring')return 'Проверь, как связаны жёсткость, сила и удлинение.';
-    return Number(String(answers.value).trim().replace(',','.'))===spring.stiffness?'Верно.':
+    return Number(String(answers.value).trim().replace(',','.'))===Math.round(100*loaded.y/(loaded.length-initial.length))?'Верно.':
       'Раздели показание динамометра на удлинение в метрах.';
   }
 
+  const sliding={
+    '063A44':{surface:'A',loads:3},'61F344':{surface:'A',loads:1},
+    '646D49':{surface:'B',loads:2},'34F958':{surface:'B',loads:3},
+    '3B6191':{surface:'A',loads:2},'324191':{surface:'A'},'DFD28E':{surface:'B'}
+  };
+  function verifySliding(experiment,rows,answers){
+    if(experiment.loads==null){
+      if(new Set(rows.map(row=>row.loads)).size!==3)return 'Запиши измерения с одним, двумя и тремя грузами.';
+      return answers.conclusion==='direct'?'Верно. Сила трения прямо пропорциональна силе нормального давления.':
+        'Сравни отношения силы трения к весу для всех трёх измерений.';
+    }
+    const row=rows.find(item=>item.loads===experiment.loads);
+    if(!row)return 'Запиши измерение с числом грузов из условия.';
+    if(answers.formula!=='friction')return 'Выбери формулу коэффициента трения.';
+    const value=Number(String(answers.value).trim().replace(',','.'));
+    return Math.abs(value-row.y/row.x)<.005?'Верно.':'Раздели силу трения на вес бруска с грузами.';
+  }
+
   function mount(root,{fipi}={}) {
-    const springExperiment=springs[fipi?.id], frictionExperiment=Boolean(fipi&&!springExperiment);
-    const uncertainties=springExperiment?'Погрешности: сила ±'+springExperiment.forceError+' Н, удлинение ±2 мм.':'Погрешности: сила ±0,1 Н, путь ±0,2 см.';
+    const springExperiment=springs[fipi?.id], slidingExperiment=sliding[fipi?.id];
+    const frictionExperiment=Boolean(fipi&&!springExperiment);
+    const workExperiment=frictionWork[fipi?.id], springGraph=fipi?.mode==='elastic';
+    const slidingSurface=slidingExperiment?.surface;
+    const frictionError=slidingSurface==='A'?'0,02':'0,1';
+    const uncertainties=slidingExperiment?'Погрешности: вес ±0,1 Н, сила трения ±'+frictionError+' Н.':springExperiment?'Погрешности: сила ±'+springExperiment.forceError+' Н, удлинение ±2 мм.':'Погрешности: сила ±'+(workExperiment?.error||'0,1')+' Н, путь ±0,2 см.';
 
 
     root.classList.add('physics-lab','forces-lab');
+    root.classList.toggle('forces-spring-experiment',Boolean(springExperiment));
     root.innerHTML=`
       <div class="physics-modes" role="group" aria-label="Лабораторная работа" ${fipi?'hidden':''}>${Object.entries(modes).map(([id,mode])=>'<button type="button" data-mode="'+id+'" aria-pressed="false">'+mode.label+'</button>').join('')}</div>
       <section class="physics-intro"><h2 data-title></h2><p data-task></p><p class="physics-source">${fipi?'Симуляция задания №17 · '+fipi.id:'Авторская практика · формат №17 ОГЭ'}</p>${fipi?'<p class="physics-source">'+uncertainties+'</p>':''}</section>
@@ -2851,6 +3556,7 @@ const DischoolForcesLab = (() => {
               ${(springExperiment?[0,4,8,12,16]:[0,4,8,12]).map(cm=>'<text class="forces-label" x="216" y="'+(24+cm*(springExperiment?6:8))+'">'+cm+'</text>').join('')}
               <path class="forces-spring" data-coil/>
               <rect class="forces-load" data-weight x="132" width="36" height="22" rx="5"/>
+              ${springExperiment?'<path class="forces-ticks" data-spring-divider/>':''}
               <text class="forces-label" x="244" y="24">см</text>
             </g>
             <g data-friction-bench>
@@ -2868,13 +3574,14 @@ const DischoolForcesLab = (() => {
             </g>
           </svg>
           <div class="forces-controls">
-            <label data-spring-control>${springExperiment?'Груз':'Сила нагрузки'}<select data-spring-load>${springExperiment?'<option value="0">Без груза</option>'+[1,4,6].map(load=>'<option value="'+load+'">Груз №'+load+'</option>').join(''):options([0,.5,1,1.5],'Н')}</select></label>
+            <label data-spring-control>${springExperiment?'Груз':'Сила нагрузки'}<select data-spring-load>${springExperiment?springOptions(springExperiment):options([0,.5,1,1.5],'Н')}</select></label>
             <label data-friction-control>${fipi?'Число грузов':'Сила нормальной реакции'}<select data-friction-load>${fipi?options([1,2,3],''):options([2,3,4],'Н')}</select></label>
-            ${frictionExperiment?'<label>Поверхность<select data-surface><option value="A">А</option><option value="B">Б</option></select></label>':''}
-            <label data-distance-control>Путь каретки<select data-distance>${options(fipi?[10,17,25,50]:[20,35,50],'см')}</select></label>
+            <label data-surface-control hidden>Поверхность<select data-surface><option value="A">Рейка А</option><option value="B">Покрытие Б</option></select></label>
+            <label data-distance-control>Путь каретки<select data-distance>${options(workExperiment?[...new Set([10,17,25,50,workExperiment.distance])].sort((a,b)=>a-b):[20,35,50],'см')}</select></label>
           </div>
-          <div class="physics-actions" data-pull-control><button type="button" data-pull>Протянуть каретку</button>
+          <div class="physics-actions" data-pull-control>${slidingExperiment?'<button type="button" data-weigh>Взвесить брусок</button>':''}<button type="button" data-pull>Протянуть каретку</button>
             <button type="button" data-return disabled>Вернуть на старт</button></div>
+          ${springExperiment?'<div class="physics-actions"><button type="button" data-weigh-spring>Взвесить груз</button></div>':''}
           <p data-observation aria-live="polite"></p>
         </section>
         <section class="physics-work" aria-label="Измерения и ответы">
@@ -2898,10 +3605,14 @@ const DischoolForcesLab = (() => {
               <option value="">Выбери зависимость</option><option value="direct">Прямая пропорциональность</option>
               <option value="inverse">Обратная пропорциональность</option><option value="constant">Сила постоянна</option>
             </select></label>
-            ${fipi?`<label>Формула<select name="formula">
+            ${fipi?.mode&&!isGraph(fipi.mode)?`<label>Формула<select name="formula">
               <option value="">Выбери формулу</option><option value="positive">A = Fтр · s</option>
-              <option value="negative">A = −Fтр · s</option><option value="spring">k = F / Δl</option><option value="ratio">A = Fтр / s</option>
+              <option value="negative">A = −Fтр · s</option><option value="spring">k = F / Δl</option>${slidingExperiment?'<option value="friction">μ = Fтр / N</option>':'<option value="ratio">A = Fтр / s</option>'}
             </select></label>`:''}
+            <label data-surface-answer hidden>Где сила трения больше?<select name="surfaceConclusion">
+              <option value="">Выбери вывод</option><option value="smooth">На рейке А</option>
+              <option value="rough">На покрытии Б</option><option value="equal">Сила одинакова</option>
+            </select></label>
             <button>Проверить ответ</button>
           </form>
           <p role="status"></p>
@@ -2913,38 +3624,54 @@ const DischoolForcesLab = (() => {
     const carriage=q('[data-carriage]'),pull=q('[data-pull]'),reset=q('[data-return]');
     const logs=Object.fromEntries(Object.keys(modes).map(mode=>[mode,new Map()]));
     const answers=Object.fromEntries(Object.keys(modes).map(mode=>[mode,{}]));
-    let selected=frictionExperiment?'work':'spring',pulled=false;
+    let selected=fipi?.mode||'spring',pulled=false,weighedLoad=null;
+    const weighedSpringLoads=new Set();
     const surface=q('[data-surface]');
     const travel=()=>selected==='work'?Number(distance.value):35;
-    const reading=()=>springExperiment?observeSpring(fipi.id,Number(spring.value)):frictionExperiment?observeFipi(Number(friction.value),surface.value,travel()):
-      observe(selected,Number(isSpring(selected)?spring.value:friction.value),travel());
+    const reading=()=>springExperiment?observeSpring(fipi.id,spring.value):frictionExperiment?observeFipi(Number(friction.value),slidingSurface||surface.value,travel()):
+      observe(selected,Number(isSpring(selected)?spring.value:friction.value),travel(),surface.value);
     function drawBench() {
       const row=reading(), hanging=isSpring(selected);
       if(frictionExperiment){
         root.querySelectorAll('[data-stack]').forEach(weight=>weight.toggleAttribute('hidden',Number(weight.dataset.stack)>row.loads));
-        q('[data-track]').classList.toggle('is-rough',row.surface==='B');
       }
-      q('[data-first-label]').textContent=frictionExperiment?'Поверхность':hanging?'Длина пружины':'Нормальная реакция';
-      q('[data-second-label]').textContent=hanging&&!springExperiment?'Сила нагрузки':'Динамометр';
-      q('[data-first]').textContent=frictionExperiment?(row.surface==='B'?'Б':'А'):hanging?fmt(row.length)+' см':fmt(row.x)+' Н';
-      q('[data-second]').textContent=hanging||pulled?fmt(row.y)+' Н':'—';
+      q('[data-track]').classList.toggle('is-rough',(frictionExperiment||selected==='surface')&&row.surface==='B');
+      const weighed=weighedLoad===row.loads;
+      const weigh=q('[data-weigh]');
+      if(weigh)weigh.disabled=weighed;
+      q('[data-first-label]').textContent=slidingExperiment?'Вес бруска с грузами':frictionExperiment?'Поверхность':hanging?'Длина пружины':'Нормальная реакция';
+      const weighSpring=q('[data-weigh-spring]');
+      const springReady=!springExperiment||!row.y||weighedSpringLoads.has(row.load);
+      if(weighSpring){
+        weighSpring.disabled=springReady;
+        weighSpring.textContent=row.count>1?'Взвесить грузы':'Взвесить груз';
+      }
+      q('[data-second-label]').textContent=springExperiment?'Динамометр №'+springExperiment.dynamometer:hanging?'Сила нагрузки':'Динамометр';
+      q('[data-first]').textContent=slidingExperiment?(weighed?fmt(row.x)+' Н':'—'):frictionExperiment?(row.surface==='B'?'Б':'А'):hanging?fmt(row.length)+' см':fmt(row.x)+' Н';
+      q('[data-second]').textContent=(hanging&&springReady)||pulled?fmt(row.y)+' Н':'—';
       const bottom=hanging?20+row.length*(springExperiment?6:8):84;
       q('[data-coil]').setAttribute('d','M150 20V30'+Array.from({length:14},(_,i)=>
         'L'+(i%2===0?139:161)+' '+(34+i*(bottom-38)/14)).join('')+'L150 '+bottom);
       q('[data-weight]').setAttribute('y',bottom);
       q('[data-weight]').toggleAttribute('hidden',!row.y);
+      if(springExperiment){
+        q('[data-weight]').setAttribute('height',row.count>1?row.count*14:22);
+        q('[data-spring-divider]').setAttribute('d',Array.from({length:Math.max(0,row.count-1)},(_,i)=>
+          'M133 '+(bottom+14*(i+1))+'h34').join(''));
+      }
       carriage.style.setProperty('--forces-travel-duration',(travel()*12)+'ms');
       carriage.style.transform='translateX('+(pulled&&!hanging?travel()*3.4:0)+'px)';
       pull.disabled=pulled;
       reset.disabled=!pulled;
-      record.disabled=!hanging&&!pulled;
-      q('[data-observation]').textContent=hanging?'Сними показания после остановки груза.' :
+      record.disabled=hanging?!springReady:!pulled||Boolean(slidingExperiment&&!weighed);
+      q('[data-observation]').textContent=hanging?(springReady?'Сними показания после остановки груза.':'Взвесь выбранные грузы динамометром.') :
+        slidingExperiment&&!weighed?'Взвесь брусок с грузами динамометром.':
         pulled?'Каретка двигалась равномерно. Запиши показания.':'Выбери нагрузку и протяни каретку.';
     }
 
     function drawGraph(rows) {
       const hanging=isSpring(selected);
-      const xMax=hanging?3:4,yMax=hanging?1.5:0.8;
+      const xMax=hanging?(springGraph?6:3):4,yMax=hanging?(springGraph?3:1.5):slidingSurface==='B'?2.4:0.8;
       const x=row=>28+242*row.x/xMax,y=row=>150-130*row.y/yMax;
       const coordinates=rows.slice().sort((a,b)=>a.x-b.x).map(row=>[x(row),y(row)]);
       q('[data-trace]').setAttribute('points',coordinates.map(pair=>pair.join(',')).join(' '));
@@ -2958,16 +3685,18 @@ const DischoolForcesLab = (() => {
     function drawTable() {
       const hanging=isSpring(selected), includePath=selected==='work';
       const rows=Array.from(logs[selected].values());
-      const headings=springExperiment?['Груз','Длина, см','Сила, Н','Удлинение, см']:frictionExperiment?['Грузы и рейка','Трение, Н','Путь, см']:hanging?['Длина, см','Сила, Н']:['Реакция, Н','Трение, Н'];
+      const headings=slidingExperiment?['Грузы','Вес, Н','Трение, Н']:springExperiment?['Груз','Длина, см','Вес, Н','Δl, см']:frictionExperiment?['Грузы и рейка','Трение, Н','Путь, см']:hanging?['Длина, см','Сила, Н']:['Реакция, Н','Трение, Н'];
+      if(selected==='surface')headings.unshift('Поверхность');
       if(includePath&&!frictionExperiment)headings.push('Путь, см');
-      if(selected==='elastic')headings.push('Удлинение, см');
+      if(selected==='elastic'&&!springExperiment)headings.push('Удлинение, см');
       q('thead tr').innerHTML=headings.map(title=>'<th scope="col">'+title+'</th>').join('');
       clear.disabled=!rows.length;
-      q('tbody').innerHTML=rows.length?rows.map(row=>springExperiment?'<tr><td>'+(row.load?'№'+row.load:'—')+'</td><td>'+fmt(row.length)+
+      q('tbody').innerHTML=rows.length?rows.map(row=>springExperiment?'<tr><td>'+(row.load==='0'?'—': '№'+row.load.replace(/\+/g,'·'))+'</td><td>'+fmt(row.length)+
         '</td><td>'+fmt(row.y)+' ± '+springExperiment.forceError+'</td><td>'+fmt(row.x)+' ± 0,2</td></tr>':
+        slidingExperiment?'<tr><td>'+row.loads+'</td><td>'+fmt(row.x)+' ± 0,1</td><td>'+fmt(row.y)+' ± '+frictionError+'</td></tr>':
         frictionExperiment?'<tr><td>'+row.loads+' · '+(row.surface==='B'?'Б':'А')+
-        '</td><td>'+fmt(row.y)+' ± 0,1</td><td>'+fmt(row.distance)+' ± 0,2</td></tr>':
-        '<tr><td>'+fmt(hanging?row.length:row.x)+'</td><td>'+fmt(row.y)+
+        '</td><td>'+fmt(row.y)+' ± '+workExperiment.error+'</td><td>'+fmt(row.distance)+' ± 0,2</td></tr>':
+        '<tr>'+(selected==='surface'?'<td>'+(row.surface==='B'?'Б':'А')+'</td>':'')+'<td>'+fmt(hanging?row.length:row.x)+'</td><td>'+fmt(row.y)+
         (includePath?'</td><td>'+fmt(row.distance):'')+(selected==='elastic'?'</td><td>'+fmt(row.x):'')+'</td></tr>').join(''):'<tr><td colspan="'+headings.length+'">Пока нет измерений</td></tr>';
       if(isGraph(selected))drawGraph(rows);
     }
@@ -2976,11 +3705,19 @@ const DischoolForcesLab = (() => {
       const mode=modes[id], hanging=isSpring(id), graph=isGraph(id);
       root.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===id)));
       q('[data-title]').textContent=mode.title;
-      q('[data-task]').textContent=springExperiment?'Измерь длину пружины №'+springExperiment.number+' без груза. Затем подвесь груз №'+springExperiment.load+' и запиши силу и удлинение с погрешностями. Найди жёсткость и для полного ответа зарисуй установку.':frictionExperiment?'Нагрузи брусок тремя грузами и равномерно протяни его на 17 см по поверхности Б. Запиши показания с погрешностями и вычисли работу силы трения. Для полного ответа зарисуй установку.':mode.task;
+      q('[data-task]').textContent=springGraph?
+        'Измерь длину пружины №1 без нагрузки. Поочерёдно взвесь и подвесь один, два и три груза. Запиши силу и удлинение и сделай вывод по графику. Для полного ответа зарисуй установку.':slidingExperiment?
+        'Работай на поверхности '+(slidingSurface==='A'?'А':'Б')+'. '+(slidingExperiment.loads?
+          'Выбери число грузов: '+slidingExperiment.loads+'. Взвесь брусок с грузами, равномерно протяни его и вычисли коэффициент трения.':
+          'Взвесь брусок и измерь силу трения с одним, двумя и тремя грузами. По данным журнала и графика сформулируй вывод.')+
+        ' Для полного ответа зарисуй установку.':springExperiment?'Измерь длину пружины №'+springExperiment.number+' без нагрузки. Взвесь '+(springExperiment.load.includes('+')?'грузы ':'груз ')+loadName(springExperiment.load)+
+        ' динамометром №'+springExperiment.dynamometer+', подвесь к пружине и запиши показания с погрешностями. Найди жёсткость и зарисуй установку.':workExperiment?'Нагрузи брусок '+(workExperiment.loads===3?'тремя':'двумя')+' грузами и равномерно протяни его на '+workExperiment.distance+' см по поверхности '+(workExperiment.surface==='B'?'Б':'А')+'. Запиши показания с погрешностями, вычисли работу силы трения и зарисуй установку.':mode.task;
       ['[data-spring-bench]','[data-spring-control]'].forEach(selector=>q(selector).toggleAttribute('hidden',!hanging));
       ['[data-friction-bench]','[data-friction-control]','[data-pull-control]'].forEach(selector=>q(selector).toggleAttribute('hidden',hanging));
       q('[data-distance-control]').hidden=id!=='work';
-      q('[data-number-answer]').hidden=graph;
+      q('[data-surface-control]').hidden=Boolean(slidingExperiment)||!frictionExperiment&&id!=='surface';
+      q('[data-surface-answer]').hidden=id!=='surface';
+      q('[data-number-answer]').hidden=graph||id==='surface';
       q('[data-number-answer] span').textContent=mode.answer||'';
       q('[data-graph-answer]').hidden=q('[data-graph]').hidden=!graph;
       for(const field of form.querySelectorAll('[name]'))field.value=answers[id][field.name]||'';
@@ -2994,10 +3731,20 @@ const DischoolForcesLab = (() => {
     }
     root.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>showMode(button.dataset.mode)));
     [spring,friction,distance,surface].filter(Boolean).forEach(select=>select.addEventListener('change',resetRun));
+    q('[data-weigh-spring]')?.addEventListener('click',()=>{
+      weighedSpringLoads.add(spring.value);
+      drawBench();
+      record.focus({preventScroll:true});
+    });
+    q('[data-weigh]')?.addEventListener('click',()=>{
+      weighedLoad=Number(friction.value);
+      drawBench();
+      (pulled?record:pull).focus({preventScroll:true});
+    });
     pull.addEventListener('click',()=>{
       pulled=true;
       drawBench();
-      record.focus({preventScroll:true});
+      (record.disabled?q('[data-weigh]'):record).focus({preventScroll:true});
     });
     reset.addEventListener('click',()=>{
       resetRun();
@@ -3005,7 +3752,7 @@ const DischoolForcesLab = (() => {
     });
     record.addEventListener('click',()=>{
       if(record.disabled)return;
-      const row=reading(), key=springExperiment?row.load:frictionExperiment?row.surface+'/'+row.loads+'/'+row.distance:selected==='work'?row.x+'/'+row.distance:row.x;
+      const row=reading(), key=springExperiment?row.load:frictionExperiment?row.surface+'/'+row.loads+'/'+row.distance:selected==='surface'?row.surface+'/'+row.x:selected==='work'?row.x+'/'+row.distance:row.x;
       const exists=logs[selected].has(key);
       logs[selected].set(key,row);
       drawTable();
@@ -3021,7 +3768,8 @@ const DischoolForcesLab = (() => {
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const rows=Array.from(logs[selected].values()), responses=Object.fromEntries(new FormData(form));
-      status.textContent=springExperiment?verifySpring(fipi.id,rows,responses):frictionExperiment?verifyFipi(rows,responses):verify(selected,rows,responses);
+      status.textContent=springGraph?verify(selected,rows,responses):slidingExperiment?verifySliding(slidingExperiment,rows,responses):
+        springExperiment?verifySpring(fipi.id,rows,responses):workExperiment?verifyFipi(rows,responses,workExperiment):verify(selected,rows,responses);
     });
     showMode(selected);
   }
@@ -3035,18 +3783,28 @@ const DischoolMachinesLab = (() => {
     movable:{label:'Подвижный блок',title:'Найди работу при подъёме подвижным блоком',task:'Равномерно подними груз на 20 см. Запиши показание динамометра и путь свободного конца нити. Вычисли работу силы упругости, с которой динамометр действует на нить.'}
   };
   const targets={fixed:30,movable:20};
-  const fipiHeights={'31A6FD':15,'8E66BE':10};
-  const leverArm=16, balanceForce=2.5;
+  const fipiPulley={'31A6FD':{height:15,loads:2},'8E66BE':{height:10,loads:2},
+    '5D3F1C':{height:12,loads:1},'A272E4':{height:10,loads:2},'2F873E':{height:8,loads:3},
+    'DDEAD8':{height:10,loads:3},'CA255B':{height:25,loads:3},'5D426A':{height:20,loads:1}};
+  const leverExperiments={
+    'A088B4':{pair:16,single:-8,arm:16},
+    '676419':{pair:6,single:-12,arm:6},
+    '4C6928':{pair:10,single:-15,arm:10},
+    '59D421':{pair:12,single:-6,arm:12},
+    '4B7FAA':{pair:18,single:9,arm:18},
+    'A215C0':{pair:8,single:-16,arm:8},
+    '88FF93':{pair:10,single:-5,arm:10}
+  };
   const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
   const fmt=value=>format.format(value);
 
-  function observe(mode, position) {
+  function observe(mode, position, load=2) {
     if(mode==='lever'){
       const leftForce=1.5,leftArm=12,rightForce=1;
       const leftMoment=leftForce*leftArm/100,rightMoment=rightForce*position/100;
       return {position,leftForce,leftArm,rightForce,rightMoment,balance:18-position};
     }
-    const ratio=mode==='movable'?2:1, force=2/ratio, rope=ratio*position;
+    const ratio=mode==='movable'?2:1, force=load/ratio, rope=ratio*position;
     return {position,force,rope,work:force*rope/100};
   }
 
@@ -3064,23 +3822,36 @@ const DischoolMachinesLab = (() => {
       'Умножь показание динамометра на путь свободного конца нити в метрах.';
   }
 
-  function fipiLever(force) {
-    return {position:leverArm,rightForce:force,rightMoment:force*leverArm/100,balance:Math.round((balanceForce-force)*10)};
+  function fipiLever(force,id='A088B4') {
+    // All three loads have a nominal weight of 1 N.
+    const {pair,single,arm}=leverExperiments[id];
+    const balanceForce=(2*pair-single)/arm;
+    return {position:arm,rightForce:force,rightMoment:force*arm/100,balance:Math.round((balanceForce-force)*10)};
+  }
+
+  function hangingLoads(arm,count){
+    const labels=Array.from({length:count},(_,index)=>{
+      const y=30+index*18;
+      return '<rect class="machine-load" x="-14" y="'+y+'" width="28" height="19" rx="4"/>'+
+        '<text class="machine-text" x="0" y="'+(y+13)+'">1 Н</text>';
+    });
+    return '<g transform="translate('+(155+arm*6)+' 76)"><g class="machine-pendant">'+
+      '<path class="machine-rope" d="M0 0v30"/>'+labels.join('')+'</g></g>';
   }
 
   function verifyFipi(mode,rows,answers,height) {
     const lever=mode==='lever';
     const target=rows.find(row=>lever?row.balance===0:row.position===height);
     if(!target)return lever?'Уравновесь рычаг и запиши измерение.':'Запиши измерение при подъёме на '+height+' см.';
-    if(answers.formula!==mode)return 'Проверь формулу для искомой величины.';
+    if(answers.formula!==(lever?'lever':'fixed'))return 'Проверь формулу для искомой величины.';
     const value=Number(String(answers.value).trim().replace(',','.'));
     return Math.abs(value-(lever?target.rightMoment:target.work))<0.00005?'Верно.':
       lever?'Переведи плечо в метры и умножь его на показание динамометра.':'Умножь силу на путь свободного конца нити в метрах.';
   }
 
   function mount(root,{fipi}={}) {
-    const fixedHeight=fipiHeights[fipi?.id], fipiLeverMode=fipi?.mode==='lever';
-    const uncertainties='Погрешности: сила ±0,1 Н, '+(fipiLeverMode?'плечо ±2 мм.':'путь ±0,2 см.');
+    const pulley=fipiPulley[fipi?.id], leverExperiment=leverExperiments[fipi?.id];
+    const uncertainties='Погрешности: сила ±0,1 Н, '+(leverExperiment?'плечо ±2 мм.':'путь ±0,2 см.');
 
     root.classList.add('physics-lab','machines-lab');
     root.innerHTML=`
@@ -3098,10 +3869,10 @@ const DischoolMachinesLab = (() => {
               <g class="machine-beam" data-beam>
                 <rect class="machine-fixture" x="30" y="71" width="250" height="10" rx="4"/>
                 <path class="machine-ticks" d="${Array.from({length:21},(_,i)=>'M'+(35+i*12)+' 71v8').join('')}"/>
-                ${fipiLeverMode?`
-                <g transform="translate(59 76)"><g class="machine-pendant"><path class="machine-rope" d="M0 0v30"/><rect class="machine-load" x="-14" y="30" width="28" height="19" rx="4"/><rect class="machine-load" x="-14" y="48" width="28" height="19" rx="4"/><text class="machine-text" x="0" y="43">1 Н</text><text class="machine-text" x="0" y="61">1 Н</text></g></g>
-                <g transform="translate(107 76)"><g class="machine-pendant"><path class="machine-rope" d="M0 0v30"/><rect class="machine-load" x="-14" y="30" width="28" height="19" rx="4"/><text class="machine-text" x="0" y="43">1 Н</text></g></g>`:`<g transform="translate(83 76)"><g class="machine-pendant"><path class="machine-rope" d="M0 0v31"/><rect class="machine-load" x="-14" y="31" width="28" height="24" rx="5"/><text class="machine-text" x="0" y="47">1,5 Н</text></g></g>`}
-                <g data-load-right><g class="machine-pendant"><path class="machine-rope" d="M0 0v31"/><rect class="machine-load" x="-13" y="31" width="26" height="24" rx="5"/><text class="machine-text" x="0" y="47" data-load-value>1 Н</text></g></g>
+                ${leverExperiment?hangingLoads(-leverExperiment.pair,2)+hangingLoads(leverExperiment.single,1):`<g transform="translate(83 76)"><g class="machine-pendant"><path class="machine-rope" d="M0 0v31"/><rect class="machine-load" x="-14" y="31" width="28" height="24" rx="5"/><text class="machine-text" x="0" y="47">1,5 Н</text></g></g>`}
+                <g data-load-right><g class="machine-pendant">${leverExperiment?
+                  '<path class="machine-applied" d="M0 -47v41m-5-7 5 7 5-7"/><text class="machine-mark" x="9" y="-25">F</text>':
+                  '<path class="machine-rope" d="M0 0v31"/><rect class="machine-load" x="-13" y="31" width="26" height="24" rx="5"/><text class="machine-text" x="0" y="47" data-load-value>1 Н</text>'}</g></g>
               </g>
               <circle class="machine-shaft" cx="155" cy="76" r="4"/>
             </g>
@@ -3112,7 +3883,7 @@ const DischoolMachinesLab = (() => {
               <path class="machine-rope" data-rope/>
               <path class="machine-rope" data-load-hanger/>
               <rect class="machine-load" data-body width="30" height="22" rx="4"/>
-              ${fixedHeight?'<path class="machine-ticks" data-load-divider/>':''}
+              ${pulley?'<path class="machine-ticks" data-load-divider/>':''}
               <g data-meter><rect class="machine-meter" x="-9" width="18" height="26" rx="6"/><path class="machine-ticks" d="M-4 6h8m-8 7h8m-8 7h8"/></g>
             </g>
           </svg>
@@ -3146,15 +3917,15 @@ const DischoolMachinesLab = (() => {
     const drafts={lever:{},fixed:{},movable:{}};
     const positions={lever:10,fixed:0,movable:0};
     let selected=fipi?.mode||'lever';
-    const current=()=>fipiLeverMode?fipiLever(Number(slider.value)):observe(selected,Number(slider.value));
+    const current=()=>leverExperiment?fipiLever(Number(slider.value),fipi.id):observe(selected,Number(slider.value),pulley?.loads);
 
     function drawLever(row) {
       const beam=q('[data-beam]');
       const angle=Math.max(-16,Math.min(16,-row.balance*3));
       beam.style.setProperty('--beam-angle',angle+'deg');
       q('[data-load-right]').setAttribute('transform','translate('+(155+row.position*6)+' 76)');
-      q('[data-first]').textContent=fipiLeverMode?'2 × 1 Н и 1 Н':fmt(row.leftForce)+' Н';
-      q('[data-load-value]').textContent=fmt(row.rightForce)+' Н';
+      q('[data-first]').textContent=leverExperiment?fmt(row.position)+' см':fmt(row.leftForce)+' Н';
+      if(!leverExperiment)q('[data-load-value]').textContent=fmt(row.rightForce)+' Н';
       q('[data-second]').textContent=fmt(row.rightForce)+' Н';
       q('[data-observation]').textContent=row.balance===0?'Рычаг в равновесии.':
         row.balance>0?'Левая сторона опустилась.':'Правая сторона опустилась.';
@@ -3176,7 +3947,10 @@ const DischoolMachinesLab = (() => {
       q('[data-rope]').setAttribute('d',rope);
       q('[data-body]').setAttribute('x',moving?140:121);
       q('[data-body]').setAttribute('y',weight);
-      if(fixedHeight)q('[data-load-divider]').setAttribute('d','M123 '+(weight+11)+'h26');
+      if(pulley){
+        const x=moving?142:123;
+        q('[data-load-divider]').setAttribute('d',Array.from({length:pulley.loads-1},(_,i)=>'M'+x+' '+(weight+22*(i+1)/pulley.loads)+'h26').join(''));
+      }
       q('[data-load-hanger]').setAttribute('d',moving?'M155 '+center+'V'+weight:'M155 16V34');
       q('[data-meter]').setAttribute('transform','translate(174 '+(moving?end-23:end)+')');
       q('[data-first]').textContent=row.position?fmt(row.force)+' Н':'—';
@@ -3187,7 +3961,7 @@ const DischoolMachinesLab = (() => {
 
     function drawScene() {
       const row=current();
-      const position=fipiLeverMode?fmt(row.rightForce)+' Н':fmt(row.position)+' см';
+      const position=leverExperiment?fmt(row.rightForce)+' Н':fmt(row.position)+' см';
       slider.setAttribute('aria-valuetext',position);
       q('[data-slider-value]').textContent=position;
       if(selected==='lever')drawLever(row);
@@ -3196,13 +3970,13 @@ const DischoolMachinesLab = (() => {
 
     function drawTable() {
       const lever=selected==='lever', rows=Array.from(logs[selected].values());
-      const headings=fipiLeverMode?['Плечо справа, см','Динамометр, Н']:lever?['Левая сила, Н','Левое плечо, см','Правая сила, Н','Правое плечо, см']:
+      const headings=leverExperiment?['Плечо справа, см','Динамометр, Н']:lever?['Левая сила, Н','Левое плечо, см','Правая сила, Н','Правое плечо, см']:
         ['Подъём, см','Сила, Н','Путь нити, см'];
       q('thead tr').innerHTML=headings.map(title=>'<th scope="col">'+title+'</th>').join('');
       clear.disabled=!rows.length;
       q('tbody').innerHTML=rows.length?rows.map(row=>{
         if(fipi){
-          const measured=fipiLeverMode?[row.position,row.rightForce]:[row.position,row.force,row.rope];
+          const measured=leverExperiment?[row.position,row.rightForce]:[row.position,row.force,row.rope];
           return '<tr>'+measured.map((value,index)=>'<td>'+fmt(value)+(index===1?' ± 0,1':' ± 0,2')+'</td>').join('')+'</tr>';
         }
         const values=lever?[row.leftForce,row.leftArm,row.rightForce,row.position]:[row.position,row.force,row.rope];
@@ -3215,21 +3989,23 @@ const DischoolMachinesLab = (() => {
       const mode=modes[id], lever=id==='lever';
       root.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===id)));
       q('[data-title]').textContent=mode.title;
-      q('[data-task]').textContent=fipiLeverMode?'Два груза закреплены слева в 16 см от оси, третий — в 8 см. Справа приложи силу на плече 16 см и уравновесь рычаг. Запиши показания с погрешностями, затем найди момент этой силы. Для полного ответа зарисуй установку.':
-        fixedHeight?'Подними два груза на '+fixedHeight+' см неподвижным блоком. Запиши силу и путь конца нити с погрешностями, затем найди работу силы упругости. Для полного ответа зарисуй установку.':mode.task;
+      q('[data-task]').textContent=leverExperiment?'Два груза подвешены в '+leverExperiment.pair+' см слева от оси, третий — в '+Math.abs(leverExperiment.single)+
+        ' см '+(leverExperiment.single<0?'слева':'справа')+'. Приложи вниз силу в '+leverExperiment.arm+' см справа от оси и уравновесь рычаг. Запиши показания с погрешностями, затем найди момент этой силы. Для полного ответа зарисуй установку.':
+        pulley?'Подними на '+pulley.height+' см '+['','один груз','два груза','три груза'][pulley.loads]+
+        (id==='movable'?' подвижным':' неподвижным')+' блоком. Запиши силу и путь конца нити с погрешностями, затем найди работу силы упругости. Для полного ответа зарисуй установку.':mode.task;
       q('[data-lever]').toggleAttribute('hidden',!lever);
       q('[data-pulley]').toggleAttribute('hidden',lever);
-      q('[data-first-label]').textContent=fipiLeverMode?'Грузы слева':lever?'Левая сила':'Динамометр';
+      q('[data-first-label]').textContent=leverExperiment?'Плечо приложенной силы':lever?'Левая сила':'Динамометр';
       q('[data-second-label]').textContent=lever?'Правая сила':'Путь конца нити';
-      q('[data-direction]').hidden=!lever||fipiLeverMode;
+      q('[data-direction]').hidden=!lever||leverExperiment;
       q('[data-answer-label]').textContent=lever?'Момент правой силы, Н·м':'Работа силы упругости, Дж';
-      const sliderLabel=fipiLeverMode?'Сила справа':lever?'Правое плечо':'Высота подъёма';
+      const sliderLabel=leverExperiment?'Сила справа':lever?'Правое плечо':'Высота подъёма';
       q('[data-slider-label]').textContent=sliderLabel;
       slider.setAttribute('aria-label',sliderLabel);
-      slider.min=fipiLeverMode ? 0.5 :lever?8:0;
-      slider.max=fipiLeverMode?3.5:lever?20:40;
-      slider.step=fipiLeverMode ? 0.1 :lever?2:5;
-      slider.value=fipiLeverMode?1:positions[id];
+      slider.min=leverExperiment ? 0.5 :lever?8:0;
+      slider.max=leverExperiment?5:lever?20:40;
+      slider.step=leverExperiment ? 0.1 :lever?2:pulley?1:5;
+      slider.value=leverExperiment?1:positions[id];
       for(const field of form.querySelectorAll('[name]'))field.value=drafts[id][field.name]||'';
       status.textContent='';
       drawScene();
@@ -3259,7 +4035,7 @@ const DischoolMachinesLab = (() => {
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const rows=Array.from(logs[selected].values()), answers=Object.fromEntries(new FormData(form));
-      status.textContent=fipi?verifyFipi(selected,rows,answers,fixedHeight):verify(selected,rows,answers);
+      status.textContent=fipi?verifyFipi(selected,rows,answers,pulley?.height):verify(selected,rows,answers);
     });
     showMode(selected);
   }
@@ -3502,66 +4278,383 @@ const DischoolOscillationLab = (() => {
   return {mount,observe,verify};
 })();
 
+const DischoolLabPlanning=(()=>{
+  const meterChoices=['Амперметр','Вольтметр','Линейка','Весы'];
+  const buildCircuit='При разомкнутом ключе включи амперметр последовательно, а вольтметр подключи параллельно исследуемому элементу.';
+  const closeKey='Замкни ключ и дождись устойчивых показаний.';
+  const readMeters='Сними показания силы тока I и напряжения U.';
+  const circuitMistake='Подключи амперметр параллельно исследуемому элементу.';
+  const tasks={
+    FE0A4D:{given:'Лампа накаливания на подставке, источник постоянного тока, ключ и провода.',
+      equipment:meterChoices, required:[0,1],
+      steps:[buildCircuit,closeKey,readMeters,'Вычисли мощность по формуле P = UI.',circuitMistake,'Вычисли мощность как отношение U к I.'],
+      takeaway:'Измерить нужно напряжение именно на лампе и силу тока через неё.'},
+    '4E9457':{given:'Резистор, источник постоянного тока, ключ и провода.',
+      equipment:meterChoices,required:[0,1],
+      steps:[buildCircuit,closeKey,readMeters,'Вычисли сопротивление по формуле R = U/I.',circuitMistake,'Вычисли сопротивление как произведение U и I.'],
+      takeaway:'Для расчёта используй напряжение на резисторе и силу тока через него.'},
+    '4798C5':{given:'Резистор, источник постоянного тока, реостат, ключ и провода.',
+      equipment:meterChoices,required:[0,1],
+      steps:['При разомкнутом ключе включи реостат последовательно с амперметром и резистором, а вольтметр подключи к концам резистора.',
+        'Замкни ключ и запиши первую пару U и I.',
+        'Меняй сопротивление реостата и записывай новые пары, оставляя тот же резистор.',
+        'Сравни пары значений или построй график I(U).',circuitMistake,'Для каждой новой пары меняй исследуемый резистор.'],
+      takeaway:'Чтобы исследовать влияние напряжения, оставляй сопротивление исследуемого резистора постоянным.'},
+    EADAE4:{given:'Лампа накаливания на подставке, источник постоянного тока, ключ, провода и часы. Время работы — одна минута.',
+      equipment:meterChoices,required:[0,1],
+      steps:[buildCircuit,'Замкни ключ и начни отсчёт времени одновременно.',
+        'Измерь U и I при установившемся режиме. Через 60 с разомкни ключ.',
+        'Вычисли работу по формуле A = UI·60, если время выражено в секундах.',circuitMistake,'Подставь в формулу время t = 1 с.'],
+      takeaway:'Для постоянных показаний работа равна произведению мощности на 60 секунд.'},
+    '001ABE':{given:'Пружина и набор грузов.',
+      equipment:['Штатив с держателем','Линейка','Динамометр','Мензурка','Амперметр'],required:[0,1,2],
+      steps:['Закрепи пружину на штативе и измерь её длину без груза.',
+        'Определи вес первого груза динамометром, подвесь груз и измерь длину пружины после остановки.',
+        'Повтори взвешивание и измерение для других нагрузок, не меняя пружину.',
+        'Вычисли удлинения по разности длин и сравни их с весом грузов.',
+        'Записывай полную длину пружины вместо удлинения.','Меняй пружину при каждом новом измерении.'],
+      takeaway:'В равновесии сила упругости по модулю равна весу подвешенного груза. Если массы известны, силу можно найти по формуле P = mg.'},
+    '765ADE':{given:'Каретка и стол с деревянной горизонтальной поверхностью.',
+      equipment:['Набор грузов','Динамометр','Транспортир','Вольтметр'],required:[0,1],
+      steps:['Измерь вес каретки с первой нагрузкой.',
+        'Динамометром равномерно протяни каретку по столу горизонтально и запиши силу тяги.',
+        'Повтори оба измерения для других нагрузок на той же поверхности.',
+        'Сравни показания тяги с весом каретки для каждого опыта.',
+        'При каждом измерении меняй поверхность стола.','Измеряй силу тяги во время разгона каретки.'],
+      takeaway:'На горизонтальной поверхности без наклонной тяги нормальная реакция по модулю равна весу. При равномерном движении сила тяги равна силе трения.'}
+  };
+  const displayOrder=[1,4,3,0,5,2];
+  function verify(task,equipment,plan){
+    if(equipment.size!==task.required.length||!task.required.every(index=>equipment.has(index)))return 'Проверь, что выбраны все необходимые приборы и нет лишних.';
+    if(plan.length!==4)return 'Составь план из четырёх шагов.';
+    if(plan.some(index=>index>=4))return 'В плане есть лишний или неверный шаг. Проверь способ измерения и формулу.';
+    if(!plan.every((index,position)=>index===position))return 'Все нужные действия выбраны. Проверь, что подготовка идёт перед измерениями, а расчёт — после.';
+    return '';
+  }
+
+  function mount(root,item){
+    const task=tasks[item.id];
+    root.classList.add('physics-lab','lab-planning');
+    root.innerHTML=`
+      <section class="physics-intro">
+        <p>${item.summary}</p>
+        <p><strong>Оборудование уже есть.</strong> ${task.given}</p>
+        <p class="physics-source">Планирование эксперимента · ${item.id}</p>
+      </section>
+      <div class="physics-layout">
+        <section class="physics-scene planning-equipment">
+          <fieldset><legend>Какого оборудования не хватает?</legend>
+            ${task.equipment.map((name,index)=>'<label><input type="checkbox" value="'+index+'"><span>'+name+'</span></label>').join('')}
+          </fieldset>
+        </section>
+        <section class="physics-work">
+          <fieldset class="planning-steps">
+            <legend>Собери план опыта</legend>
+            <p>Выбери четыре действия в порядке выполнения. Нажми на выбранный шаг, чтобы убрать его из плана.</p>
+            <div class="planning-options">
+              ${displayOrder.map(index=>'<button type="button" data-step="'+index+'" aria-pressed="false"><span data-step-number aria-hidden="true"></span><span>'+task.steps[index]+'</span></button>').join('')}
+            </div>
+            <p class="planning-count" aria-live="polite"></p>
+          </fieldset>
+          <div class="physics-actions">
+            <button type="button" data-check>Проверить план</button><button type="button" data-reset>Очистить выбор</button>
+          </div>
+          <p role="status"></p>
+          <details data-example><summary>Образец развёрнутого ответа</summary>
+            <p>Понадобятся ${task.required.map(index=>task.equipment[index].toLocaleLowerCase('ru')).join(', ')}.</p>
+            <ol>${task.steps.slice(0,4).map(step=>'<li>'+step+'</li>').join('')}</ol>
+            <p>${task.takeaway}</p>
+          </details>
+        </section>
+      </div>`;
+    const options=Array.from(root.querySelectorAll('[data-step]'));
+    const equipment=Array.from(root.querySelectorAll('[type=checkbox]'));
+    const check=root.querySelector('[data-check]'), reset=root.querySelector('[data-reset]'), example=root.querySelector('[data-example]');
+    const status=root.querySelector('[role=status]'), count=root.querySelector('.planning-count');
+    const order=[];
+    function draw(){
+      options.forEach(button=>{
+        const index=Number(button.dataset.step), position=order.indexOf(index);
+        button.setAttribute('aria-pressed',String(position!==-1));
+        button.setAttribute('aria-label',(position<0?'':'Шаг '+(position+1)+'. ')+task.steps[index]);
+        button.querySelector('[data-step-number]').textContent=position<0?'':String(position+1);
+      });
+      count.textContent='Выбрано шагов '+order.length+' из 4';
+      reset.disabled=!order.length&&!equipment.some(field=>field.checked);
+    }
+    options.forEach(button=>button.addEventListener('click',()=>{
+      const index=Number(button.dataset.step), position=order.indexOf(index);
+      if(position>=0)order.splice(position,1);
+      else if(order.length<4)order.push(index);
+      else{
+        status.textContent='Убери один выбранный шаг, чтобы добавить другой.';
+        return;
+      }
+      status.textContent='';
+      draw();
+    }));
+    equipment.forEach(field=>field.addEventListener('change',()=>{status.textContent='';draw();}));
+    reset.addEventListener('click',()=>{
+      order.length=0;
+      equipment.forEach(field=>{field.checked=false;});
+      example.open=false;
+      status.textContent='Выбор очищен.';
+      draw();
+      equipment[0].focus();
+    });
+    check.addEventListener('click',()=>{
+      const selected=new Set(equipment.filter(field=>field.checked).map(field=>Number(field.value)));
+      const message=verify(task,selected,order);
+      status.textContent=message||'Верно. Сверь формулировки с образцом развёрнутого ответа.';
+      if(!message)example.open=true;
+    });
+    draw();
+  }
+  return {mount,verify,tasks};
+})();
+
 const DischoolFipiLab = (() => {
   const navigator='https://doc.fipi.ru/navigator-podgotovki/navigator-oge/fi-9_5_eksperiment.pdf#page=3';
   const bank='https://oge.fipi.ru/bank/index.php?proj=B24AFED7DE6AB5BC461219556CCA4F9B&qid=';
+  const mirror='https://gdzotvet.ru/oge-ege/fizika/861-zadanie-17-oge-fizika-fipi-provedite-eksperiment';
+  const oldMirror='https://gdzotvet.ru/oge-ege/fizika/664-zadanie-17-oge-po-fizike-s-otvetami-fipi-eksperiment';
+  const oldMirrorCodes=new Set(['D4B818','31BBF1','FA6A26','930128','25F44E','000824',
+    '69AA4B','47F533','FEF34F','848427','005C5C','9F5CCB','8444CF','29449B','B00E35',
+    '735140','6CAEB6','22FAB7','D0B9B0','E50BB3','B16450','DEF7F0','5D997D',
+    '119783','811764','44E805','077D73','6C211E','3CC317','DF7CDA','97FEAB','6295C5','4F473E','ABE43B','6E8801','7360D4']);
+  const mirrorCodes=new Set(['5D3F1C','A272E4','2F873E','5708CF','C7C9ED',
+    '063A44','61F344','646D49','34F958','3B6191','324191','DFD28E',
+    '676419','4C6928','59D421','4B7FAA','A215C0','88FF93',
+    'C80D7E','3487DE','8ED1DC','6C299B','DDEAD8','CA255B','5D426A','DCC884','E68958','48A91B','F7B656','FE0A4D','001ABE','765ADE','4E9457','4798C5','EADAE4']);
   const archiveCodes=new Set(['8C7C46','513676','0CC0F8','D053C4','E0C08D','C0F1E5']);
   const groups=[
     ['Механика жидкости',[
       ['BDD67B','Средняя плотность цилиндра №3','Измерь массу и объём цилиндра и вычисли плотность.','hydro','density'],
       ['049B09','Сила Архимеда и погружённый объём','Сравни показания динамометра при погружении цилиндра на четверть, наполовину и целиком.','hydro','relation'],
       ['8C7C46','Средняя плотность цилиндра №1','Измерь массу и объём цилиндра и вычисли плотность.','hydro','density'],
-      ['513676','Сила Архимеда для цилиндра №4','Измерь показания динамометра в воздухе и в воде.','hydro','force']
+      ['513676','Сила Архимеда для цилиндра №4','Измерь показания динамометра в воздухе и в воде.','hydro','force'],
+      ['DCC884','Средняя плотность цилиндра №2','Взвесь цилиндр и найди его объём по показаниям мензурки.','hydro','density'],
+      ['E68958','Средняя плотность цилиндра №4','Взвесь цилиндр и измерь объём вытесненной воды.','hydro','density'],
+      ['48A91B','Сила Архимеда для цилиндра №2','Найди разность показаний динамометра в воздухе и в воде.','hydro','force'],
+      ['F7B656','Сила Архимеда для цилиндра №3','Измерь натяжение нити до и после погружения, затем вычисли выталкивающую силу.','hydro','force']
     ]],
     ['Трение и механизмы',[
+      ['063A44','Коэффициент трения · рейка А, три груза','Измерь вес и силу трения бруска с тремя грузами.','forces','friction'],
+      ['61F344','Коэффициент трения · рейка А, один груз','Взвесь брусок с одним грузом и измерь силу трения.','forces','friction'],
+      ['646D49','Коэффициент трения · рейка Б, два груза','Измерь вес и силу трения бруска с двумя грузами.','forces','friction'],
+      ['34F958','Коэффициент трения · рейка Б, три груза','Взвесь брусок с тремя грузами и измерь силу трения.','forces','friction'],
+      ['3B6191','Коэффициент трения · рейка А, два груза','Измерь вес и силу трения бруска с двумя грузами.','forces','friction'],
+      ['324191','Трение и нагрузка на рейке А','Сравни три пары показаний веса и силы трения при разном числе грузов.','forces','load'],
+      ['DFD28E','Трение и нагрузка на рейке Б','Запиши показания динамометра с одним, двумя и тремя грузами, затем сравни их.','forces','load'],
       ['02C1F2','Работа силы трения','Протяни брусок с тремя грузами на 17 см по поверхности Б.','forces','work'],
+      ['119783','Работа трения · 12 см по поверхности Б','Равномерно протяни брусок с двумя грузами.','forces','work'],
+      ['811764','Работа трения · 15 см по поверхности А','Равномерно протяни брусок с двумя грузами.','forces','work'],
+      ['6C211E','Работа трения · 20 см по поверхности Б','Равномерно протяни брусок с тремя грузами.','forces','work'],
+      ['3CC317','Работа трения · 16 см по поверхности Б','Равномерно протяни брусок с двумя грузами.','forces','work'],
+      ['6295C5','Работа трения · 18 см по поверхности А','Равномерно протяни брусок с тремя грузами.','forces','work'],
+      ['4F473E','Работа трения · 22 см по поверхности А','Равномерно протяни брусок с тремя грузами.','forces','work'],
+      ['ABE43B','Работа трения · 20 см по поверхности А','Равномерно протяни брусок с двумя грузами.','forces','work'],
+      ['97FEAB','Зависимость силы упругости от удлинения','Сравни показания для одного, двух и трёх грузов на пружине №1.','forces','elastic'],
       ['31A6FD','Работа силы упругости при подъёме на 15 см','Подними два груза неподвижным блоком и определи работу.','machines','fixed'],
       ['A088B4','Момент силы при равновесии рычага','Уравновесь рычаг с тремя грузами и вычисли момент силы, приложенной справа.','machines','lever'],
+      ['676419','Рычаг · плечо силы 6 см','Уравновесь грузы, подвешенные в 6 и 12 см слева от оси.','machines','lever'],
+      ['4C6928','Рычаг · конфигурация из демоверсии ОГЭ 2027','Уравновесь рычаг с грузами в 10 и 15 см слева. Сила приложена в 10 см справа.','machines','lever'],
+      ['59D421','Рычаг · плечо силы 12 см','Уравновесь грузы, подвешенные в 12 и 6 см слева от оси.','machines','lever'],
+      ['4B7FAA','Рычаг · грузы по обе стороны оси','Уравновесь два груза слева и один справа. Сила приложена в 18 см справа.','machines','lever'],
+      ['A215C0','Рычаг · плечо силы 8 см','Уравновесь грузы, подвешенные в 8 и 16 см слева от оси.','machines','lever'],
+      ['88FF93','Рычаг · грузы в 10 и 5 см от оси','Приложи силу в 10 см справа от оси и измерь её момент.','machines','lever'],
       ['8E66BE','Работа силы упругости при подъёме на 10 см','Подними два груза неподвижным блоком и определи работу.','machines','fixed'],
       ['0CC0F8','Жёсткость пружины №1','Измерь удлинение и вес груза №1.','forces','spring'],
-      ['D053C4','Жёсткость пружины №2','Измерь удлинение и вес груза №6.','forces','spring']
+      ['5708CF','Жёсткость пружины №2','Измерь удлинение и вес груза №6.','forces','spring'],
+      ['C80D7E','Жёсткость пружины №1 · три груза','Измерь общий вес грузов №1–3 и удлинение пружины.','forces','spring'],
+      ['3487DE','Жёсткость пружины №2 · груз №5','Измерь вес груза №5 динамометром №1, затем найди удлинение пружины.','forces','spring'],
+      ['8ED1DC','Жёсткость пружины №1 · два груза','Измерь общий вес грузов №1 и №2 и вычисли жёсткость.','forces','spring'],
+      ['6C299B','Жёсткость пружины №2 · груз №4','Измерь удлинение и вес груза №4.','forces','spring'],
+      ['DDEAD8','Подвижный блок · три груза на 10 см','Измерь силу и путь конца нити при подъёме трёх грузов.','machines','movable'],
+      ['CA255B','Неподвижный блок · три груза на 25 см','Измерь силу и путь конца нити при подъёме трёх грузов.','machines','fixed'],
+      ['5D426A','Неподвижный блок · один груз на 20 см','Измерь силу и путь конца нити при подъёме одного груза.','machines','fixed'],
+      ['5D3F1C','Подвижный блок · подъём на 12 см','Измерь силу и путь конца нити при подъёме одного груза.','machines','movable'],
+      ['A272E4','Подвижный блок · подъём на 10 см','Измерь силу и путь конца нити при подъёме двух грузов.','machines','movable'],
+      ['2F873E','Подвижный блок · подъём на 8 см','Измерь силу и путь конца нити при подъёме трёх грузов.','machines','movable']
     ]],
     ['Оптика',[
       ['9E8583','Изображение собирающей линзы','Получи резкое изображение лампы, расположенной в 30 см от линзы №1, и опиши его свойства.','optics','image'],
-      ['E0C08D','Изображение собирающей линзы №2','Получи резкое изображение лампы в 15 см от линзы и опиши его свойства.','optics','image']
+      ['E0C08D','Изображение собирающей линзы №2','Получи резкое изображение лампы в 15 см от линзы и опиши его свойства.','optics','image'],
+      ['69AA4B','Оптическая сила линзы №2','Поймай резкое изображение удалённого окна и по фокусному расстоянию определи оптическую силу.','optics','focal'],
+      ['47F533','Оптическая сила линзы №1','Передвинь экран до резкого изображения удалённого окна и вычисли оптическую силу.','optics','focal'],
+      ['FEF34F','Лампа в 15 см от линзы №1','Найди резкое изображение лампы и опиши его свойства.','optics','image'],
+      ['848427','Предмет в 15 см от линзы №1','Измерь расстояние до резкого изображения и сравни его размер с предметом.','optics','image'],
+      ['005C5C','Предмет в 15 см от линзы №2','Измерь расстояние до резкого изображения и опиши его.','optics','image'],
+      ['9F5CCB','Предмет в 18 см от линзы №1','Найди резкое изображение, запиши расстояния и опиши изображение.','optics','image'],
+      ['8444CF','Предмет в 18 см от линзы №2','Передвинь экран до резкого изображения и сравни размеры.','optics','image'],
+      ['29449B','Предмет в 30 см от линзы №1','Сними показания с линейки после фокусировки и опиши изображение.','optics','image'],
+      ['B00E35','Предмет в 8 см от линзы №2','Получи резкое изображение близкого предмета и опиши его свойства.','optics','image'],
+      ['DF7CDA','Лампа в 7,5 см от линзы №2','Получи резкое изображение и запиши расстояния с погрешностями.','optics','image']
+    ]],
+    ['Планирование эксперимента',[
+      ['FE0A4D','Как измерить мощность лампы?','Выбери недостающие приборы и составь план измерения мощности лампы накаливания.','planning','plan'],
+      ['001ABE','Как исследовать силу упругости?','Спланируй исследование зависимости силы упругости от удлинения пружины.','planning','plan'],
+      ['765ADE','Как исследовать трение скольжения?','Спланируй измерения силы трения при разной нагрузке на каретку.','planning','plan'],
+      ['4E9457','Как измерить сопротивление?','Выбери приборы и составь план измерения сопротивления резистора.','planning','plan'],
+      ['4798C5','Как исследовать закон Ома?','Спланируй серию измерений силы тока и напряжения на одном резисторе.','planning','plan'],
+      ['EADAE4','Как измерить работу тока?','Составь план измерения работы тока в лампе за одну минуту.','planning','plan']
     ]],
     ['Электричество',[
       ['9D489F','Работа тока за 6 минут','Установи ток 0,4 А через резистор R₂, измерь напряжение и вычисли работу тока.','electric','work'],
       ['D4815C','Мощность при силе тока 0,3 А','Измерь напряжение на резисторе R₃ и вычисли мощность.','electric','power'],
       ['908A55','Работа тока за 8 минут','Установи ток 0,5 А через резистор R₂, измерь напряжение и вычисли работу тока.','electric','work'],
-      ['C0F1E5','Зависимость силы тока от напряжения','Установи три значения тока в резисторе R₂ и сравни показания.','electric','relation']
+      ['C0F1E5','Зависимость силы тока от напряжения','Установи три значения тока в резисторе R₂ и сравни показания.','electric','relation'],
+      ['D053C4','Зависимость силы тока от напряжения на R₃','Запиши показания при 0,1, 0,2 и 0,3 А.','electric','relation'],
+      ['C7C9ED','Сопротивление резистора R₃','Выставь ток 0,5 А, измерь напряжение и вычисли сопротивление.','electric','resistance'],
+      ['D4B818','Мощность на R₁ при токе 0,4 А','Сними показания приборов и вычисли мощность тока на резисторе R₁.','electric','power'],
+      ['31BBF1','Сопротивление R₁ при токе 0,5 А','Подключи приборы, установи заданный ток и вычисли сопротивление.','electric','resistance'],
+      ['FA6A26','Сопротивление R₂ при токе 0,5 А','Измерь напряжение на резисторе и вычисли сопротивление по показаниям.','electric','resistance'],
+      ['930128','Сопротивление R₃ при токе 0,3 А','Установи заданный ток и рассчитай сопротивление по показаниям приборов.','electric','resistance'],
+      ['25F44E','Зависимость силы тока от напряжения на R₁','При напряжении источника 4,5 В исследуй резистор для трёх значений тока от 0,3 до 0,5 А.','electric','relation'],
+      ['000824','Зависимость силы тока от напряжения на R₃','Измерь напряжение при токах 0,2, 0,3 и 0,4 А и сравни показания.','electric','relation'],
+      ['735140','Мощность на R₂ при токе 0,7 А','Выбери подходящий предел амперметра и вычисли мощность по измерениям.','electric','power'],
+      ['6CAEB6','Сопротивление R₁ при токе 0,8 А','Настрой амперметр, сними показания и вычисли сопротивление.','electric','resistance'],
+      ['22FAB7','Работа тока на R₃ за 10 минут','Установи ток 0,3 А, сними показания и вычисли работу.','electric','work'],
+      ['D0B9B0','Работа тока на R₁ за 10 минут','Установи ток 0,4 А, сними показания и вычисли работу.','electric','work'],
+      ['E50BB3','Работа тока на R₁ за 5 минут','Установи ток 0,5 А, сними показания и вычисли работу.','electric','work'],
+      ['B16450','Сопротивление R₂ при токе 0,4 А','Настрой ток реостатом и вычисли сопротивление по показаниям.','electric','resistance'],
+      ['DEF7F0','Мощность лампочки при токе 0,5 А','Подключи лампочку, установи нужный ток и вычисли мощность.','electric','power'],
+      ['5D997D','Сопротивление лампочки при токе 0,4 А','Сними показания и вычисли сопротивление лампочки при этом токе.','electric','resistance'],
+      ['44E805','Сила тока на R₁ · от 0,2 до 0,4 А','Сними три пары показаний, сохраняя напряжение источника 4,5 В.','electric','relation'],
+      ['077D73','Сила тока на R₂ · от 0,2 до 0,4 А','Сними показания при трёх токах в одном резисторе.','electric','relation'],
+      ['6E8801','Сила тока на R₂ · от 0,1 до 0,3 А','Настрой реостат и проверь связь тока с напряжением.','electric','relation'],
+      ['7360D4','Сила тока на R₁ · от 0,1 до 0,3 А','Настрой последовательные значения тока и сравни показания.','electric','relation']
     ]]
   ];
   const entries=new Map(groups.flatMap(([,items])=>items).map(([id,title,summary,tool,mode])=>[id,{id,title,summary,tool,mode,year:archiveCodes.has(id)?2025:2026}]));
   const original=id=>'<a class="btn" href="'+bank+id+'" target="_blank" rel="noopener noreferrer" aria-label="Оригинал ФИПИ · '+id+'">Оригинал ФИПИ</a>';
   const listUrl='#labs/fipi';
+  let filters={query:'',topic:'',source:''};
+  const normalize=value=>value.trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
+  const sourceKey=id=>oldMirrorCodes.has(id)?'mirrorArchive':mirrorCodes.has(id)?'mirror':String(entries.get(id).year);
+  const sourceNames={mirrorArchive:'Архивная копия банка',mirror:'Копия банка'};
+  const sourceLabel=id=>sourceNames[sourceKey(id)]||'Навигатор '+entries.get(id).year;
+  const sourceLink=id=>sourceNames[sourceKey(id)]?'<a class="btn" href="'+(oldMirrorCodes.has(id)?oldMirror:mirror)+'" target="_blank" rel="noopener noreferrer" aria-label="Копия источника · '+id+'">Копия источника</a>':original(id);
 
   function get(hash) {
     return entries.get(hash.replace(/^#?labs\/fipi\//,'').toUpperCase());
   }
 
+  function pageControls(label){
+    return '<nav class="ds-fipi-pages" aria-label="'+label+'" hidden><button class="btn" type="button" data-fipi-prev>Назад</button>'+
+      '<span data-fipi-page></span><button class="btn" type="button" data-fipi-next>Дальше</button></nav>';
+  }
+
   function html() {
-    return '<div class="ds-fipi-labs"><p>Задания №17 из Навигаторов ФИПИ по физике за 2025 и 2026 годы. '+
-      'Открой оригинал или выбери стенд для практики.</p><div class="ds-lab-actions">'+
-      '<a class="btn" href="'+navigator+'" target="_blank" rel="noopener noreferrer">Навигатор ФИПИ · 2026</a></div>'+
-      groups.map(([title,items],index)=>'<section aria-labelledby="ds-fipi-group-'+index+'"><h2 id="ds-fipi-group-'+index+'">'+title+
-        '</h2><div class="ds-lab-grid">'+items.map(([id,name,summary,tool,mode])=>
-        '<article class="ds-flow-card ds-fipi-card"><p class="ds-fipi-code">'+id+' · Навигатор '+entries.get(id).year+'</p><h3>'+name+'</h3><p>'+summary+'</p>'+
-        '<div class="ds-lab-actions"><a class="btn primary" href="'+(mode?listUrl+'/'+id:DischoolLabHub.href(tool))+
-        '"'+(mode?' data-fipi-launch="'+id+'"':'')+' aria-label="'+(mode?'Выполнить опыт · '+id:'Похожий опыт для '+id)+'">'+(mode?'Выполнить опыт':'Похожий опыт')+'</a>'+
-        original(id)+'</div></article>').join('')+'</div></section>').join('')+'</div>';
+    const topics=groups.map(([title],index)=>'<option value="'+index+'">'+title+'</option>').join('');
+    return '<div class="ds-fipi-labs"><div class="ds-fipi-tools ds-flow-card">'+
+      '<label>Тема или код задания<input type="search" data-fipi-query placeholder="Например, рычаг или A088B4" autocomplete="off"></label>'+
+      '<label>Раздел<select data-fipi-topic><option value="">Все разделы</option>'+topics+'</select></label>'+
+      '<label>Источник<select data-fipi-source><option value="">Все источники</option><option value="2026">Навигатор 2026</option>'+
+      '<option value="2025">Навигатор 2025</option><option value="mirror">Копия банка</option><option value="mirrorArchive">Архивная копия банка</option></select></label>'+
+      '<div class="ds-lab-actions"><button class="btn" type="button" data-fipi-clear>Сбросить фильтры</button></div></div>'+
+      '<p role="status" tabindex="-1" data-fipi-count></p>'+
+      pageControls('Страницы каталога, верх')+'<div class="ds-fipi-results" data-fipi-results></div>'+pageControls('Страницы каталога, низ')+
+      '<div class="ds-lab-actions"><a class="btn" href="'+navigator+'" target="_blank" rel="noopener noreferrer">Навигатор ФИПИ · 2026</a></div></div>';
+  }
+
+  const pageSize=12;
+  const indexed=groups.flatMap(([title,items],group)=>items.map(([id,name,summary,tool,mode])=>({
+    id,name,summary,tool,mode,group,source:sourceKey(id),text:normalize([id,name,summary,title].join(' '))
+  })));
+  let page=0, lastOpened='';
+
+  function card(row){
+    const {id,name,summary,tool,mode}=row;
+    const label=mode==='plan'?'Составить план':mode?'Выполнить опыт':'Похожий опыт';
+    const target=mode?listUrl+'/'+id:DischoolLabHub.href(tool);
+    return '<article class="ds-flow-card ds-fipi-card" data-fipi-card="'+id+'"><p class="ds-fipi-code">'+id+' · '+sourceLabel(id)+'</p><h3>'+name+'</h3><p>'+summary+'</p>'+
+      '<div class="ds-lab-actions"><a class="btn primary" href="'+target+'" data-fipi-open="'+id+'" aria-label="'+
+      label+' · '+id+'">'+label+'</a>'+sourceLink(id)+'</div></article>';
+  }
+
+  function mountFilters(root) {
+    const q=selector=>root.querySelector(selector);
+    const query=q('[data-fipi-query]'), topic=q('[data-fipi-topic]'), source=q('[data-fipi-source]');
+    const count=q('[data-fipi-count]'), clear=q('[data-fipi-clear]'), results=q('[data-fipi-results]');
+    const controls=Array.from(root.querySelectorAll('.ds-fipi-pages')).map(nav=>({
+      nav,previous:nav.querySelector('[data-fipi-prev]'),next:nav.querySelector('[data-fipi-next]'),number:nav.querySelector('[data-fipi-page]')
+    }));
+    query.value=filters.query;
+    topic.value=filters.topic;
+    source.value=filters.source;
+
+    function apply() {
+      const words=normalize(filters.query).split(/\s+/).filter(Boolean);
+      const matches=indexed.filter(row=>(!filters.topic||filters.topic===String(row.group))&&
+        (!filters.source||filters.source===row.source)&&words.every(word=>row.text.includes(word)));
+      const totalPages=Math.ceil(matches.length/pageSize);
+      page=Math.min(page,Math.max(0,totalPages-1));
+      const first=page*pageSize, last=Math.min(first+pageSize,matches.length);
+      const visible=matches.slice(first,last);
+      results.innerHTML=groups.map(([title],index)=>{
+        const rows=visible.filter(row=>row.group===index);
+        return rows.length?'<section aria-labelledby="ds-fipi-group-'+index+'"><h2 id="ds-fipi-group-'+index+'">'+title+
+          '</h2><div class="ds-lab-grid">'+rows.map(card).join('')+'</div></section>':'';
+      }).join('');
+      count.textContent=matches.length?'Найдено '+matches.length+' из '+indexed.length+(totalPages>1?' · Показаны '+(first+1)+'–'+last:''):
+        'Задания не найдены. Измени запрос или сбрось фильтры.';
+      controls.forEach(({nav,previous,next,number})=>{
+        nav.hidden=totalPages<=1;
+        previous.disabled=page===0;
+        next.disabled=page+1>=totalPages;
+        number.textContent=(page+1)+' / '+totalPages;
+      });
+      clear.disabled=!query.value&&!topic.value&&!source.value;
+    }
+
+    function changeFilters(){
+      filters={query:query.value,topic:topic.value,source:source.value};
+      page=0;
+      lastOpened='';
+      apply();
+    }
+    function turn(delta){
+      page+=delta;
+      lastOpened='';
+      apply();
+      count.focus();
+    }
+    query.addEventListener('input',changeFilters);
+    [topic,source].forEach(field=>field.addEventListener('change',changeFilters));
+    clear.addEventListener('click',()=>{
+      query.value=topic.value=source.value='';
+      changeFilters();
+      query.focus();
+    });
+    controls.forEach(({previous,next})=>{
+      previous.addEventListener('click',()=>turn(-1));
+      next.addEventListener('click',()=>turn(1));
+    });
+    results.addEventListener('click',event=>{
+      const link=event.target.closest('[data-fipi-open]');
+      if(link&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)lastOpened=link.dataset.fipiOpen;
+    });
+    apply();
+    const returnLink=lastOpened?q('[data-fipi-open="'+lastOpened+'"]'):null;
+    lastOpened='';
+    if(returnLink)requestAnimationFrame(()=>{
+      if(returnLink.isConnected)returnLink.focus();
+    });
   }
 
   function mount(root, hash) {
     const item=get(hash);
     if(!item?.mode){
       root.innerHTML=html();
+      mountFilters(root);
       return;
     }
     root.innerHTML='<div class="ds-lab-actions ds-fipi-back"><a class="btn" data-fipi-return href="'+listUrl+
-      '">К заданиям ФИПИ</a>'+original(item.id)+'</div><div data-fipi-experiment></div>';
+      '">К заданиям ФИПИ</a>'+sourceLink(item.id)+'</div><div data-fipi-experiment></div>';
     const experiment=root.querySelector('[data-fipi-experiment]');
-    if(item.tool==='electric')DischoolElectricLab.mount(experiment,{fipi:item});
+    if(item.tool==='planning')DischoolLabPlanning.mount(experiment,item);
+    else if(item.tool==='electric')DischoolElectricLab.mount(experiment,{fipi:item});
     else if(item.tool==='machines')DischoolMachinesLab.mount(experiment,{fipi:item});
     else if(item.tool==='forces')DischoolForcesLab.mount(experiment,{fipi:item});
     else if(item.tool==='optics')DischoolOpticsLab.mount(experiment,{fipi:item});
@@ -3682,7 +4775,7 @@ const tasks = [
 ];
 const demo = {day:1, week:0, paid:false, workOpen:false, task:0, answers:['',''], solved:[false,false], checked:[false,false], submitted:false, score:null, comment:'', reviewState:''};
 const tabs = Array.from(document.querySelectorAll('[data-page]'));
-const labPages = new Set(['graph','story','mechanics','circle','hydro','electric','optics','forces','machines','oscillation','fipi']);
+const labPages = new Set(['graph','story','mechanics','circle','hydro','electric','connections','optics','refraction','forces','machines','oscillation','fipi']);
 const pages = new Set(tabs.map(tab=>tab.dataset.page).concat([...labPages]));
 const readPage = () => {
   const name = location.hash.slice(1);
@@ -3733,12 +4826,9 @@ window.addEventListener('popstate',()=>{
   if(page!==next||(next==='fipi'&&location.hash!==renderedHash)){
     const restoreFocus = pane.contains(document.activeElement);
     const returningToStory=page==='mechanics'&&next==='story';
-    const previousExperiment=page==='fipi'?DischoolFipiLab.get(renderedHash):null;
-    const returningToCatalog=previousExperiment&&location.hash==='#labs/fipi';
     page=next;
     render();
     if(returningToStory)focusPage('[data-story-open]');
-    else if(returningToCatalog)focusPage('[data-fipi-launch="'+previousExperiment.id+'"]');
     else if(next==='fipi'&&DischoolFipiLab.get(location.hash))focusPage('h2');
     else if(restoreFocus)focusPage('h2');
   }
@@ -3840,9 +4930,15 @@ function render(direction=0){
   }else if(page==='forces'){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="forces-title"><h2 id="forces-title">Пружина и трение</h2><div id="lab"></div></section>';
     DischoolForcesLab.mount(pane.querySelector('#lab'));
+  }else if(page==='refraction'){
+    pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="refraction-title"><h2 id="refraction-title">Преломление света</h2><div id="lab"></div></section>';
+    DischoolRefractionLab.mount(pane.querySelector('#lab'));
   }else if(page==='optics'){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="optics-title"><h2 id="optics-title">Собирающая линза</h2><div id="lab"></div></section>';
     DischoolOpticsLab.mount(pane.querySelector('#lab'));
+  }else if(page==='connections'){
+    pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="connections-title"><h2 id="connections-title">Соединения проводников</h2><div id="lab"></div></section>';
+    DischoolConnectionsLab.mount(pane.querySelector('#lab'));
   }else if(page==='electric'){
     pane.innerHTML=back+'<section class="ds-lab-exercise" aria-labelledby="electric-title"><h2 id="electric-title">Электрическая цепь</h2><div id="lab"></div></section>';
     DischoolElectricLab.mount(pane.querySelector('#lab'));
@@ -3865,7 +4961,8 @@ document.querySelector('nav').addEventListener('click',event=>{
   if(page!==tab.dataset.page)navigate(tab.dataset.page);
 });
 pane.addEventListener('click',event=>{
-  const fipiLaunch=event.target.closest('[data-fipi-launch]');
+  const fipiLink=event.target.closest('[data-fipi-open]');
+  const fipiLaunch=fipiLink?.hash.startsWith('#labs/fipi/')?fipiLink:null;
   const fipiReturn=event.target.closest('[data-fipi-return]');
   if((fipiLaunch||fipiReturn)&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
     if(fipiLaunch){
